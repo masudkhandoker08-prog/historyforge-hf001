@@ -14,12 +14,12 @@ def main():
     STAGING.mkdir(parents=True, exist_ok=True)
 
     print("Downloading the shared HF001_MEDIA Google Drive folder...")
+    # gdown 6.x removed the old remaining_ok argument.
     files = gdown.download_folder(
         url=FOLDER_URL,
         output=str(STAGING),
         quiet=False,
         use_cookies=False,
-        remaining_ok=True,
     )
     if not files:
         raise SystemExit(
@@ -57,17 +57,17 @@ def main():
             copied.append(target.relative_to(ROOT))
 
     if missing:
-        print("\nMissing files:")
+        print("\\nMissing files:")
         for name in missing:
             print(" -", name)
         raise SystemExit(
             "Some expected files were not found. Check filenames in Drive."
         )
 
-    print("\nAll 14 media files are ready:")
+    print("\\nAll 14 media files are ready:")
     for item in copied:
         print(" -", item)
-    print("\nMedia download complete.")
+    print("\\nMedia download complete.")
 
 if __name__ == "__main__":
     main()
