@@ -50,13 +50,24 @@ jobs:
       - name: Generate original ambient background score
         run: python scripts/generate_music.py
 
-      - name: Render the final vertical Short
+      - name: Render the original 3D-led edition
         run: npm run render -- --concurrency=2
+
+      - name: Render the motion-graphics edition
+        run: npm run render:motion -- --concurrency=2
 
       - name: Upload finished MP4
         uses: actions/upload-artifact@v4
         with:
           name: HistoryForge-HF001-Final
           path: out/HistoryForge_HF001_Final.mp4
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload motion-graphics edition
+        uses: actions/upload-artifact@v4
+        with:
+          name: HistoryForge-HF001-MotionGraphics
+          path: out/HistoryForge_HF001_MotionGraphics_Edition.mp4
           if-no-files-found: error
           retention-days: 7
