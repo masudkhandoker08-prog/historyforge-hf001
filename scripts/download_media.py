@@ -1,5 +1,6 @@
 from pathlib import Path
 import shutil
+import re
 import gdown
 
 FOLDER_URL = "https://drive.google.com/drive/folders/1hZrj3JiAQygZwwJyTXCck5i9wQ5EDOUV"
@@ -8,13 +9,15 @@ STAGING = ROOT / ".drive_media_staging"
 VIDEO_DIR = ROOT / "public" / "videos"
 AUDIO_DIR = ROOT / "public" / "audio"
 
+def normalize(name):
+    return re.sub(r"\\s+", "", name).lower()
+
 def main():
     VIDEO_DIR.mkdir(parents=True, exist_ok=True)
     AUDIO_DIR.mkdir(parents=True, exist_ok=True)
     STAGING.mkdir(parents=True, exist_ok=True)
 
     print("Downloading the shared HF001_MEDIA Google Drive folder...")
-    # gdown 6.x removed the old remaining_ok argument.
     files = gdown.download_folder(
         url=FOLDER_URL,
         output=str(STAGING),
@@ -30,13 +33,13 @@ def main():
     found = {}
     for path in STAGING.rglob("*"):
         if path.is_file():
-            found.setdefault(path.name.lower(), path)
+            found.setdefault(normalize(path.name), path)
 
     missing = []
     copied = []
     for i in range(1, 8):
         video_name = f"Scene_{i:02d}.mp4"
-        video_source = found.get(video_name.lower())
+        video_source = found.get(normalize(video_name))
         if video_source is None:
             missing.append(video_name)
         else:
@@ -46,11 +49,12 @@ def main():
 
         audio_name = f"VO_{i:02d}.mp3"
         audio_source = (
-            found.get(audio_name.lower())
-            or found.get(f"VO_{i}.mp3".lower())
+            found.get(normalize(audio_name))
+            or found.get(normalize(f"VO_{i}.mp3"))
+            or found.get(normalize(f"VO_{i}"))
         )
         if audio_source is None:
-            missing.append(f"VO_{i}.mp3 or {audio_name}")
+            missing.append(audio_name)
         else:
             target = AUDIO_DIR / audio_name
             shutil.copy2(audio_source, target)
