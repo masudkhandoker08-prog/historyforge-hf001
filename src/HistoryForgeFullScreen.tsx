@@ -70,14 +70,26 @@ const SceneVisual:React.FC<{sceneId:string}> = ({sceneId}) => {
  if(sceneId==='02') return <AbsoluteFill><FullFrameField frame={frame}/><PhotonPaths frame={frame} mode="wave"/></AbsoluteFill>;
  if(sceneId==='03') return <AbsoluteFill><RoomEnvironment frame={frame} lampOn={frame<34}/><PhotonPaths frame={frame} mode="switch"/><div style={{position:'absolute',top:900,left:70,width:160,height:270,border:'5px solid #8ab4ff',borderRadius:28,background:'#091522',transform:`rotate(${frame<35?0:8}deg)`,boxShadow:'0 0 40px rgba(103,232,249,.25)'}}><div style={{position:'absolute',left:58,top:75,width:45,height:100,borderRadius:24,background:frame<35?amber:cyan,opacity:.8}}/></div></AbsoluteFill>;
  if(sceneId==='04') return <AbsoluteFill><FullFrameField frame={frame}/><PhotonPaths frame={frame} mode="interactions"/></AbsoluteFill>;
- if(sceneId==='05') return <AbsoluteFill><FullFrameField frame={frame} warm/><PhotonPaths frame={frame} mode="thermal"/><svg viewBox="0 0 1080 1920" style={{position:'absolute',inset:0,width:'100%',height:'100%'}}><path d="M0 250 Q300 90 540 250 T1080 250 V1680 Q760 1800 540 1680 T0 1680Z" fill="#fbbf24" fillOpacity=".045" stroke="#fbbf24" strokeOpacity=".22" strokeWidth="8"/>{Array.from({length:45},(_,i)=><circle key={i} cx={(i*113)%1080} cy={(i*173)%1920} r={8+(i%4)*3} fill={amber} opacity=".35" transform={`translate(${Math.sin(frame/8+i)*16} ${Math.cos(frame/9+i)*20})`}/>)}</svg></AbsoluteFill>;
+ if(sceneId==='05') return <AbsoluteFill><FullFrameField frame={frame} warm/><svg viewBox="0 0 1080 1920" style={{position:'absolute',inset:0,width:'100%',height:'100%'}}>
+  <defs><filter id="absorbGlow"><feGaussianBlur stdDeviation="16" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><radialGradient id="heatGlow"><stop stopColor="#fbbf24" stopOpacity=".42"/><stop offset="100%" stopColor="#fbbf24" stopOpacity="0"/></radialGradient></defs>
+  <ellipse cx="610" cy="930" rx="480" ry="570" fill="url(#heatGlow)" opacity=".8"/>
+  <rect x="300" y="520" width="600" height="850" rx="30" fill="#10283a" fillOpacity=".78" stroke="#7dd3fc" strokeOpacity=".7" strokeWidth="7"/>
+  {Array.from({length:7},(_,r)=>Array.from({length:5},(_,c)=>{const x=365+c*118+Math.sin(frame/5+r+c)*((r+c)%2?5:2);const y=590+r*125+Math.cos(frame/6+r+c)*((r+c)%2?7:3);return <g key={r+'-'+c}><circle cx={x} cy={y} r="29" fill="#fbbf24" fillOpacity=".18" stroke="#fcd34d" strokeWidth="4"/><circle cx={x} cy={y} r="10" fill="#fde68a" filter="url(#absorbGlow)"/></g>}))}
+  {Array.from({length:6},(_,r)=>Array.from({length:4},(_,c)=>{const x=365+c*118;const y=590+r*125;return <path key={r+'b'+c} d={`M${x} ${y} L${x+118} ${y}`} stroke="#93c5fd" strokeOpacity=".38" strokeWidth="5"/>}))}
+  {Array.from({length:5},(_,r)=>Array.from({length:5},(_,c)=>{const x=365+c*118;const y=590+r*125;return <path key={r+'v'+c} d={`M${x} ${y} L${x} ${y+125}`} stroke="#93c5fd" strokeOpacity=".38" strokeWidth="5"/>}))}
+  {Array.from({length:4},(_,i)=>{const y=690+i*155;const x=90+((frame*7+i*190)%205);return <g key={i}><path d={`M80 ${y} L${x+135} ${y}`} stroke={cyan} strokeWidth="6" strokeOpacity=".8"/><circle cx={x+135} cy={y} r="13" fill="#e0f2fe" filter="url(#absorbGlow)"/><path d={`M${x+150} ${y-20} l25 20 -25 20`} fill="none" stroke={cyan} strokeWidth="5"/></g>})}
+  <circle cx="365" cy={840+Math.sin(frame/4)*10} r="46" fill="#f59e0b" fillOpacity=".25" filter="url(#absorbGlow)"/>
+  {Array.from({length:5},(_,i)=><path key={i} d={`M${900+i*13} ${700+i*105} q${45+Math.sin(frame/7+i)*10} -35 70 0 t70 0`} fill="none" stroke={amber} strokeWidth="5" strokeOpacity=".7"/>)}
+  <text x="540" y="1480" fill="#67e8f9" fontSize="34" fontWeight="800" textAnchor="middle" letterSpacing="4">PHOTON ABSORBED</text>
+  <text x="540" y="1540" fill="#fcd34d" fontSize="29" fontWeight="700" textAnchor="middle" letterSpacing="3">ATOMS VIBRATE • ENERGY SPREADS</text>
+ </svg></AbsoluteFill>;
  if(sceneId==='06') return <AbsoluteFill><RoomEnvironment frame={frame} lampOn={false}/><PhotonPaths frame={frame} mode="thermal"/><FullFrameField frame={frame} warm/></AbsoluteFill>;
  return <AbsoluteFill><FullFrameField frame={frame}/><PhotonPaths frame={frame} mode="outro"/></AbsoluteFill>;
 };
 
 const Caption:React.FC<{text:string;frame:number;duration:number}> = ({text,frame,duration}) => {
  const words=text.split(/\s+/); const active=Math.min(words.length-1,Math.floor(frame/duration*words.length));
- return <div style={{display:'flex',flexWrap:'wrap',justifyContent:'center',gap:'5px 8px',maxWidth:940,padding:'16px 18px',borderRadius:16,background:'rgba(1,7,13,.72)',border:'1px solid rgba(103,232,249,.22)'}}>
+ return <div style={{display:'flex',flexWrap:'wrap',justifyContent:'center',gap:'5px 8px',maxWidth:940,padding:'16px 18px',borderRadius:16,background:'rgba(1,7,13,.82)',border:'1px solid rgba(103,232,249,.28)',fontFamily:'Arial,Helvetica,sans-serif',lineHeight:1.3,textAlign:'center',wordSpacing:'normal'}}>
   {words.map((w,i)=><span key={i} style={{fontSize:29,fontWeight:i===active?900:650,color:i===active?navy:white,background:i===active?cyan:'transparent',opacity:i<=active?1:.5,padding:'3px 5px',borderRadius:5}}>{w}</span>)}
  </div>;
 };
