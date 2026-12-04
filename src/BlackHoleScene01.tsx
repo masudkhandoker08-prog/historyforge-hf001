@@ -18,12 +18,10 @@ export const BlackHoleScene01: React.FC = () => {
   const frame = useCurrentFrame();
   const reveal = interpolate(frame, [0, 55], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
   const diskReveal = interpolate(frame, [25, 95], [0.15, 1], clamp);
-  const lensReveal = interpolate(frame, [45, 115], [0, 1], clamp);
-  const push = interpolate(frame, [0, 239], [0.91, 1.13], clamp);
-  const titleOpacity = interpolate(frame, [22, 54], [0, 1], clamp);
-  const titleY = interpolate(frame, [22, 65], [48, 0], {...clamp, easing: Easing.out(Easing.cubic)});
+  const lensReveal = interpolate(frame, [20, 100], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
+  const push = interpolate(frame, [0, 239], [0.96, 1.18], {...clamp, easing: Easing.inOut(Easing.cubic)});
   const finalGlow = interpolate(frame, [175, 239], [0.65, 1], clamp);
-  const diskRotation = frame * 0.42;
+  const diskRotation = frame * 0.68;
 
   return (
     <AbsoluteFill style={{background: '#02050b', overflow: 'hidden', fontFamily: 'Arial, Helvetica, sans-serif'}}>
@@ -106,19 +104,7 @@ export const BlackHoleScene01: React.FC = () => {
         </g>
       </svg>
 
-      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(1,4,9,0.78) 0%, rgba(1,4,9,0.08) 27%, rgba(1,4,9,0) 58%, rgba(1,4,9,0.72) 100%)'}}/>
-      <div style={{position: 'absolute', top: 108, left: 66, right: 66, display: 'flex', justifyContent: 'space-between', alignItems: 'center', opacity: titleOpacity}}>
-        <span style={{fontSize: 22, fontWeight: 800, letterSpacing: 5, color: '#b8d3e3'}}>HISTORYFORGE</span>
-        <span style={{fontSize: 18, fontWeight: 700, letterSpacing: 4, color: '#7bdcf5'}}>SCIENCE / SPACE</span>
-      </div>
-      <div style={{position: 'absolute', top: 245, left: 68, right: 68, textAlign: 'center', opacity: titleOpacity, transform: `translateY(${titleY}px)`}}>
-        <div style={{fontSize: 23, fontWeight: 800, letterSpacing: 8, color: '#9cecff', marginBottom: 24}}>A JOURNEY BEYOND THE POINT OF NO RETURN</div>
-        <div style={{fontSize: 66, lineHeight: 1.08, fontWeight: 900, letterSpacing: -2, color: '#f4fbff', textShadow: '0 5px 30px rgba(0,0,0,0.9)'}}>WHAT IF YOU FELL<br/>INTO A BLACK HOLE?</div>
-      </div>
-      <div style={{position: 'absolute', bottom: 170, left: 0, right: 0, textAlign: 'center', opacity: interpolate(frame, [135, 185], [0, 1], clamp)}}>
-        <div style={{fontSize: 22, letterSpacing: 7, color: '#b5d9e8', fontWeight: 700}}>THE UNIVERSE HAS A POINT OF NO RETURN</div>
-        <div style={{width: 170, height: 3, background: cyan, margin: '26px auto 0', boxShadow: '0 0 18px #8beaff'}}/>
-      </div>
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 46%, rgba(3,10,18,0) 28%, rgba(1,3,8,0.22) 72%, rgba(1,3,8,0.52) 100%)'}}/>
     </AbsoluteFill>
   );
 };
