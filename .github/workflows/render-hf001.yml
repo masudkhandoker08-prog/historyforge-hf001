@@ -56,6 +56,17 @@ jobs:
       - name: Render the motion-graphics edition
         run: npm run render:motion -- --concurrency=2
 
+      - name: Render full-screen motion-graphics edition
+        run: npm run render:fullscreen -- --concurrency=2
+
+      - name: Upload full-screen motion-graphics edition
+        uses: actions/upload-artifact@v4
+        with:
+          name: HistoryForge-HF001-FullScreen
+          path: out/HistoryForge_HF001_FullScreen_Edition.mp4
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Upload finished MP4
         uses: actions/upload-artifact@v4
         with:
