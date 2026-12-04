@@ -14,10 +14,8 @@ A 56-second vertical science documentary Short assembled with Remotion.
 From the repository root, run these commands in order:
 
 ```bash
-npm install
-python -m pip install gdown
-python scripts/download_media.py
-npm run render
+git pull --ff-only
+bash scripts/setup_and_render.sh
 ```
 
 The downloader reads the shared Google Drive folder and places the 7 videos and 7 voiceovers into the exact folders Remotion expects. The Drive folder must be shared as **Anyone with the link — Viewer**.
