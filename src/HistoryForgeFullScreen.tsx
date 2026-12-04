@@ -85,8 +85,8 @@ const Caption:React.FC<{text:string;frame:number;duration:number}> = ({text,fram
 const SceneLayer:React.FC<{scene:Scene}> = ({scene}) => {
  const frame=useCurrentFrame();
  const cap=interpolate(frame,[0,8,scene.voiceDuration-8,scene.voiceDuration],[0,1,1,0],clamp);
- const isInsert=scene.id==='02';
- const insertStart=84, insertDuration=108;
+ const isInsert=scene.id==='02'||scene.id==='05';
+ const insertStart=scene.id==='02'?84:102, insertDuration=108;
  return <AbsoluteFill style={{background:navy}}>
   <SceneVisual sceneId={scene.id}/>
   {isInsert&&<Sequence from={insertStart} durationInFrames={insertDuration}>
