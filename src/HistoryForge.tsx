@@ -66,7 +66,7 @@ const scenes: SceneData[] = [
 ];
 
 const PopUpCaptions: React.FC<{text: string; frame: number; duration: number}> = ({text, frame, duration}) => {
-  const words = text.split(/\\s+/);
+  const words = text.split(/\s+/);
   const activeIndex = Math.min(words.length - 1, Math.floor((frame / duration) * words.length));
   const wordFrames = duration / words.length;
   const activeProgress = frame - activeIndex * wordFrames;
