@@ -25,7 +25,7 @@ jobs:
         with:
           node-version: 20
       - name: Install dependencies
-        run: npm ci
+        run: npm install
       - name: Render 8-second vertical scene
         run: npx remotion render src/index.ts BlackHoleScene01 out/BlackHole_Scene01_Preview.mp4 --codec=h264 --concurrency=2
       - name: Upload preview
