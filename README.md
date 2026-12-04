@@ -1,27 +1,38 @@
 # HistoryForge HF001 — Where Do Photons Go When You Turn Off the Light?
 
-A 56-second vertical science documentary Short assembled with Remotion.
+Two comparable 56-second vertical science documentary editions, assembled with Remotion.
 
-## Output
-- 1080 × 1920 (9:16), 30 fps, 56 seconds
-- MP4: `out/HistoryForge_HF001_Final.mp4`
-- Seven original Google Flow animation clips and seven matching narration tracks
-- Scene title graphics and timed narration captions
-- Source video audio is muted so narration stays clear
+## Editions
+- **Original:** `HistoryForgeHF001` — original 3D-led cut, preserved unchanged.
+- **Motion Graphics:** `HistoryForgeHF001MotionGraphics` — 68% motion graphics (38s) + 32% selective 3D (18s).
+- Both editions: 1080 × 1920 (9:16), 30 fps, 56 seconds, same seven narration tracks and timeline.
 
-## Run in the Codespace terminal
+## Motion Graphics visual allocation
+| Scene | Duration | Visual treatment |
+|---|---:|---|
+| 01 | 6s | Motion graphics |
+| 02 | 8s | Original 3D clip |
+| 03 | 8s | Motion graphics |
+| 04 | 10s | Motion graphics |
+| 05 | 6s + 4s | Motion graphics + original 3D |
+| 06 | 8s | Motion graphics |
+| 07 | 6s | Original 3D clip |
+| **Total** | **56s** | **38s graphics + 18s 3D** |
 
-From the repository root, run these commands in order:
+No stock footage is used in this comparison. The original edition remains available as a separate composition.
+
+## Render in Codespaces
+From the repository root:
 
 ```bash
 git pull --ff-only
 bash scripts/setup_and_render.sh
+npm run render:motion
 ```
 
-The downloader reads the shared Google Drive folder and places the 7 videos and 7 voiceovers into the exact folders Remotion expects. The Drive folder must be shared as **Anyone with the link — Viewer**.
+The setup script downloads the 7 video clips and 7 voiceovers from the shared Google Drive folder. The Drive folder must be shared as **Anyone with the link — Viewer**.
 
 ## Expected source filenames
-
 Videos: `Scene_01.mp4` through `Scene_07.mp4`
 
 Voiceovers: `VO_1.mp3` through `VO_7.mp3` (zero-padded `VO_01.mp3` naming is also accepted).
@@ -37,9 +48,7 @@ Voiceovers: `VO_1.mp3` through `VO_7.mp3` (zero-padded `VO_01.mp3` naming is als
 | 06 | 00:42 | 8s | 7s |
 | 07 | 00:50 | 6s | 6s |
 
-Each narration starts with its matching scene. Visual tails remain after shorter narration tracks end. Source clips are not intentionally stretched or trimmed.
+Narration starts with its matching scene. Visual tails remain after shorter narration tracks end. Source clips are muted so narration stays clear. Existing captions are preserved in both editions.
 
-## Creative and scientific notes
-- No stock footage or added music is included.
-- Visual direction: cinematic realistic 3D science documentary with restrained cyan motion-graphic accents.
-- Scientific concepts: reflection/scattering, transmission/refraction, absorption, energy transfer and thermalization.
+## Scientific notes
+The graphics distinguish reflection, transmission and absorption. Absorption transfers photon energy to the material; the photon is not depicted as turning directly into a tiny ball of heat. Some transferred energy may eventually thermalize as heat.
