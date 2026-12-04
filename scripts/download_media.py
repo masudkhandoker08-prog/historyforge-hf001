@@ -10,7 +10,7 @@ VIDEO_DIR = ROOT / "public" / "videos"
 AUDIO_DIR = ROOT / "public" / "audio"
 
 def normalize(name):
-    return re.sub(r"\\s+", "", name).lower()
+    return re.sub(r"\s+", "", name).lower()
 
 def main():
     VIDEO_DIR.mkdir(parents=True, exist_ok=True)
@@ -61,17 +61,17 @@ def main():
             copied.append(target.relative_to(ROOT))
 
     if missing:
-        print("\\nMissing files:")
+        print("\nMissing files:")
         for name in missing:
             print(" -", name)
         raise SystemExit(
             "Some expected files were not found. Check filenames in Drive."
         )
 
-    print("\\nAll 14 media files are ready:")
+    print("\nAll 14 media files are ready:")
     for item in copied:
         print(" -", item)
-    print("\\nMedia download complete.")
+    print("\nMedia download complete.")
 
 if __name__ == "__main__":
     main()
