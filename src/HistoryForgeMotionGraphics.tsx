@@ -14,8 +14,17 @@ const C={bg:'#050b13',cyan:'#67e8f9',blue:'#8ab4ff',amber:'#fbbf24',white:'#f8fa
 const clamp={extrapolateLeft:'clamp' as const,extrapolateRight:'clamp' as const};
 const Backdrop:React.FC<{kicker:string;index:string;children:React.ReactNode}>=({kicker,index,children})=>{
 const f=useCurrentFrame();const fade=interpolate(f,[0,16],[0,1],clamp);
-return <AbsoluteFill style={{opacity:fade,background:'radial-gradient(ellipse at 50% 42%, #10263a 0%, '+C.bg+' 68%)',color:C.white,fontFamily:'Arial,sans-serif',overflow:'hidden'}}>
-<AbsoluteFill style={{opacity:.2,backgroundImage:'linear-gradient(rgba(103,232,249,.14) 1px, transparent 1px),linear-gradient(90deg, rgba(103,232,249,.14) 1px, transparent 1px)',backgroundSize:'72px 72px'}}/>
+return <AbsoluteFill style={{opacity:fade,background:'radial-gradient(ellipse at 50% 38%, #17344a 0%, #091522 42%, '+C.bg+' 82%)',color:C.white,fontFamily:'Arial,sans-serif',overflow:'hidden'}}>
+<AbsoluteFill style={{opacity:.16,backgroundImage:'linear-gradient(rgba(103,232,249,.18) 1px, transparent 1px),linear-gradient(90deg, rgba(103,232,249,.18) 1px, transparent 1px)',backgroundSize:'90px 90px'}}/>
+<svg viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice" style={{position:'absolute',inset:0,width:'100%',height:'100%',opacity:.72}}>
+<defs><radialGradient id="fullGlow"><stop offset="0%" stopColor="#67e8f9" stopOpacity=".24"/><stop offset="100%" stopColor="#67e8f9" stopOpacity="0"/></radialGradient><filter id="ambientBlur"><feGaussianBlur stdDeviation="7"/></filter></defs>
+<ellipse cx="540" cy="890" rx="520" ry="690" fill="url(#fullGlow)"/>
+{Array.from({length:64}).map((_,i)=>{const x=(i*173+Math.sin(i*2.1+f/48)*58+f*(i%3+1)*.55+1080)%1080;const y=(i*307+Math.cos(i*1.4+f/55)*80-f*(i%4+1)*.8+1920)%1920;const r=i%9===0?5:2.2;return <g key={i}><circle cx={x} cy={y} r={r*2.7} fill={i%4===0?C.amber:C.cyan} opacity=".12" filter="url(#ambientBlur)"/><circle cx={x} cy={y} r={r} fill={i%4===0?C.amber:C.cyan} opacity={.28+(i%5)*.1}/></g>})}
+{Array.from({length:9}).map((_,i)=>{const y=240+i*190+Math.sin(f/38+i)*28;return <path key={i} d={'M -80 '+y+' C 220 '+(y-90)+', 700 '+(y+90)+', 1160 '+(y-30)} fill="none" stroke={i%3===0?C.amber:C.cyan} strokeOpacity=".12" strokeWidth="2" strokeDasharray="12 24" strokeDashoffset={-f*(i+1)*.7}/>})}
+<path d="M-80 1510 C260 1260 700 1700 1160 1370" fill="none" stroke={C.cyan} strokeOpacity=".16" strokeWidth="3"/>
+<path d="M-80 420 C250 650 740 250 1160 510" fill="none" stroke={C.blue} strokeOpacity=".14" strokeWidth="3"/>
+</svg>
+<div style={{position:'absolute',inset:0,background:'linear-gradient(180deg,rgba(2,7,13,.3),transparent 22%,transparent 76%,rgba(2,7,13,.35))'}}/>
 <div style={{position:'absolute',top:78,left:72,right:72,display:'flex',justifyContent:'space-between',fontSize:22,letterSpacing:5,color:C.muted,fontWeight:700}}><span>HISTORYFORGE / SCIENCE</span><span>{index} — 07</span></div>
 <div style={{position:'absolute',top:148,left:72,fontSize:22,letterSpacing:4,color:C.cyan,fontWeight:800}}>{kicker}</div>{children}
 <div style={{position:'absolute',left:72,right:72,bottom:84,height:3,background:'rgba(103,232,249,.18)'}}><div style={{height:3,width:Math.min(100,((f+1)/300)*100)+'%',background:C.cyan,boxShadow:'0 0 14px '+C.cyan}}/></div>
