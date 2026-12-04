@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "start": "remotion studio src/index.ts",
-    "render": "remotion render src/index.ts HistoryForgeHF001 out/HistoryForge_HF001_Final.mp4"
+    "render": "remotion render src/index.ts HistoryForgeHF001 out/HistoryForge_HF001_Final.mp4",
+    "render:motion": "remotion render src/index.ts HistoryForgeHF001MotionGraphics out/HistoryForge_HF001_MotionGraphics_Edition.mp4"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.0",
