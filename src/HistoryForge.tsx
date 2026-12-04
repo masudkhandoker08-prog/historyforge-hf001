@@ -150,6 +150,7 @@ const Scene: React.FC<{scene: SceneData}> = ({scene}) => {
 
 export const HistoryForge: React.FC = () => (
   <AbsoluteFill style={{backgroundColor: '#05090d'}}>
+    <Audio src={staticFile('audio/ambient_music.wav')} volume={0.22} />
     {scenes.map((scene) => (
       <Sequence
         key={scene.id}
