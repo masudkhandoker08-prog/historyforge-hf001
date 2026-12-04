@@ -1,71 +1,160 @@
 import React from 'react';
-import {AbsoluteFill, Audio, OffthreadVideo, Sequence, staticFile} from 'remotion';
+import {
+  AbsoluteFill,
+  Audio,
+  OffthreadVideo,
+  Sequence,
+  interpolate,
+  staticFile,
+  useCurrentFrame,
+} from 'remotion';
 
-const scenes = [
-  {id: '01', start: 0, duration: 180, title: 'WHERE DOES THE LIGHT GO?'},
-  {id: '02', start: 180, duration: 240, title: 'LIGHT IS MADE OF PHOTONS'},
-  {id: '03', start: 420, duration: 240, title: 'THE BULB STOPS MAKING NEW PHOTONS'},
-  {id: '04', start: 660, duration: 300, title: 'REFLECTED • TRANSMITTED • ABSORBED'},
-  {id: '05', start: 960, duration: 300, title: 'ENERGY TRANSFERS TO MATTER'},
-  {id: '06', start: 1260, duration: 240, title: 'ENERGY CHANGES FORM'},
-  {id: '07', start: 1500, duration: 180, title: 'LIGHT DOES NOT SIMPLY VANISH'},
-] as const;
+type SceneData = {
+  id: string;
+  start: number;
+  duration: number;
+  voiceDuration: number;
+  title: string;
+  caption: string;
+  audioFile: string;
+};
 
-const Scene: React.FC<{id: string; title: string}> = ({id, title}) => {
+const scenes: SceneData[] = [
+  {
+    id: '01', start: 0, duration: 180, voiceDuration: 120,
+    title: 'WHERE DOES THE LIGHT GO?',
+    caption: 'When you turn off a light… where does all that light actually go?',
+    audioFile: 'VO_1.mp3',
+  },
+  {
+    id: '02', start: 180, duration: 240, voiceDuration: 210,
+    title: 'LIGHT IS MADE OF PHOTONS',
+    caption: 'A light bulb produces countless photons — tiny packets of electromagnetic energy — traveling at the speed of light.',
+    audioFile: 'VO_2.mp3',
+  },
+  {
+    id: '03', start: 420, duration: 240, voiceDuration: 240,
+    title: 'THE BULB STOPS MAKING NEW PHOTONS',
+    caption: "The moment you flip the switch, the bulb stops producing new photons. But the photons already released don't suddenly stop.",
+    audioFile: 'VO_3.mp3',
+  },
+  {
+    id: '04', start: 660, duration: 300, voiceDuration: 240,
+    title: 'REFLECTED • TRANSMITTED • ABSORBED',
+    caption: 'They keep traveling, bouncing off surfaces, passing through transparent materials, or getting absorbed by objects around the room.',
+    audioFile: 'VO_4.mp3',
+  },
+  {
+    id: '05', start: 960, duration: 300, voiceDuration: 210,
+    title: 'ENERGY TRANSFERS TO MATTER',
+    caption: 'When a photon is absorbed, its energy transfers to the material. Much of that energy eventually becomes heat.',
+    audioFile: 'VO_5.mp3',
+  },
+  {
+    id: '06', start: 1260, duration: 240, voiceDuration: 210,
+    title: 'ENERGY CHANGES FORM',
+    caption: "So the light hasn't simply vanished. Its energy has been transferred, transformed, or carried somewhere else.",
+    audioFile: 'VO_6.mp3',
+  },
+  {
+    id: '07', start: 1500, duration: 180, voiceDuration: 180,
+    title: 'LIGHT DOES NOT SIMPLY VANISH',
+    caption: "The next time you switch off a lamp, remember: darkness has a story you can't see.",
+    audioFile: 'VO_7.mp3',
+  },
+];
+
+const Scene: React.FC<{scene: SceneData}> = ({scene}) => {
+  const frame = useCurrentFrame();
+  const titleOpacity = interpolate(frame, [0, 14], [0, 1], {
+    extrapolateRight: 'clamp',
+  });
+  const accentWidth = interpolate(frame, [0, scene.duration - 1], [24, 180], {
+    extrapolateRight: 'clamp',
+  });
+  const captionOpacity = interpolate(
+    frame,
+    [0, 8, scene.voiceDuration - 8, scene.voiceDuration],
+    [0, 1, 1, 0],
+    {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'},
+  );
+
   return (
-    <AbsoluteFill>
+    <AbsoluteFill style={{backgroundColor: '#05090d'}}>
       <OffthreadVideo
-        src={staticFile(`videos/Scene_${id}.mp4`)}
+        src={staticFile(`videos/Scene_${scene.id}.mp4`)}
+        muted
         style={{width: '100%', height: '100%', objectFit: 'cover'}}
       />
+
       <AbsoluteFill
         style={{
           justifyContent: 'flex-end',
-          padding: 72,
+          paddingLeft: 68,
+          paddingRight: 68,
           paddingBottom: 150,
-          background: 'linear-gradient(transparent 55%, rgba(0,0,0,0.58))',
+          paddingTop: 120,
+          background:
+            'linear-gradient(180deg, rgba(0,0,0,0.12) 0%, transparent 28%, transparent 48%, rgba(0,0,0,0.78) 100%)',
         }}
       >
         <div
           style={{
-            color: 'white',
+            opacity: titleOpacity,
+            color: '#ffffff',
             fontFamily: 'Arial, sans-serif',
             fontSize: 38,
             fontWeight: 800,
-            letterSpacing: 1.5,
-            lineHeight: 1.2,
-            textShadow: '0 3px 18px rgba(0,0,0,0.8)',
+            letterSpacing: 1.4,
+            lineHeight: 1.18,
+            textShadow: '0 3px 18px rgba(0,0,0,0.85)',
+            maxWidth: 930,
           }}
         >
-          {title}
+          {scene.title}
         </div>
         <div
           style={{
-            width: 90,
+            width: accentWidth,
             height: 5,
-            marginTop: 22,
+            marginTop: 18,
+            marginBottom: 24,
             background: '#67e8f9',
-            boxShadow: '0 0 16px rgba(103,232,249,0.55)',
+            boxShadow: '0 0 18px rgba(103,232,249,0.6)',
           }}
         />
+        <div
+          style={{
+            opacity: captionOpacity,
+            color: '#ffffff',
+            fontFamily: 'Arial, sans-serif',
+            fontSize: 30,
+            fontWeight: 600,
+            lineHeight: 1.35,
+            textShadow: '0 2px 12px rgba(0,0,0,0.95)',
+            maxWidth: 940,
+            minHeight: 122,
+          }}
+        >
+          {scene.caption}
+        </div>
       </AbsoluteFill>
-      <Audio src={staticFile(`audio/VO_${id}.mp3`)} />
+
+      <Audio src={staticFile(`audio/${scene.audioFile}`)} />
     </AbsoluteFill>
   );
 };
 
-export const HistoryForge: React.FC = () => {
-  return (
-    <AbsoluteFill style={{backgroundColor: '#05090d'}}>
-      {scenes.map((scene) => (
-        <Sequence
-          key={scene.id}
-          from={scene.start}
-          durationInFrames={scene.duration}
-        >
-          <Scene id={scene.id} title={scene.title} />
-        </Sequence>
-      ))}
-    </AbsoluteFill>
-  );
-};
+export const HistoryForge: React.FC = () => (
+  <AbsoluteFill style={{backgroundColor: '#05090d'}}>
+    {scenes.map((scene) => (
+      <Sequence
+        key={scene.id}
+        from={scene.start}
+        durationInFrames={scene.duration}
+      >
+        <Scene scene={scene} />
+      </Sequence>
+    ))}
+  </AbsoluteFill>
+);
