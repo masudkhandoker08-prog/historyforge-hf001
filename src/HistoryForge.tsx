@@ -65,6 +65,64 @@ const scenes: SceneData[] = [
   },
 ];
 
+const PopUpCaptions: React.FC<{text: string; frame: number; duration: number}> = ({text, frame, duration}) => {
+  const words = text.split(/\\s+/);
+  const activeIndex = Math.min(words.length - 1, Math.floor((frame / duration) * words.length));
+  const wordFrames = duration / words.length;
+  const activeProgress = frame - activeIndex * wordFrames;
+  const activeScale = interpolate(activeProgress, [0, 5, 12], [0.82, 1.12, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+
+  return (
+    <div
+      style={{
+        display: 'flex',
+        flexWrap: 'wrap',
+        alignItems: 'center',
+        columnGap: 5,
+        rowGap: 10,
+        maxWidth: 950,
+        minHeight: 132,
+        padding: '12px 15px',
+        borderRadius: 18,
+        background: 'rgba(3, 10, 17, 0.48)',
+        border: '1px solid rgba(103, 232, 249, 0.16)',
+        backdropFilter: 'blur(8px)',
+      }}
+    >
+      {words.map((word, index) => {
+        const isActive = index === activeIndex;
+        const isPast = index < activeIndex;
+        return (
+          <span
+            key={index}
+            style={{
+              display: 'inline-block',
+              color: isActive ? '#06131a' : '#ffffff',
+              background: isActive ? '#67e8f9' : 'transparent',
+              opacity: isPast || isActive ? 1 : 0.42,
+              borderRadius: 8,
+              padding: isActive ? '3px 8px 5px' : '3px 2px 5px',
+              fontFamily: 'Arial, sans-serif',
+              fontSize: 30,
+              fontWeight: isActive ? 900 : 650,
+              lineHeight: 1.28,
+              textShadow: isActive ? 'none' : '0 2px 10px rgba(0,0,0,0.95)',
+              boxShadow: isActive ? '0 0 18px rgba(103,232,249,0.42)' : 'none',
+              transform: isActive ? `scale(${activeScale})` : 'scale(1)',
+              transformOrigin: 'center',
+            }}
+          >
+            {word}
+          </span>
+        );
+      })}
+    </div>
+  );
+};
+
 const Scene: React.FC<{scene: SceneData}> = ({scene}) => {
   const frame = useCurrentFrame();
   const titleOpacity = interpolate(frame, [0, 14], [0, 1], {
@@ -126,20 +184,12 @@ const Scene: React.FC<{scene: SceneData}> = ({scene}) => {
             boxShadow: '0 0 18px rgba(103,232,249,0.6)',
           }}
         />
-        <div
-          style={{
-            opacity: captionOpacity,
-            color: '#ffffff',
-            fontFamily: 'Arial, sans-serif',
-            fontSize: 30,
-            fontWeight: 600,
-            lineHeight: 1.35,
-            textShadow: '0 2px 12px rgba(0,0,0,0.95)',
-            maxWidth: 940,
-            minHeight: 122,
-          }}
-        >
-          {scene.caption}
+        <div style={{opacity: captionOpacity}}>
+          <PopUpCaptions
+            text={scene.caption}
+            frame={frame}
+            duration={scene.voiceDuration}
+          />
         </div>
       </AbsoluteFill>
 
