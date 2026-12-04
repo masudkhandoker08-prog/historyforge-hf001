@@ -1,5 +1,9 @@
 name: Render HistoryForge HF001
 
+concurrency:
+  group: hf001-render
+  cancel-in-progress: true
+
 on:
   workflow_dispatch:
   push:
