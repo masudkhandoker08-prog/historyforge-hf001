@@ -47,6 +47,9 @@ jobs:
       - name: Download the 14 source media files
         run: python scripts/download_media.py
 
+      - name: Generate original ambient background score
+        run: python scripts/generate_music.py
+
       - name: Render the final vertical Short
         run: npm run render -- --concurrency=2
 
