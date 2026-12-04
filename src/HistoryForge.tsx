@@ -1,4 +1,5 @@
 import React from 'react';
+import {MotionGraphics} from './MotionGraphics';
 import {
   AbsoluteFill,
   Audio,
@@ -86,6 +87,8 @@ const Scene: React.FC<{scene: SceneData}> = ({scene}) => {
         muted
         style={{width: '100%', height: '100%', objectFit: 'cover'}}
       />
+
+      <MotionGraphics sceneId={scene.id} />
 
       <AbsoluteFill
         style={{
