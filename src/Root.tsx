@@ -2,6 +2,7 @@ import React from 'react';
 import {Composition} from 'remotion';
 import {HistoryForge} from './HistoryForge';
 import {HistoryForgeMotionGraphics} from './HistoryForgeMotionGraphics';
+import {HistoryForgeFullScreen} from './HistoryForgeFullScreen';
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -9,6 +10,14 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="HistoryForgeHF001"
         component={HistoryForge}
+        durationInFrames={1680}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="HistoryForgeHF001FullScreen"
+        component={HistoryForgeFullScreen}
         durationInFrames={1680}
         fps={30}
         width={1080}
