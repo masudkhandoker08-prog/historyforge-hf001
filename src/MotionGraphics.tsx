@@ -67,9 +67,9 @@ const Scene04Paths: React.FC = () => {
   const frame = useCurrentFrame();
   const reveal = interpolate(frame, [12, 38], [0, 1], {extrapolateRight: 'clamp'});
   const cards = [
-    {x: 28, title: 'REFLECTION', sub: 'Bounces off a surface', color: cyan, path: 'M150 230 L235 150 L320 230'},
-    {x: 315, title: 'TRANSMISSION', sub: 'Passes through material', color: '#a5b4fc', path: 'M450 230 L450 150 L450 75'},
-    {x: 602, title: 'ABSORPTION', sub: 'Energy enters matter', color: amber, path: 'M750 230 L665 150 L580 230'},
+    {x: 28, title: 'REFLECTION', sub: 'Bounces off a surface', color: cyan, path: 'M450 164 L163 230'},
+    {x: 315, title: 'TRANSMISSION', sub: 'Passes through material', color: '#a5b4fc', path: 'M450 164 L450 230'},
+    {x: 602, title: 'ABSORPTION', sub: 'Energy enters matter', color: amber, path: 'M450 164 L737 230'},
   ];
   return (
     <Panel>
@@ -135,8 +135,13 @@ const Scene05Absorption: React.FC = () => {
 };
 
 export const MotionGraphics: React.FC<{sceneId: string}> = ({sceneId}) => {
-  if (sceneId === '02') return <Scene02Photon/>;
-  if (sceneId === '04') return <Scene04Paths/>;
-  if (sceneId === '05') return <Scene05Absorption/>;
-  return null;
+  const frame = useCurrentFrame();
+  const visibleFrames = sceneId === '02' ? 120 : 150;
+  const opacity = interpolate(frame, [0, 12, visibleFrames - 12, visibleFrames], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  let graphic: React.ReactNode = null;
+  if (sceneId === '02') graphic = <Scene02Photon/>;
+  if (sceneId === '04') graphic = <Scene04Paths/>;
+  if (sceneId === '05') graphic = <Scene05Absorption/>;
+  if (!graphic) return null;
+  return <AbsoluteFill style={{opacity}}>{graphic}</AbsoluteFill>;
 };
