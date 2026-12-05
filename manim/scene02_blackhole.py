@@ -116,3 +116,37 @@ class BlackHoleApproachStatic(Scene):
                            color=CYAN, stroke_width=1, stroke_opacity=0.5))
         self.add(ticks)
         self.wait(1)
+
+
+class BlackHoleApproachAnimation(BlackHoleApproachStatic):
+    """10-second animated reveal using the exact approved static composition."""
+    def construct(self):
+        super().construct()
+
+        # Reuse the approved artwork exactly; reveal it in clear visual layers.
+        layers = list(self.mobjects)
+        self.remove(*layers)
+
+        # Layer order follows the approved static scene's add() order.
+        self.play(FadeIn(VGroup(*layers[:5]), lag_ratio=0.12), run_time=1.4)
+        self.play(Create(layers[5]), run_time=2.0)
+        self.play(
+            FadeIn(VGroup(*layers[6:10]), lag_ratio=0.18),
+            run_time=1.25
+        )
+        self.play(
+            Create(VGroup(*layers[10:12])),
+            FadeIn(VGroup(*layers[12:17]), lag_ratio=0.12),
+            run_time=1.7
+        )
+        self.play(
+            FadeIn(VGroup(*layers[17:]), lag_ratio=0.12),
+            run_time=0.9
+        )
+
+        # Subtle energy pulse around the accretion disc; no layout changes.
+        self.play(
+            Indicate(VGroup(*layers[6:9]), color=PALE, scale_factor=1.06),
+            run_time=1.0
+        )
+        self.wait(0.75)
