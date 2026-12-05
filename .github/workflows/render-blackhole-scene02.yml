@@ -41,6 +41,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: HF-BlackHole-Scene02-Animation
-          path: media/videos/scene02_blackhole/1080p30/BlackHoleApproachAnimation.mp4
+          path: media/videos/scene02_blackhole/1920p30/BlackHoleApproachAnimation.mp4
           if-no-files-found: error
           retention-days: 7
