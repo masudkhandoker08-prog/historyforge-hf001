@@ -23,27 +23,27 @@ const StarField: React.FC<{frame: number}> = ({frame}) => (
 const AccretionDisk: React.FC<{frame: number}> = ({frame}) => {
   const spin = frame * 0.008;
   return (
-    <group rotation={[0.98, 0, -0.12]} rotation-y={spin}>
-      <mesh scale={[1, 0.30, 1]} rotation={[Math.PI / 2, 0, 0]}>
+    <group rotation={[0.62, 0, -0.12]} rotation-y={spin}>
+      <mesh scale={[1, 0.30, 1]} >
         <torusGeometry args={[2.05, 0.34, 24, 180]} />
-        <meshBasicMaterial color="#ff6a24" transparent opacity={0.12} side={2} />
+        <meshBasicMaterial color="#ff6a24" transparent opacity={0.22} side={2} />
       </mesh>
-      <mesh scale={[1, 0.28, 1]} rotation={[Math.PI / 2, 0, 0]}>
+      <mesh scale={[1, 0.28, 1]} >
         <torusGeometry args={[2.02, 0.20, 20, 180]} />
-        <meshStandardMaterial color="#e95b22" emissive="#ff4a12" emissiveIntensity={2.4} metalness={0.25} roughness={0.3} transparent opacity={0.78} side={2} />
+        <meshBasicMaterial color="#ff6a24" transparent opacity={0.88} side={2} />
       </mesh>
-      <mesh scale={[1, 0.25, 1]} rotation={[Math.PI / 2, 0, 0]}>
+      <mesh scale={[1, 0.25, 1]} >
         <torusGeometry args={[1.76, 0.075, 16, 180]} />
-        <meshStandardMaterial color="#ffe0a4" emissive="#ffb45e" emissiveIntensity={3.5} roughness={0.22} transparent opacity={0.92} side={2} />
+        <meshBasicMaterial color="#fff0c2" transparent opacity={0.96} side={2} />
       </mesh>
-      <mesh scale={[1, 0.22, 1]} rotation={[Math.PI / 2, 0, 0]}>
+      <mesh scale={[1, 0.22, 1]} >
         <torusGeometry args={[2.38, 0.045, 12, 180]} />
-        <meshStandardMaterial color="#4fcaff" emissive="#148bd2" emissiveIntensity={2.2} roughness={0.25} transparent opacity={0.68} side={2} />
+        <meshBasicMaterial color="#36bfff" transparent opacity={0.78} side={2} />
       </mesh>
       {Array.from({length: 9}, (_, i) => (
         <mesh key={i} rotation={[0, 0, spin * (i % 2 ? 1 : -1) + i * 0.7]} scale={[1, 0.24, 1]}>
           <torusGeometry args={[1.62 + i * 0.105, 0.012 + (i % 3) * 0.008, 6, 140]} />
-          <meshBasicMaterial color={i % 3 === 0 ? '#b9f4ff' : '#ff9a55'} transparent opacity={0.45} />
+          <meshBasicMaterial color={i % 3 === 0 ? '#b9f4ff' : '#ff9a55'} transparent opacity={0.72} />
         </mesh>
       ))}
     </group>
@@ -80,7 +80,7 @@ export const BlackHoleReal3DTest: React.FC = () => {
             <sphereGeometry args={[0.92, 64, 64]} />
             <meshBasicMaterial color="#000000" />
           </mesh>
-          <mesh rotation={[Math.PI / 2, 0, 0]} scale={[1, 0.27, 1]}>
+          <mesh  scale={[1, 0.27, 1]}>
             <torusGeometry args={[1.02, 0.045, 16, 180]} />
             <meshBasicMaterial color="#d8f5ff" transparent opacity={0.9} />
           </mesh>
@@ -88,7 +88,7 @@ export const BlackHoleReal3DTest: React.FC = () => {
             <sphereGeometry args={[0.94, 48, 48]} />
             <meshBasicMaterial color="#000000" />
           </mesh>
-          <mesh rotation={[Math.PI / 2, 0, 0]} scale={[1, 0.28, 1]}>
+          <mesh  scale={[1, 0.28, 1]}>
             <torusGeometry args={[1.24, 0.018, 8, 180]} />
             <meshBasicMaterial color="#69dfff" transparent opacity={0.5} />
           </mesh>
