@@ -48,10 +48,10 @@ class BlackHoleApproachStatic(Scene):
         def warp(x, y):
             dx, dy = x - bh[0], y - bh[1]
             r = np.sqrt(dx*dx + dy*dy) + 0.12
-            depression = 0.78 * np.exp(-(r*r) / 1.65)
+            depression = 1.18 * np.exp(-(r*r) / 1.45)
             # Stronger lens-like inward bend and slight vertical depression.
-            xx = x - 0.16 * dx * np.exp(-(r*r) / 2.3)
-            yy = y - depression + 0.12 * np.sin(1.1*x) * np.exp(-(r*r) / 2.8)
+            xx = x - 0.24 * dx * np.exp(-(r*r) / 1.9)
+            yy = y - depression + 0.18 * np.sin(1.1*x) * np.exp(-(r*r) / 2.2)
             return np.array([xx, yy, 0])
 
         mesh = VGroup()
