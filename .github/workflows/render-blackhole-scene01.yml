@@ -8,6 +8,7 @@ on:
       - "src/BlackHoleReal3DTest.tsx"
       - "src/Root.tsx"
       - "package.json"
+      - "remotion.config.ts"
       - ".github/workflows/render-blackhole-scene01.yml"
   workflow_dispatch:
 
