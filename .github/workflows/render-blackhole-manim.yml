@@ -1,0 +1,58 @@
+name: Render HistoryForge Black Hole Full Short (Manim)
+
+on:
+  push:
+    branches:
+      - blackhole-scene01
+    paths:
+      - "manim/**"
+      - ".github/workflows/render-blackhole-manim.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render-blackhole-short:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+
+      - name: Install system dependencies for Manim
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libcairo2-dev libpango1.0-dev pkg-config python3-dev
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install Manim Community Edition
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "manim==0.19.0"
+
+      - name: Render complete 60-second vertical video
+        run: |
+          manim -qh --fps 30 -r 1080,1920 \
+            --media_dir ./manim_media \
+            manim/blackhole_short.py BlackHoleShort \
+            -o HistoryForge_BlackHole_60s.mp4
+
+      - name: Verify rendered video
+        run: |
+          VIDEO=$(find manim_media -type f -name "HistoryForge_BlackHole_60s.mp4" | head -n 1)
+          test -n "$VIDEO"
+          ffprobe -v error -show_entries format=duration -show_entries stream=codec_name,width,height,r_frame_rate -of json "$VIDEO"
+
+      - name: Upload complete video
+        uses: actions/upload-artifact@v4
+        with:
+          name: HistoryForge-BlackHole-Full-Short-Manim
+          path: manim_media/**/HistoryForge_BlackHole_60s.mp4
+          if-no-files-found: error
+          retention-days: 7
