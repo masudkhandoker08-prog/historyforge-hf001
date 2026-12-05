@@ -30,7 +30,7 @@ class TimeDilationStatic(Scene):
 
         for x in np.arange(-3.8, 3.81, 0.38):
             self.add(Line([x, -7.35, 0], [x, 7.35, 0],
-                          color=BLUE, stroke_width=0.55, stroke_opacity=0.13))
+                          color=BLUE, stroke_width=0.95, stroke_opacity=0.30))
         for y in np.arange(-7.3, 7.31, 0.38):
             self.add(Line([-3.95, y, 0], [3.95, y, 0],
                           color=BLUE, stroke_width=0.55, stroke_opacity=0.13))
@@ -53,12 +53,12 @@ class TimeDilationStatic(Scene):
             mesh.add(ParametricFunction(
                 lambda t, y0=y0: warped(t, y0),
                 t_range=[-3.72, 3.72], color=CYAN if abs(y0) > 0.7 else BLUE,
-                stroke_width=0.9, stroke_opacity=0.42))
+                stroke_width=1.35, stroke_opacity=0.68))
         for x0 in np.linspace(-3.72, 3.72, 25):
             mesh.add(ParametricFunction(
                 lambda t, x0=x0: warped(x0, t),
                 t_range=[-2.1, 2.1], color=BLUE,
-                stroke_width=0.7, stroke_opacity=0.34))
+                stroke_width=1.15, stroke_opacity=0.58))
         self.add(mesh)
 
         # Two matching clocks, arranged side-by-side across the central band.
