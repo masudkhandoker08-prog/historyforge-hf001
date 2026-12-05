@@ -1,0 +1,32 @@
+name: Download Black Hole Assets from Drive
+
+on:
+  push:
+    paths:
+      - ".github/workflows/download-blackhole-folder.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install Google Drive downloader
+        run: python -m pip install --upgrade gdown
+      - name: Download shared folder
+        run: |
+          mkdir -p blackhole_assets
+          gdown --folder "https://drive.google.com/drive/folders/1hZrj3JiAQygZwwJyTXCck5i9wQ5EDOUV" --output blackhole_assets --remaining-ok
+          echo "Downloaded files:"
+          find blackhole_assets -type f -printf '%p %s bytes\n'
+          count=$(find blackhole_assets -type f | wc -l)
+          echo "Total files: $count"
+          test "$count" -ge 12
+      - name: Upload all downloaded assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: blackhole-source-assets
+          path: blackhole_assets/
+          retention-days: 2
