@@ -90,6 +90,7 @@ class SpaghettificationStatic(Scene):
         astronaut.add(helmet_glow, helmet, visor, torso, chest, left_arm,
                       left_hand, right_arm, right_hand, near_leg, near_boot,
                       far_leg, far_boot)
+        astronaut.scale(0.76)
         self.add(astronaut)
 
         # Tidal-force arrows point away from the astronaut's center:
@@ -110,13 +111,13 @@ class SpaghettificationStatic(Scene):
 
         # Black-hole shadow and lensing rings to the right of the astronaut.
         bh_center = [2.85, 0.05, 0]
-        ring_glow = Ellipse(width=1.65, height=0.62, color=BLUE,
-                            stroke_width=13, stroke_opacity=0.16).move_to(bh_center)
-        ring = Ellipse(width=1.65, height=0.62, color=CYAN,
-                       stroke_width=2.4).move_to(bh_center)
-        ring2 = Ellipse(width=1.18, height=0.42, color=PALE,
-                        stroke_width=1.1, stroke_opacity=0.72).move_to(bh_center)
-        shadow = Circle(radius=0.30, color="#000000",
+        ring_glow = Ellipse(width=2.35, height=0.92, color=BLUE,
+                            stroke_width=17, stroke_opacity=0.20).move_to(bh_center)
+        ring = Ellipse(width=2.35, height=0.92, color=CYAN,
+                       stroke_width=3.2).move_to(bh_center)
+        ring2 = Ellipse(width=1.78, height=0.66, color=PALE,
+                        stroke_width=1.8, stroke_opacity=0.82).move_to(bh_center)
+        shadow = Circle(radius=0.46, color="#000000",
                         fill_opacity=1, stroke_width=0).move_to(bh_center)
         self.add(ring_glow, ring, ring2, shadow)
         bh_label = Text("BLACK HOLE", font="DejaVu Sans", font_size=13, color=PALE)
