@@ -1,4 +1,4 @@
-name: Render Black Hole Scene 04 Static Preview
+name: Render Black Hole Scene 04 Time Dilation Animation
 
 on:
   push:
@@ -29,12 +29,12 @@ jobs:
           python-version: "3.11"
       - name: Install Manim
         run: python -m pip install --upgrade pip manim==0.19.0
-      - name: Render static preview
-        run: manim -qh -s --fps 30 manim/scene04_time_dilation.py TimeDilationStatic
-      - name: Upload PNG preview
+      - name: Render animated scene
+        run: manim -qh --fps 30 manim/scene04_time_dilation.py TimeDilationAnimation
+      - name: Upload animated MP4
         uses: actions/upload-artifact@v4
         with:
-          name: HF-BlackHole-Scene04-Static-Preview
-          path: media/images/scene04_time_dilation/TimeDilationStatic_ManimCE_v0.19.0.png
+          name: HF-BlackHole-Scene04-Animation
+          path: media/videos/scene04_time_dilation/1920p30/TimeDilationAnimation.mp4
           if-no-files-found: error
           retention-days: 7
