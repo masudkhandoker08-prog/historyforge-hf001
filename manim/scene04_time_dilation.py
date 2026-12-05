@@ -134,3 +134,16 @@ class TimeDilationStatic(Scene):
                            color=CYAN, stroke_width=1, stroke_opacity=0.48))
         self.add(ticks)
         self.wait(1)
+
+class TimeDilationAnimation(TimeDilationStatic):
+    """Reveal the exact approved static composition in animated layers."""
+    def construct(self):
+        super().construct()
+        layers = list(self.mobjects)
+        self.remove(*layers)
+        # Reveal the approved grid and scientific elements progressively.
+        self.play(FadeIn(VGroup(*layers[:3]), lag_ratio=0.035), run_time=1.4)
+        self.play(FadeIn(VGroup(*layers[3:]), lag_ratio=0.045), run_time=5.0)
+        # Brief emphasis on the warped spacetime field and clock comparison.
+        self.play(Indicate(VGroup(*layers[3:]), color=PALE, scale_factor=1.015), run_time=1.2)
+        self.wait(0.6)
