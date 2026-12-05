@@ -1,6 +1,11 @@
 name: Assemble Black Hole Short with 6 Voiceovers
 
 on:
+  push:
+    branches:
+      - blackhole-scene01
+    paths:
+      - ".github/workflows/assemble-blackhole-voiceovers.yml"
   workflow_dispatch:
 
 permissions:
