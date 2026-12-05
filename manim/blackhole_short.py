@@ -129,7 +129,7 @@ class BlackHoleShort(Scene):
         self.play(FadeOut(diver), Flash(DOWN*0.25, color=WHITE, flash_radius=0.8), run_time=1)
         no_escape = label("NOT EVEN LIGHT CAN ESCAPE", 27, CYAN).move_to(DOWN*4.8)
         self.play(FadeIn(no_escape, shift=UP*0.2), run_time=1)
-        self.wait(2)
+        self.wait(1)
 
         # SCENE 4 — TIME DILATION (28–40s)
         self.play(FadeOut(VGroup(h3, horizon, horizon_glow, event, sub, fallpath, no_escape)), run_time=1)
@@ -193,4 +193,4 @@ class BlackHoleShort(Scene):
         self.play(FadeIn(mystery, shift=UP*0.2), run_time=2)
         self.play(FadeIn(unknown), run_time=2)
         self.play(FadeIn(final_line, scale=0.9), final_hole.animate.scale(1.05), run_time=2)
-        self.wait(2)
+        self.wait(1)
