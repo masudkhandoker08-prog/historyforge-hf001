@@ -1,13 +1,13 @@
-name: Render HistoryForge Black Hole Scene 01
+name: Render HistoryForge Black Hole Scene 02
 
 on:
   push:
     branches:
-      - blackhole-scene02
+      - blackhole-scene01
     paths:
       - "src/BlackHoleScene02.tsx"
       - "src/Root.tsx"
-      - ".github/workflows/render-blackhole-scene02.yml"
+      - ".github/workflows/render-blackhole-scene01.yml"
   workflow_dispatch:
 
 permissions:
