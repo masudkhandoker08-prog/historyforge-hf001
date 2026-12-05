@@ -3,10 +3,10 @@ import {ThreeCanvas} from '@remotion/three';
 import {interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
 
 const clamp = {extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const};
-const stars = Array.from({length: 150}, (_, i) => {
+const stars = Array.from({length: 170}, (_, i) => {
   const a = i * 2.399963;
-  const r = 4.2 + ((i * 37) % 100) / 100 * 7.5;
-  return {position: [Math.cos(a) * r, Math.sin(a * 1.31) * r * 1.45, Math.sin(a) * r] as [number, number, number], size: 0.012 + (i % 5) * 0.006};
+  const r = 4.5 + ((i * 37) % 100) / 100 * 8;
+  return {position: [Math.cos(a) * r, Math.sin(a * 1.31) * r * 1.45, Math.sin(a) * r] as [number, number, number], size: 0.009 + (i % 5) * 0.005};
 });
 
 const StarField: React.FC<{frame: number}> = ({frame}) => (
@@ -14,38 +14,40 @@ const StarField: React.FC<{frame: number}> = ({frame}) => (
     {stars.map((s, i) => (
       <mesh key={i} position={s.position} scale={s.size}>
         <sphereGeometry args={[1, 6, 6]} />
-        <meshBasicMaterial color={i % 11 === 0 ? '#8edfff' : '#d8e9ff'} transparent opacity={0.48 + 0.28 * Math.sin(frame * 0.035 + i)} />
+        <meshBasicMaterial color={i % 13 === 0 ? '#9be7ff' : '#d9e9ff'} transparent opacity={0.45 + 0.35 * Math.sin(frame * 0.035 + i)} />
       </mesh>
     ))}
   </>
 );
 
 const AccretionDisk: React.FC<{frame: number}> = ({frame}) => {
-  const spin = frame * 0.008;
+  const spin = frame * 0.012;
   return (
-    <group rotation={[0.62, 0, -0.12]} rotation-y={spin}>
-      <mesh scale={[1, 0.30, 1]} >
-        <torusGeometry args={[2.05, 0.34, 24, 180]} />
-        <meshBasicMaterial color="#ff6a24" transparent opacity={0.22} side={2} />
+    <group rotation={[0.58, 0, spin]}>
+      <mesh>
+        <torusGeometry args={[2.18, 0.24, 24, 220]} />
+        <meshBasicMaterial color="#ff6b25" transparent opacity={0.22} side={2} />
       </mesh>
-      <mesh scale={[1, 0.28, 1]} >
-        <torusGeometry args={[2.02, 0.20, 20, 180]} />
-        <meshBasicMaterial color="#ff6a24" transparent opacity={0.88} side={2} />
+      <mesh>
+        <torusGeometry args={[2.12, 0.12, 20, 220]} />
+        <meshBasicMaterial color="#ff762e" transparent opacity={0.92} side={2} />
       </mesh>
-      <mesh scale={[1, 0.25, 1]} >
-        <torusGeometry args={[1.76, 0.075, 16, 180]} />
-        <meshBasicMaterial color="#fff0c2" transparent opacity={0.96} side={2} />
+      <mesh>
+        <torusGeometry args={[1.78, 0.065, 16, 200]} />
+        <meshBasicMaterial color="#fff0c5" transparent opacity={0.98} side={2} />
       </mesh>
-      <mesh scale={[1, 0.22, 1]} >
-        <torusGeometry args={[2.38, 0.045, 12, 180]} />
-        <meshBasicMaterial color="#36bfff" transparent opacity={0.78} side={2} />
+      <mesh>
+        <torusGeometry args={[2.52, 0.045, 12, 220]} />
+        <meshBasicMaterial color="#38c8ff" transparent opacity={0.82} side={2} />
       </mesh>
-      {Array.from({length: 9}, (_, i) => (
-        <mesh key={i} rotation={[0, 0, spin * (i % 2 ? 1 : -1) + i * 0.7]} scale={[1, 0.24, 1]}>
-          <torusGeometry args={[1.62 + i * 0.105, 0.012 + (i % 3) * 0.008, 6, 140]} />
-          <meshBasicMaterial color={i % 3 === 0 ? '#b9f4ff' : '#ff9a55'} transparent opacity={0.72} />
-        </mesh>
-      ))}
+      <mesh rotation={[0.04, 0, -spin * 1.7]}>
+        <torusGeometry args={[2.82, 0.018, 8, 220]} />
+        <meshBasicMaterial color="#b3efff" transparent opacity={0.48} />
+      </mesh>
+      <mesh rotation={[0, 0, spin * 1.4]}>
+        <torusGeometry args={[1.48, 0.025, 8, 180]} />
+        <meshBasicMaterial color="#ffb36b" transparent opacity={0.78} />
+      </mesh>
     </group>
   );
 };
@@ -53,48 +55,43 @@ const AccretionDisk: React.FC<{frame: number}> = ({frame}) => {
 export const BlackHoleReal3DTest: React.FC = () => {
   const frame = useCurrentFrame();
   const {width, height} = useVideoConfig();
-  const cameraZ = interpolate(frame, [0, 239], [10.5, 7.3], clamp);
-  const cameraX = interpolate(frame, [0, 239], [-0.28, 0.22], clamp);
-  const glow = interpolate(frame, [0, 90, 180, 239], [1.2, 2.1, 2.8, 2.2], clamp);
-  const fade = interpolate(frame, [0, 220, 239], [0.72, 0.72, 0.96], clamp);
+  const cameraZ = interpolate(frame, [0, 239], [10.8, 8.0], clamp);
+  const cameraX = interpolate(frame, [0, 239], [-0.16, 0.14], clamp);
+  const glow = interpolate(frame, [0, 90, 180, 239], [1.1, 1.7, 2.3, 2.0], clamp);
 
   return (
     <div style={{width: '100%', height: '100%', background: '#02040a'}}>
       <ThreeCanvas
         width={width}
         height={height}
-        camera={{position: [cameraX, 0.12, cameraZ], fov: 38, near: 0.1, far: 100}}
+        camera={{position: [cameraX, 0.08, cameraZ], fov: 38, near: 0.1, far: 100}}
         gl={{antialias: true, alpha: false, powerPreference: 'high-performance'}}
         dpr={1}
         style={{width: '100%', height: '100%', background: '#02040a'}}
       >
         <color attach="background" args={['#02040a']} />
-        <fog attach="fog" args={['#02040a', 11, 24]} />
-        <ambientLight intensity={0.34} />
-        <pointLight position={[0, 3.2, 4]} intensity={glow * 5} color="#ff9a57" distance={12} />
-        <pointLight position={[-4, -2, -3]} intensity={3.2} color="#35bfff" distance={14} />
+        <fog attach="fog" args={['#02040a', 12, 25]} />
+        <ambientLight intensity={0.3} />
+        <pointLight position={[0, 3.2, 4]} intensity={glow * 4} color="#ff9a57" distance={13} />
+        <pointLight position={[-4, -2, -3]} intensity={2.8} color="#35bfff" distance={14} />
         <StarField frame={frame} />
-        <group rotation={[0.05, frame * 0.002, 0]}>
+        <group rotation={[0.02, frame * 0.002, 0]}>
           <AccretionDisk frame={frame} />
-          <mesh scale={1.18}>
-            <sphereGeometry args={[0.92, 64, 64]} />
+          <mesh scale={1.08}>
+            <sphereGeometry args={[1, 64, 64]} />
             <meshBasicMaterial color="#000000" />
           </mesh>
-          <mesh  scale={[1, 0.27, 1]}>
-            <torusGeometry args={[1.02, 0.045, 16, 180]} />
-            <meshBasicMaterial color="#d8f5ff" transparent opacity={0.9} />
+          <mesh rotation={[0.58, 0, 0]}>
+            <torusGeometry args={[1.12, 0.035, 16, 180]} />
+            <meshBasicMaterial color="#e6faff" transparent opacity={0.95} />
           </mesh>
-          <mesh scale={1.24}>
-            <sphereGeometry args={[0.94, 48, 48]} />
+          <mesh scale={1.12}>
+            <sphereGeometry args={[0.97, 48, 48]} />
             <meshBasicMaterial color="#000000" />
-          </mesh>
-          <mesh  scale={[1, 0.28, 1]}>
-            <torusGeometry args={[1.24, 0.018, 8, 180]} />
-            <meshBasicMaterial color="#69dfff" transparent opacity={0.5} />
           </mesh>
         </group>
       </ThreeCanvas>
-      <div style={{position: 'absolute', inset: 0, pointerEvents: 'none', background: 'radial-gradient(ellipse at 50% 50%, transparent 30%, rgba(0,0,0,0.16) 67%, rgba(0,0,0,0.72) 100%)', opacity: fade}} />
+      <div style={{position: 'absolute', inset: 0, pointerEvents: 'none', background: 'radial-gradient(ellipse at 50% 50%, transparent 28%, rgba(0,0,0,0.14) 67%, rgba(0,0,0,0.68) 100%)'}} />
     </div>
   );
 };
