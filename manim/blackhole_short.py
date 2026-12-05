@@ -2,195 +2,221 @@ from manim import *
 import numpy as np
 import random
 
-# HistoryForge | What Happens If You Fall Into a Black Hole?
-# 9:16, 1080x1920, 30fps, 60 seconds.
+# HISTORYFORGE — BLACK HOLE
+# Premium educational motion design | vertical 9:16 | 1080x1920 | 30fps
 config.pixel_width = 1080
 config.pixel_height = 1920
 config.frame_width = 9
 config.frame_height = 16
 config.frame_rate = 30
 
-BG = "#030812"
-CYAN = "#72DFFF"
-ICE = "#DDF7FF"
-AMBER = "#FFB875"
-MUTED = "#6E9DB4"
-WHITE = "#F5FBFF"
+BG = "#050812"
+WHITE = "#F4F7FF"
+CYAN = "#76E5FF"
+BLUE = "#398DFF"
+GOLD = "#FFB86B"
+PALE = "#B9D8E8"
+DIM = "#527184"
+FONT = "DejaVu Sans"
 
-def label(txt, size=30, color=WHITE, weight=BOLD):
-    return Text(txt, font="DejaVu Sans", font_size=size, color=color, weight=weight)
 
-def starfield(seed=7, count=95):
-    random.seed(seed)
-    dots = VGroup()
+def txt(s, size=30, color=WHITE, weight=NORMAL):
+    return Text(s, font=FONT, font_size=size, color=color, weight=weight)
+
+
+def title_block(kicker, headline, color=CYAN):
+    a = txt(kicker.upper(), 18, color, BOLD).move_to(UP * 6.1)
+    b = txt(headline.upper(), 32, WHITE, BOLD).move_to(UP * 5.35)
+    return VGroup(a, b)
+
+
+def stars(seed=12, count=115):
+    rng = random.Random(seed)
+    group = VGroup()
     for _ in range(count):
-        x = random.uniform(-4.2, 4.2)
-        y = random.uniform(-7.4, 7.4)
-        r = random.uniform(0.008, 0.025)
-        d = Dot([x, y, 0], radius=r, color=random.choice([WHITE, CYAN, MUTED]))
-        d.set_opacity(random.uniform(0.18, 0.7))
-        dots.add(d)
-    return dots
+        p = [rng.uniform(-4.35, 4.35), rng.uniform(-7.6, 7.6), 0]
+        d = Dot(p, radius=rng.uniform(0.008, 0.023), color=rng.choice([WHITE, CYAN, PALE]))
+        d.set_opacity(rng.uniform(0.15, 0.55))
+        group.add(d)
+    return group
 
-def hole(radius=1.0, center=ORIGIN, disk=True):
+
+def glow_ring(radius, color, width=3, glow_factor=1.0, center=ORIGIN):
+    ring = VGroup()
+    # Layered translucent strokes create a soft bloom in standard Cairo renders.
+    for i, opacity in enumerate([0.035, 0.065, 0.12, 0.30, 0.82]):
+        sw = width + (5-i) * 5.0 * glow_factor
+        c = Circle(radius=radius, color=color, stroke_width=sw).move_to(center)
+        c.set_stroke(color=color, width=sw, opacity=opacity * min(glow_factor, 1.5))
+        ring.add(c)
+    # Use Manim's native glow when supported by the installed renderer.
+    if hasattr(ring, "set_glow_factor"):
+        ring.set_glow_factor(glow_factor)
+    return ring
+
+
+def black_hole(center=ORIGIN, scale=1.0):
     c = np.array(center, dtype=float)
-    g = VGroup()
-    # luminous gravitational lens / photon ring
-    outer = Circle(radius=radius*1.22, color=CYAN, stroke_width=3).move_to(c).set_opacity(0.58)
-    glow = Circle(radius=radius*1.08, color=CYAN, stroke_width=13).move_to(c).set_opacity(0.10)
-    core = Circle(radius=radius, color="#000000", stroke_width=1, fill_opacity=1).move_to(c)
-    rim = Circle(radius=radius*1.025, color=WHITE, stroke_width=2).move_to(c).set_opacity(0.78)
-    g.add(glow, outer, core, rim)
-    if disk:
-        e1 = Ellipse(width=radius*3.9, height=radius*0.82, color=AMBER, stroke_width=7).move_to(c+DOWN*0.05).set_opacity(0.78)
-        e2 = Ellipse(width=radius*3.5, height=radius*0.54, color=CYAN, stroke_width=3).move_to(c+DOWN*0.03).set_opacity(0.62)
-        e3 = Ellipse(width=radius*4.25, height=radius*1.05, color="#D18B62", stroke_width=2).move_to(c+DOWN*0.04).set_opacity(0.30)
-        g.add(e3, e1, e2, core, rim)
-    return g
+    disk = VGroup()
+    # Accretion disk: layered elliptical bands with warm-to-cool luminous edges.
+    for w, h, col, sw, op in [
+        (4.5, 1.34, "#7B3F2B", 15, 0.18),
+        (4.15, 1.12, "#E77C42", 10, 0.34),
+        (3.75, 0.88, GOLD, 7, 0.78),
+        (3.35, 0.62, "#FFF0C9", 3, 0.88),
+        (4.75, 1.55, BLUE, 3, 0.28),
+    ]:
+        e = Ellipse(width=w, height=h, color=col, stroke_width=sw)
+        e.move_to(c + DOWN * 0.08)
+        e.set_stroke(col, width=sw, opacity=op)
+        disk.add(e)
+    # Extra halo layers simulate a glowing gradient around the photon ring.
+    halo = glow_ring(1.14, CYAN, 2, 1.35, c)
+    core = Circle(radius=1.0, stroke_width=0, fill_color="#000000", fill_opacity=1).move_to(c)
+    rim = Circle(radius=1.025, color="#E8FBFF", stroke_width=2).move_to(c).set_opacity(0.9)
+    return VGroup(disk, halo, core, rim).scale(scale).move_to(c)
 
-def spacetime_grid(center=ORIGIN, radius=1.2, color=CYAN):
-    cx, cy, _ = center
-    grid = VGroup()
-    # Curved radial spokes
-    for i in range(17):
-        a = TAU*i/17
-        pts = []
-        for r in np.linspace(radius*1.08, 3.7, 45):
-            bend = 0.48*np.exp(-((r-radius*1.3)/1.1)**2)
-            rr = r + bend
-            pts.append([cx+rr*np.cos(a), cy+rr*np.sin(a)*0.68, 0])
-        path = VMobject().set_points_smoothly([np.array(p) for p in pts])
-        path.set_stroke(color=color, width=1.2, opacity=0.24)
-        grid.add(path)
-    # Elliptical contours around the well
-    for k in range(1, 8):
-        e = Ellipse(width=radius*2 + k*0.58, height=(radius*2 + k*0.58)*0.56,
-                    color=color, stroke_width=1.1).move_to(center)
-        e.set_opacity(0.22-k*0.018)
-        grid.add(e)
-    return grid
 
-def astronaut(color=ICE, scale=1.0):
-    head = Circle(radius=0.13, color=color, fill_opacity=1, stroke_width=1)
-    body = Line(UP*0.0, DOWN*0.38, color=color, stroke_width=5)
-    arms = VGroup(Line(UP*0.12, LEFT*0.23+UP*0.02, color=color, stroke_width=4),
-                  Line(UP*0.12, RIGHT*0.23+UP*0.02, color=color, stroke_width=4))
-    legs = VGroup(Line(DOWN*0.38, DOWN*0.65+LEFT*0.13, color=color, stroke_width=4),
-                  Line(DOWN*0.38, DOWN*0.65+RIGHT*0.13, color=color, stroke_width=4))
-    return VGroup(head, body, arms, legs).scale(scale)
+def astronaut(scale=1.0, color=WHITE):
+    head = Circle(radius=0.14, color=color, stroke_width=2, fill_color="#B8D9E8", fill_opacity=1)
+    visor = Arc(radius=0.10, start_angle=0.1, angle=PI-0.2, color=BLUE, stroke_width=3).move_to(head)
+    body = RoundedRectangle(width=0.27, height=0.42, corner_radius=0.08,
+                            color=color, stroke_width=2, fill_color="#25435A", fill_opacity=1).shift(DOWN*0.34)
+    arms = VGroup(
+        Line(UP*0.0+LEFT*0.10, LEFT*0.35+DOWN*0.23, color=color, stroke_width=4),
+        Line(UP*0.0+RIGHT*0.10, RIGHT*0.35+DOWN*0.23, color=color, stroke_width=4))
+    legs = VGroup(
+        Line(DOWN*0.54, DOWN*0.83+LEFT*0.12, color=color, stroke_width=4),
+        Line(DOWN*0.54, DOWN*0.83+RIGHT*0.12, color=color, stroke_width=4))
+    return VGroup(head, visor, body, arms, legs).scale(scale)
 
-class BlackHoleShort(Scene):
+
+def projected_well_mesh(depth=0.0, center_y=-0.7):
+    """A 3D surface mesh projected into the 2D camera plane for a moving-camera scene."""
+    mesh = VGroup()
+    xs = np.linspace(-4.0, 4.0, 19)
+    ys = np.linspace(-3.8, 3.8, 19)
+
+    def project(x, y):
+        r2 = x*x + (y-center_y)*(y-center_y)
+        z = depth * 2.45 * np.exp(-r2 / 2.35)
+        # Oblique projection: vertical height contributes to screen position.
+        return np.array([x, y - z*0.72, 0.0])
+
+    for y in ys:
+        pts = [project(x, y) for x in np.linspace(-4.0, 4.0, 90)]
+        line = VMobject().set_points_smoothly(pts)
+        line.set_stroke(CYAN, width=1.0, opacity=0.22)
+        mesh.add(line)
+    for x in xs:
+        pts = [project(x, y) for y in np.linspace(-3.8, 3.8, 90)]
+        line = VMobject().set_points_smoothly(pts)
+        line.set_stroke(BLUE, width=1.0, opacity=0.19)
+        mesh.add(line)
+    return mesh
+
+
+class BlackHoleShort(MovingCameraScene):
     def construct(self):
         self.camera.background_color = BG
-        stars = starfield()
-        self.add(stars)
+        bgstars = stars()
+        self.add(bgstars)
 
-        # SCENE 1 — THE HOOK (0–8s)
-        h1 = hole(0.92, DOWN*0.2, True)
-        h1.rotate(-12*DEGREES)
-        hook = label("WHAT IF YOU FELL", 38, WHITE).move_to(UP*5.75)
-        hook2 = label("INTO A BLACK HOLE?", 42, CYAN).next_to(hook, DOWN, buff=0.22)
-        lens_arcs = VGroup(*[
-            Arc(radius=1.8+i*0.35, start_angle=0.25, angle=PI*1.5,
-                color=CYAN, stroke_width=2).move_to(DOWN*0.2).set_opacity(0.35-i*0.035)
-            for i in range(4)
-        ])
-        self.play(FadeIn(h1, scale=0.65), Create(lens_arcs), run_time=2)
-        self.play(FadeIn(hook, shift=UP*0.25), FadeIn(hook2, shift=UP*0.2), run_time=2)
-        self.play(Rotate(lens_arcs, angle=0.35, about_point=ORIGIN), h1.animate.scale(1.035), run_time=2)
-        self.wait(2)
+        # 01 — HOOK (0–8s): dramatic reveal and controlled camera push-in.
+        hero = black_hole(DOWN*0.45, 0.9)
+        hero_title = txt("WHAT IF YOU FELL", 38, WHITE, BOLD).move_to(UP*5.7)
+        hero_title2 = txt("INTO A BLACK HOLE?", 40, CYAN, BOLD).next_to(hero_title, DOWN, buff=0.18)
+        orbit = VGroup(*[
+            Arc(radius=1.75+i*0.34, start_angle=0.2, angle=PI*1.55,
+                color=CYAN, stroke_width=1.6).move_to(DOWN*0.45).set_opacity(0.25-i*0.035)
+            for i in range(4)])
+        self.play(FadeIn(hero, scale=0.72), Create(orbit), run_time=1.8)
+        self.play(FadeIn(hero_title, shift=UP*0.2), FadeIn(hero_title2, shift=UP*0.2), run_time=1.2)
+        self.play(self.camera.frame.animate.scale(0.88).move_to(DOWN*0.15), Rotate(orbit, 0.22), run_time=2.2)
+        self.wait(1.5)
+        self.play(FadeOut(VGroup(hero, orbit, hero_title, hero_title2)), run_time=0.8)
+        self.play(self.camera.frame.animate.scale(1/0.88).move_to(ORIGIN), run_time=0.5)
 
-        # SCENE 2 — APPROACHING THE BLACK HOLE (8–18s)
-        self.play(FadeOut(VGroup(h1, lens_arcs, hook, hook2)), run_time=1)
-        grid = spacetime_grid(DOWN*0.3, 0.9)
-        h2 = hole(0.82, DOWN*0.3, True)
-        approach_title = label("SPACE ITSELF BEGINS TO CURVE", 28, CYAN).move_to(UP*6.25)
-        traveler = astronaut(scale=0.82).move_to(UP*4.4+LEFT*2.7)
-        trajectory = CubicBezier(UP*4.4+LEFT*2.7, UP*3.0+LEFT*1.0, UP*2.1+RIGHT*1.6, UP*0.7+RIGHT*1.9)
-        path = DashedVMobject(trajectory, num_dashes=28).set_stroke(CYAN, width=2, opacity=0.65)
-        self.play(FadeIn(grid), FadeIn(h2, scale=0.7), FadeIn(approach_title), run_time=2)
-        self.play(Create(path), FadeIn(traveler), run_time=1)
-        self.play(MoveAlongPath(traveler, trajectory), run_time=4, rate_func=smooth)
-        self.play(Indicate(h2, color=AMBER, scale_factor=1.12), run_time=1)
-        self.wait(1)
+        # 02 — APPROACH (8–18s): a warped 3D spacetime surface appears under the mass.
+        hole = black_hole(DOWN*0.65, 0.76)
+        mass = ValueTracker(0.0)
+        mesh = always_redraw(lambda: projected_well_mesh(mass.get_value(), -0.65))
+        approach = title_block("THE APPROACH", "SPACE ITSELF BEGINS TO CURVE")
+        traveler = astronaut(0.82).move_to(UP*4.0+LEFT*2.7)
+        path_points = [UP*4.0+LEFT*2.7, UP*2.6+LEFT*1.4, UP*1.8+RIGHT*0.2, UP*0.7+RIGHT*1.7]
+        path = VMobject().set_points_smoothly(path_points).set_stroke(GOLD, width=2, opacity=0.8)
+        self.add(mesh)
+        self.play(FadeIn(hole), FadeIn(approach), run_time=1.5)
+        self.play(mass.animate.set_value(1.0), run_time=2.4, rate_func=smooth)
+        self.play(Create(path), FadeIn(traveler), run_time=1.0)
+        self.play(MoveAlongPath(traveler, path), run_time=3.0, rate_func=smooth)
+        self.play(self.camera.frame.animate.scale(0.91).move_to(DOWN*0.45), run_time=1.0)
+        self.wait(0.7)
+        self.play(FadeOut(VGroup(mesh, hole, approach, traveler, path)), run_time=0.7)
+        self.play(self.camera.frame.animate.scale(1/0.91).move_to(ORIGIN), run_time=0.5)
 
-        # SCENE 3 — EVENT HORIZON (18–28s)
-        self.play(FadeOut(VGroup(grid, h2, approach_title, traveler, path)), run_time=1)
-        h3 = hole(1.28, DOWN*0.25, True)
-        horizon = Circle(radius=1.34, color=AMBER, stroke_width=4).move_to(DOWN*0.25).set_opacity(0.9)
-        horizon_glow = Circle(radius=1.48, color=AMBER, stroke_width=15).move_to(DOWN*0.25).set_opacity(0.12)
-        event = label("EVENT HORIZON", 38, AMBER).move_to(UP*5.35)
-        sub = label("THE POINT OF NO RETURN", 25, WHITE).next_to(event, DOWN, buff=0.2)
-        diver = astronaut(scale=0.8).move_to(UP*3.5)
-        fallpath = Line(UP*3.0, DOWN*0.15, color=ICE, stroke_width=2)
-        self.play(FadeIn(h3), FadeIn(horizon_glow), Create(horizon), FadeIn(event), FadeIn(sub), run_time=2)
-        self.play(FadeIn(diver), Create(fallpath), run_time=1)
-        self.play(diver.animate.move_to(DOWN*0.0).scale(0.72), run_time=3, rate_func=smooth)
-        self.play(FadeOut(diver), Flash(DOWN*0.25, color=WHITE, flash_radius=0.8), run_time=1)
-        no_escape = label("NOT EVEN LIGHT CAN ESCAPE", 27, CYAN).move_to(DOWN*4.8)
-        self.play(FadeIn(no_escape, shift=UP*0.2), run_time=1)
-        self.wait(1)
+        # 03 — EVENT HORIZON (18–28s): clear concentric boundary and inward crossing.
+        h = black_hole(DOWN*0.35, 1.0)
+        boundary = glow_ring(1.34, GOLD, 3, 1.2, DOWN*0.35)
+        heading = title_block("THE POINT OF NO RETURN", "EVENT HORIZON", GOLD)
+        sub = txt("NOT EVEN LIGHT CAN ESCAPE", 23, PALE, BOLD).move_to(DOWN*4.85)
+        diver = astronaut(0.95).move_to(UP*3.1)
+        fall_line = DashedLine(UP*2.8, DOWN*0.1, color=PALE, dash_length=0.12, stroke_width=2)
+        self.play(FadeIn(h), FadeIn(boundary), FadeIn(heading), run_time=1.7)
+        self.play(FadeIn(diver), Create(fall_line), run_time=0.8)
+        self.play(diver.animate.move_to(DOWN*0.25).scale(0.78), run_time=2.5, rate_func=smooth)
+        self.play(Flash(DOWN*0.35, color=WHITE, flash_radius=0.65), FadeOut(diver), run_time=0.8)
+        self.play(FadeIn(sub, shift=UP*0.15), self.camera.frame.animate.scale(0.92).move_to(DOWN*0.3), run_time=1.1)
+        self.wait(1.0)
+        self.play(FadeOut(VGroup(h, boundary, heading, sub, fall_line)), run_time=0.7)
+        self.play(self.camera.frame.animate.scale(1/0.92).move_to(ORIGIN), run_time=0.5)
 
-        # SCENE 4 — TIME DILATION (28–40s)
-        self.play(FadeOut(VGroup(h3, horizon, horizon_glow, event, sub, fallpath, no_escape)), run_time=1)
-        title = label("TIME DOESN'T PASS THE SAME WAY", 28, CYAN).move_to(UP*6.2)
-        left = VGroup(Circle(radius=0.88, color=CYAN, stroke_width=4),
-                      *[Line(UP*0.72, UP*0.84, color=ICE, stroke_width=3).rotate(i*TAU/12)
-                        for i in range(12)])
-        left.add(Line(ORIGIN, UP*0.52, color=WHITE, stroke_width=6),
-                 Line(ORIGIN, RIGHT*0.38, color=AMBER, stroke_width=4), Dot())
-        right = VGroup(Circle(radius=0.88, color=AMBER, stroke_width=4),
-                       *[Line(UP*0.72, UP*0.84, color=ICE, stroke_width=3).rotate(i*TAU/12)
-                         for i in range(12)])
-        right.add(Line(ORIGIN, UP*0.52, color=WHITE, stroke_width=6),
-                  Line(ORIGIN, RIGHT*0.38, color=AMBER, stroke_width=4), Dot())
-        left.move_to(LEFT*2.0+UP*2.2)
-        right.move_to(RIGHT*2.0+UP*2.2)
-        far = label("FAR AWAY", 23, CYAN).next_to(left, DOWN, buff=0.35)
-        near = label("YOUR VIEW", 23, AMBER).next_to(right, DOWN, buff=0.35)
-        sep = Line(DOWN*0.3, UP*4.0, color=MUTED, stroke_width=1).set_opacity(0.35)
-        slowbar = RoundedRectangle(width=3.0, height=0.16, corner_radius=0.08, fill_color=CYAN, fill_opacity=0.9, stroke_width=0).move_to(LEFT*2+DOWN*1.1)
-        fastbar = RoundedRectangle(width=3.0, height=0.16, corner_radius=0.08, fill_color=AMBER, fill_opacity=0.9, stroke_width=0).move_to(RIGHT*2+DOWN*1.1)
-        cap1 = label("DISTANT SIGNAL SLOWS", 20, CYAN).next_to(slowbar, DOWN, buff=0.25)
-        cap2 = label("YOUR CLOCK TICKS ON", 20, AMBER).next_to(fastbar, DOWN, buff=0.25)
-        explanation = label("TO A DISTANT OBSERVER, YOU APPEAR TO FREEZE", 21, WHITE).move_to(DOWN*4.25)
-        self.play(FadeIn(title), FadeIn(left), FadeIn(right), FadeIn(far), FadeIn(near), Create(sep), run_time=3)
-        self.play(Rotate(left[ len(left)-3 ], angle=-PI*1.35), Rotate(right[len(right)-3], angle=-PI*0.18),
-                  GrowFromCenter(slowbar), GrowFromCenter(fastbar), run_time=4)
-        self.play(FadeIn(cap1), FadeIn(cap2), FadeIn(explanation), run_time=2)
-        self.wait(2)
+        # 04 — TIME DILATION (28–40s): two clocks, deliberately contrasting rates.
+        heading = title_block("RELATIVITY", "TIME DOESN'T PASS THE SAME WAY")
+        left = Circle(radius=0.88, color=CYAN, stroke_width=4).move_to(LEFT*2+UP*2.0)
+        right = Circle(radius=0.88, color=GOLD, stroke_width=4).move_to(RIGHT*2+UP*2.0)
+        ticks = VGroup()
+        for center, col in [(LEFT*2+UP*2, CYAN), (RIGHT*2+UP*2, GOLD)]:
+            for i in range(12):
+                ticks.add(Line(UP*0.72, UP*0.83, color=col, stroke_width=2.5).rotate(i*TAU/12).move_to(center))
+        hand1 = Line(LEFT*2+UP*2, LEFT*2+UP*2.55, color=WHITE, stroke_width=6)
+        hand2 = Line(RIGHT*2+UP*2, RIGHT*2+UP*2.55, color=WHITE, stroke_width=6)
+        cap_left = txt("FAR AWAY", 23, CYAN, BOLD).move_to(LEFT*2+UP*0.65)
+        cap_right = txt("YOUR VIEW", 23, GOLD, BOLD).move_to(RIGHT*2+UP*0.65)
+        divider = Line(DOWN*0.4, UP*3.6, color=DIM, stroke_width=1).set_opacity(0.6)
+        note = txt("TO A DISTANT OBSERVER, YOU APPEAR TO SLOW DOWN", 20, WHITE).move_to(DOWN*3.0)
+        self.play(FadeIn(heading), FadeIn(left), FadeIn(right), FadeIn(ticks), FadeIn(cap_left), FadeIn(cap_right), Create(divider), run_time=2.3)
+        self.add(hand1, hand2)
+        self.play(Rotate(hand1, -PI*1.35, about_point=LEFT*2+UP*2),
+                  Rotate(hand2, -PI*0.28, about_point=RIGHT*2+UP*2), run_time=3.0)
+        self.play(FadeIn(note, shift=UP*0.12), run_time=1.2)
+        self.play(Indicate(left, color=CYAN), Indicate(right, color=GOLD), run_time=1.0)
+        self.wait(2.0)
+        self.play(FadeOut(VGroup(heading, left, right, ticks, hand1, hand2, cap_left, cap_right, divider, note)), run_time=0.8)
 
-        # SCENE 5 — SPAGHETTIFICATION (40–49s)
-        self.play(FadeOut(VGroup(title, left, right, far, near, sep, slowbar, fastbar, cap1, cap2, explanation)), run_time=1)
-        sp_title = label("SPAGHETTIFICATION", 38, AMBER).move_to(UP*5.9)
-        sp_sub = label("GRAVITY PULLS HARDER ON YOUR FEET", 22, WHITE).next_to(sp_title, DOWN, buff=0.22)
-        person = astronaut(scale=1.8).move_to(UP*0.7)
-        # Stretch the body vertically as tidal force increases.
-        up_arrow = Arrow(UP*4.0, UP*2.0, color=CYAN, buff=0, stroke_width=6, max_tip_length_to_length_ratio=0.16)
-        down_arrow = Arrow(DOWN*2.0, DOWN*4.2, color=AMBER, buff=0, stroke_width=6, max_tip_length_to_length_ratio=0.16)
-        force1 = label("HEAD", 19, CYAN).next_to(up_arrow, LEFT, buff=0.2)
-        force2 = label("FEET", 19, AMBER).next_to(down_arrow, RIGHT, buff=0.2)
-        stretch_lines = VGroup(*[Line(LEFT*0.5+UP*y, RIGHT*0.5+UP*y, color=AMBER, stroke_width=2).set_opacity(0.4)
-                                 for y in np.linspace(-2.7,2.7,11)])
-        self.play(FadeIn(sp_title), FadeIn(sp_sub), FadeIn(person), run_time=2)
-        self.play(GrowArrow(up_arrow), GrowArrow(down_arrow), FadeIn(force1), FadeIn(force2), run_time=2)
-        self.play(person.animate.stretch(1.9, dim=1).shift(DOWN*0.15), Create(stretch_lines), run_time=3, rate_func=smooth)
-        self.play(Indicate(person, color=AMBER), run_time=1)
+        # 05 — SPAGHETTIFICATION (40–49s): tidal-force vectors stretch the traveller.
+        heading = title_block("TIDAL FORCES", "SPAGHETTIFICATION", GOLD)
+        person = astronaut(1.65).move_to(UP*0.4)
+        up_arrow = Arrow(UP*3.8, UP*2.1, color=CYAN, buff=0, stroke_width=6)
+        down_arrow = Arrow(DOWN*1.5, DOWN*3.9, color=GOLD, buff=0, stroke_width=6)
+        head_label = txt("HEAD", 18, CYAN, BOLD).next_to(up_arrow, LEFT, buff=0.18)
+        feet_label = txt("FEET", 18, GOLD, BOLD).next_to(down_arrow, RIGHT, buff=0.18)
+        caption = txt("GRAVITY PULLS HARDER ON YOUR FEET", 21, PALE).move_to(DOWN*5.1)
+        self.play(FadeIn(heading), FadeIn(person), run_time=1.4)
+        self.play(GrowArrow(up_arrow), GrowArrow(down_arrow), FadeIn(head_label), FadeIn(feet_label), run_time=1.6)
+        self.play(person.animate.stretch(1.75, dim=1).shift(DOWN*0.2), run_time=2.2, rate_func=smooth)
+        self.play(FadeIn(caption), Indicate(person, color=GOLD), run_time=1.1)
+        self.wait(0.6)
+        self.play(FadeOut(VGroup(heading, person, up_arrow, down_arrow, head_label, feet_label, caption)), run_time=0.7)
 
-        # SCENE 6 — THE FINAL MYSTERY (49–60s)
-        self.play(FadeOut(VGroup(sp_title, sp_sub, person, up_arrow, down_arrow, force1, force2, stretch_lines)), run_time=1)
-        final_grid = spacetime_grid(DOWN*0.1, 0.95, color="#4A9DBB")
-        final_hole = hole(1.05, DOWN*0.1, True)
-        mystery = label("WHAT LIES INSIDE?", 43, WHITE).move_to(UP*5.7)
-        unknown = label("OUR PHYSICS CAN'T YET EXPLAIN IT.", 23, CYAN).move_to(DOWN*4.6)
-        final_line = label("WE STILL DON'T KNOW.", 36, AMBER).move_to(DOWN*5.6)
-        fracture = VGroup()
-        for i in range(9):
-            y = -3.5+i*0.82
-            fracture.add(Polygon(LEFT*4.1+UP*y, LEFT*1.0+UP*(y+0.12), RIGHT*0.8+UP*(y-0.1),
-                                 RIGHT*4.1+UP*(y+0.18), color=CYAN, stroke_width=1.2).set_fill(opacity=0).set_opacity(0.2))
-        self.play(FadeIn(final_grid), FadeIn(final_hole, scale=0.8), FadeIn(fracture), run_time=3)
-        self.play(FadeIn(mystery, shift=UP*0.2), run_time=2)
-        self.play(FadeIn(unknown), run_time=2)
-        self.play(FadeIn(final_line, scale=0.9), final_hole.animate.scale(1.05), run_time=2)
-        self.wait(1)
+        # 06 — THE MYSTERY (49–60s): return to the black hole; camera slowly closes in.
+        final_mesh = projected_well_mesh(0.8, -0.6)
+        final_hole = black_hole(DOWN*0.6, 0.9)
+        final_title = txt("WHAT LIES INSIDE?", 40, WHITE, BOLD).move_to(UP*5.55)
+        line1 = txt("OUR CURRENT PHYSICS CAN'T EXPLAIN IT.", 21, CYAN).move_to(DOWN*4.55)
+        line2 = txt("WE STILL DON'T KNOW.", 32, GOLD, BOLD).move_to(DOWN*5.55)
+        self.play(FadeIn(final_mesh), FadeIn(final_hole, scale=0.8), run_time=2.0)
+        self.play(FadeIn(final_title, shift=UP*0.18), run_time=1.2)
+        self.play(FadeIn(line1), run_time=1.2)
+        self.play(FadeIn(line2, scale=0.92), self.camera.frame.animate.scale(0.9).move_to(DOWN*0.45), run_time=2.0)
+        self.wait(1.0)
