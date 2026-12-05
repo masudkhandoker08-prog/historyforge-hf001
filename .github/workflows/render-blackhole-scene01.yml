@@ -1,12 +1,13 @@
-name: Render HistoryForge Black Hole Scene 03
+name: Render HistoryForge Real 3D Black Hole Test
 
 on:
   push:
     branches:
       - blackhole-scene01
     paths:
-      - "src/BlackHoleScene03.tsx"
+      - "src/BlackHoleReal3DTest.tsx"
       - "src/Root.tsx"
+      - "package.json"
       - ".github/workflows/render-blackhole-scene01.yml"
   workflow_dispatch:
 
@@ -14,22 +15,24 @@ permissions:
   contents: read
 
 jobs:
-  render-scene-03:
+  render-real-3d-test:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - name: Check out project
         uses: actions/checkout@v4
       - name: Set up Node.js
         uses: actions/setup-node@v4
+        with:
+          node-version: 20
       - name: Install dependencies
         run: npm install
-      - name: Render 10-second vertical scene
-        run: npx remotion render src/index.ts BlackHoleScene03 out/BlackHole_Scene03_Preview.mp4 --codec=h264 --concurrency=2
+      - name: Render real 3D test scene
+        run: npx remotion render src/index.ts BlackHoleReal3DTest out/BlackHole_Real3D_Test.mp4 --codec=h264 --concurrency=2 --gl=angle
       - name: Upload preview
         uses: actions/upload-artifact@v4
         with:
-          name: HistoryForge-BlackHole-Scene03-Preview
-          path: out/BlackHole_Scene03_Preview.mp4
+          name: HistoryForge-BlackHole-Real3D-Test
+          path: out/BlackHole_Real3D_Test.mp4
           if-no-files-found: error
           retention-days: 7
