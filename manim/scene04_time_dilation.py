@@ -28,10 +28,6 @@ class TimeDilationStatic(Scene):
                           color=BLUE, fill_opacity=np.random.uniform(0.12, 0.32)))
         self.add(stars)
 
-        frame = RoundedRectangle(width=7.9, height=14.9, corner_radius=0.25,
-            stroke_color=CYAN, stroke_width=1.4, fill_opacity=0)
-        self.add(frame.copy().set_stroke(CYAN, width=7, opacity=0.09), frame)
-
         for x in np.arange(-3.8, 3.81, 0.38):
             self.add(Line([x, -7.35, 0], [x, 7.35, 0],
                           color=BLUE, stroke_width=0.55, stroke_opacity=0.13))
