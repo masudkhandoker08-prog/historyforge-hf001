@@ -1,0 +1,40 @@
+name: Render Black Hole Scene 05 Spaghettification Animation
+
+on:
+  push:
+    branches:
+      - blackhole-manim-scene05
+    paths:
+      - "manim/scene05_spaghettification.py"
+      - ".github/workflows/render-blackhole-scene05.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render-animation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libcairo2-dev libpango1.0-dev pkg-config
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Manim
+        run: python -m pip install --upgrade pip manim==0.19.0
+      - name: Render animated scene
+        run: manim -qh --fps 30 manim/scene05_spaghettification.py SpaghettificationAnimation
+      - name: Upload animated MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: HF-BlackHole-Scene05-Animation
+          path: media/videos/scene05_spaghettification/1920p30/SpaghettificationAnimation.mp4
+          if-no-files-found: error
+          retention-days: 7
