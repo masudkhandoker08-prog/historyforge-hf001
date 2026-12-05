@@ -101,7 +101,7 @@ class BlackHoleApproachStatic(Scene):
                 [-0.20, 1.02*sign, 0],
                 [0.75, 1.55*sign, 0],
             ]
-            curve = CubicBezier(*[np.array(p) for p in pts]).set_stroke(CYAN, width=2.1, opacity=0.75)
+            curve = VMobject().set_points_smoothly([np.array(p) for p in pts]).set_stroke(CYAN, width=2.1, opacity=0.75)
             glow = curve.copy().set_stroke(BLUE, width=9, opacity=0.12)
             flow.add(glow, curve)
         self.add(flow)
