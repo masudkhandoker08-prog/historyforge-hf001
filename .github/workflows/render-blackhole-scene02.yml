@@ -1,5 +1,5 @@
 name: Render Black Hole Scene 02 Manim Animation
-# Re-run after fixing the animation grouping issue.
+# Artifact path corrected for Manim high-quality 1920p30 output.
 
 on:
   push:
