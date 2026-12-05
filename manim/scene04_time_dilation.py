@@ -87,9 +87,9 @@ class TimeDilationStatic(Scene):
             pin = Dot([cx, cy, 0], radius=0.055, color=PALE)
             return VGroup(glow, outer, inner, ticks, minute, hour, pin)
 
-        left_clock = make_clock([-2.45, 0.72], near=False)
-        right_clock = make_clock([2.45, 0.72], near=True)
-        self.add(left_clock, right_clock)
+        self.left_clock = make_clock([-2.45, 0.72], near=False)
+        self.right_clock = make_clock([2.45, 0.72], near=True)
+        self.add(self.left_clock, self.right_clock)
 
         # Central black-hole marker and subtle gravitational lensing rings.
         center_glow = Circle(radius=0.55, color=BLUE, stroke_width=10,
@@ -145,5 +145,17 @@ class TimeDilationAnimation(TimeDilationStatic):
         self.play(FadeIn(Group(*layers[:3]), lag_ratio=0.035), run_time=1.4)
         self.play(FadeIn(Group(*layers[3:]), lag_ratio=0.045), run_time=5.0)
         # Brief emphasis on the warped spacetime field and clock comparison.
-        self.play(Indicate(Group(*layers[3:]), color=PALE, scale_factor=1.015), run_time=1.2)
+        self.play(Indicate(Group(*layers[3:]), color=PALE, scale_factor=1.015), run_time=0.7)
+        # Both clocks now tick continuously, but at visibly different rates.
+        # The distant observer's clock advances faster than the clock near the black hole.
+        left_center = self.left_clock.get_center()
+        right_center = self.right_clock.get_center()
+        self.play(
+            Rotate(self.left_clock[4], angle=TAU * 0.55, about_point=left_center),
+            Rotate(self.left_clock[5], angle=TAU * (0.55 / 12), about_point=left_center),
+            Rotate(self.right_clock[4], angle=TAU * 0.08, about_point=right_center),
+            Rotate(self.right_clock[5], angle=TAU * (0.08 / 12), about_point=right_center),
+            run_time=4.0,
+            rate_func=linear,
+        )
         self.wait(0.6)
