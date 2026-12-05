@@ -35,6 +35,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: HF-BlackHole-Scene05-Static-Preview
-          path: media/images/scene05_spaghettification/SpaghettificationStatic.png
+          path: media/images/scene05_spaghettification/SpaghettificationStatic_ManimCE_v0.19.0.png
           if-no-files-found: error
           retention-days: 7
