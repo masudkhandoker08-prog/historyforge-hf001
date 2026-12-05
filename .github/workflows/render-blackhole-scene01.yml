@@ -6,6 +6,7 @@ on:
       - blackhole-scene01
     paths:
       - "src/BlackHoleReal3DTest.tsx"
+      - "src/BlackHoleScene04.tsx"
       - "src/Root.tsx"
       - "package.json"
       - "remotion.config.ts"
