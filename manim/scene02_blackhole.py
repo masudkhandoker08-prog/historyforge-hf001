@@ -49,14 +49,12 @@ class BlackHoleApproachStatic(Scene):
             dx, dy = x - bh[0], y - bh[1]
             r = np.sqrt(dx*dx + dy*dy) + 0.12
             depression = 1.18 * np.exp(-(r*r) / 1.45)
-            # Stronger lens-like inward bend and slight vertical depression.
             xx = x - 0.24 * dx * np.exp(-(r*r) / 1.9)
             yy = y - depression + 0.18 * np.sin(1.1*x) * np.exp(-(r*r) / 2.2)
             return np.array([xx, yy, 0])
 
         mesh = VGroup()
         # Full-screen spacetime grid: edge-to-edge inside the portrait frame.
-        # The mesh remains continuous behind the horizontal black-hole/funnel graphic.
         for x0 in np.linspace(-3.78, 3.78, 34):
             mesh.add(ParametricFunction(lambda t, x0=x0: warp(x0, t),
                 t_range=[-7.05, 7.05], color=CYAN, stroke_width=0.85, stroke_opacity=0.42))
@@ -65,11 +63,12 @@ class BlackHoleApproachStatic(Scene):
                 t_range=[-3.78, 3.78], color=BLUE, stroke_width=0.85, stroke_opacity=0.46))
         self.add(mesh)
 
-        # Black hole and luminous accretion ring on the left half
+        # Black hole and enlarged luminous accretion disc.
+        # The central black-hole shadow stays the same size; only the surrounding disc grows.
         shadow = Circle(radius=0.48, color="#000000", fill_opacity=1, stroke_width=0).move_to([bh[0], bh[1]+0.12, 0])
-        ring = Ellipse(width=1.75, height=0.58, color=CYAN, stroke_width=3.0).rotate(-0.14).move_to([bh[0], bh[1]+0.12, 0])
-        ring2 = Ellipse(width=1.35, height=0.39, color=PALE, stroke_width=1.0, stroke_opacity=0.75).rotate(-0.14).move_to([bh[0], bh[1]+0.12, 0])
-        self.add(ring.copy().set_stroke(BLUE, width=14, opacity=0.17), ring, ring2, shadow)
+        ring = Ellipse(width=2.35, height=0.78, color=CYAN, stroke_width=3.0).rotate(-0.14).move_to([bh[0], bh[1]+0.12, 0])
+        ring2 = Ellipse(width=1.82, height=0.54, color=PALE, stroke_width=1.0, stroke_opacity=0.75).rotate(-0.14).move_to([bh[0], bh[1]+0.12, 0])
+        self.add(ring.copy().set_stroke(BLUE, width=16, opacity=0.18), ring, ring2, shadow)
 
         # Horizontal transition arrows toward the right-side funnel
         self.add(
