@@ -1,0 +1,108 @@
+name: Assemble Black Hole Short with 6 Voiceovers
+
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  assemble-blackhole:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Download source video artifact from successful Manim render
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 47482375656 \
+            --repo "${GITHUB_REPOSITORY}" \
+            --name "HistoryForge-BlackHole-Full-Short-Manim" \
+            --dir render_artifact
+          VIDEO="$(find render_artifact -type f -name 'HistoryForge_BlackHole_60s.mp4' | head -n 1)"
+          test -n "$VIDEO"
+          mkdir -p work
+          cp "$VIDEO" work/blackhole_video.mp4
+          ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 work/blackhole_video.mp4
+
+      - name: Download the shared Google Drive folder
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "gdown==5.2.0"
+          python - <<'PY'
+          import gdown
+          url = "https://drive.google.com/drive/folders/1hZrj3JiAQygZwwJyTXCck5i9wQ5EDOUV"
+          result = gdown.download_folder(url=url, output="drive_media", quiet=False, use_cookies=False)
+          if not result:
+              raise SystemExit("Google Drive download failed. Set folder sharing to Anyone with the link — Viewer.")
+          PY
+
+      - name: Match six voiceovers and inspect their durations
+        id: media
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re, subprocess
+          root = Path("drive_media")
+          found = {}
+          for p in root.rglob("*"):
+              if not p.is_file():
+                  continue
+              m = re.fullmatch(r"VO[_ -]?0?([1-6])(?:\.mp3)?", p.stem, re.I)
+              if m and p.suffix.lower() == ".mp3":
+                  n = int(m.group(1))
+                  if n in found:
+                      raise SystemExit(f"Duplicate VO_{n} files found: {found[n]} and {p}")
+                  found[n] = p
+          missing = [i for i in range(1, 7) if i not in found]
+          if missing:
+              print("Drive folder files:")
+              for p in root.rglob("*"):
+                  if p.is_file(): print(p)
+              raise SystemExit("Missing voiceover(s): " + ", ".join(f"VO_{i}" for i in missing))
+          with open("voiceovers.txt", "w") as f:
+              for i in range(1, 7):
+                  p = found[i]
+                  dest = Path("work") / f"VO_{i:02d}.mp3"
+                  dest.parent.mkdir(exist_ok=True)
+                  dest.write_bytes(p.read_bytes())
+                  dur = float(subprocess.check_output([
+                      "ffprobe", "-v", "error", "-show_entries", "format=duration",
+                      "-of", "default=nw=1:nk=1", str(dest)
+                  ], text=True).strip())
+                  print(f"VO_{i:02d}: {dur:.2f}s")
+                  f.write(str(dest) + "\n")
+          PY
+
+      - name: Mix six voiceovers into the existing 60-second video
+        run: |
+          python - <<'PY'
+          import subprocess
+          from pathlib import Path
+          starts = [0, 8, 18, 28, 40, 49]
+          files = [Path("work") / f"VO_{i:02d}.mp3" for i in range(1, 7)]
+          cmd = ["ffmpeg", "-y", "-i", "work/blackhole_video.mp4"]
+          cmd += sum((["-i", str(p)] for p in files), [])
+          filters = []
+          labels = []
+          for i, start in enumerate(starts, 1):
+              label = f"v{i}"
+              delay = start * 1000
+              filters.append(f"[{i}:a]adelay={delay}|{delay},aresample=48000[{label}]")
+              labels.append(f"[{label}]")
+          filters.append("".join(labels) + "amix=inputs=6:duration=longest:dropout_transition=0:normalize=0,atrim=duration=60[aout]")
+          cmd += ["-filter_complex", ";".join(filters), "-map", "0:v:0", "-map", "[aout]",
+                  "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", "60",
+                  "-movflags", "+faststart", "HistoryForge_BlackHole_Final_60s.mp4"]
+          subprocess.run(cmd, check=True)
+          PY
+          ffprobe -v error -show_entries format=duration:stream=codec_type,width,height -of json HistoryForge_BlackHole_Final_60s.mp4
+
+      - name: Upload final video
+        uses: actions/upload-artifact@v4
+        with:
+          name: HistoryForge-BlackHole-Final-60s
+          path: HistoryForge_BlackHole_Final_60s.mp4
+          if-no-files-found: error
+          retention-days: 7
