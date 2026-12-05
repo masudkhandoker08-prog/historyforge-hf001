@@ -1,0 +1,45 @@
+name: Render Black Hole Scene 02 Manim Preview
+
+on:
+  push:
+    branches:
+      - blackhole-manim-scene02
+    paths:
+      - "manim/**"
+      - ".github/workflows/render-blackhole-scene02.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render-static-approval-frame:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libcairo2-dev libpango1.0-dev pkg-config
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Manim
+        run: python -m pip install --upgrade pip manim==0.19.0
+
+      - name: Render static approval frame
+        run: manim -qh -s manim/scene02_blackhole.py BlackHoleApproachStatic
+
+      - name: Upload static preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: HF-BlackHole-Scene02-Static-Preview
+          path: media/images/scene02_blackhole/BlackHoleApproachStatic*.png
+          if-no-files-found: error
+          retention-days: 7
