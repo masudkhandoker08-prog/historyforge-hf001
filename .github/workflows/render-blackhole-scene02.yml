@@ -1,4 +1,5 @@
 name: Render Black Hole Scene 02 Manim Animation
+# Re-run after fixing the animation grouping issue.
 
 on:
   push:
