@@ -1,11 +1,11 @@
-name: Render HistoryForge Black Hole Scene 02
+name: Render HistoryForge Black Hole Scene 03
 
 on:
   push:
     branches:
       - blackhole-scene01
     paths:
-      - "src/BlackHoleScene02.tsx"
+      - "src/BlackHoleScene03.tsx"
       - "src/Root.tsx"
       - ".github/workflows/render-blackhole-scene01.yml"
   workflow_dispatch:
@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 jobs:
-  render-scene-02:
+  render-scene-03:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -25,11 +25,11 @@ jobs:
       - name: Install dependencies
         run: npm install
       - name: Render 10-second vertical scene
-        run: npx remotion render src/index.ts BlackHoleScene02 out/BlackHole_Scene02_Preview.mp4 --codec=h264 --concurrency=2
+        run: npx remotion render src/index.ts BlackHoleScene03 out/BlackHole_Scene03_Preview.mp4 --codec=h264 --concurrency=2
       - name: Upload preview
         uses: actions/upload-artifact@v4
         with:
-          name: HistoryForge-BlackHole-Scene02-Preview
-          path: out/BlackHole_Scene02_Preview.mp4
+          name: HistoryForge-BlackHole-Scene03-Preview
+          path: out/BlackHole_Scene03_Preview.mp4
           if-no-files-found: error
           retention-days: 7
