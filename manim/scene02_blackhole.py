@@ -55,12 +55,14 @@ class BlackHoleApproachStatic(Scene):
             return np.array([xx, yy, 0])
 
         mesh = VGroup()
-        for x0 in np.linspace(-3.45, 1.25, 22):
+        # Full-screen spacetime grid: edge-to-edge inside the portrait frame.
+        # The mesh remains continuous behind the horizontal black-hole/funnel graphic.
+        for x0 in np.linspace(-3.78, 3.78, 34):
             mesh.add(ParametricFunction(lambda t, x0=x0: warp(x0, t),
-                t_range=[-2.15, 2.15], color=CYAN, stroke_width=1.0, stroke_opacity=0.48))
-        for y0 in np.linspace(-2.1, 2.1, 19):
+                t_range=[-7.05, 7.05], color=CYAN, stroke_width=0.85, stroke_opacity=0.42))
+        for y0 in np.linspace(-7.05, 7.05, 52):
             mesh.add(ParametricFunction(lambda t, y0=y0: warp(t, y0),
-                t_range=[-3.45, 1.25], color=BLUE, stroke_width=1.0, stroke_opacity=0.52))
+                t_range=[-3.78, 3.78], color=BLUE, stroke_width=0.85, stroke_opacity=0.46))
         self.add(mesh)
 
         # Black hole and luminous accretion ring on the left half
