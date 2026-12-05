@@ -4,6 +4,7 @@ import {HistoryForge} from './HistoryForge';
 import {HistoryForgeMotionGraphics} from './HistoryForgeMotionGraphics';
 import {HistoryForgeFullScreen} from './HistoryForgeFullScreen';
 import {BlackHoleScene01} from './BlackHoleScene01';
+import {BlackHoleScene02} from './BlackHoleScene02';
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -12,6 +13,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="HistoryForgeHF001FullScreen" component={HistoryForgeFullScreen} durationInFrames={1680} fps={30} width={1080} height={1920}/>
       <Composition id="HistoryForgeHF001MotionGraphics" component={HistoryForgeMotionGraphics} durationInFrames={1680} fps={30} width={1080} height={1920}/>
       <Composition id="BlackHoleScene01" component={BlackHoleScene01} durationInFrames={240} fps={30} width={1080} height={1920}/>
+      <Composition id="BlackHoleScene02" component={BlackHoleScene02} durationInFrames={300} fps={30} width={1080} height={1920}/>
     </>
   );
 };
