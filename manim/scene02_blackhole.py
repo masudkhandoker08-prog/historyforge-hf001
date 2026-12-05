@@ -140,7 +140,7 @@ class BlackHoleApproachAnimation(BlackHoleApproachStatic):
             run_time=1.7
         )
         self.play(
-            FadeIn(VGroup(*layers[17:]), lag_ratio=0.12),
+            FadeIn(Group(*layers[17:]), lag_ratio=0.12),
             run_time=0.9
         )
 
