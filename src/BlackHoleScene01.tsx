@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Easing, interpolate, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
 
 const W = 1080;
 const H = 1920;
@@ -20,11 +20,11 @@ const plasma = Array.from({length: 54}, (_, i) => ({
 
 export const BlackHoleScene01: React.FC = () => {
   const f = useCurrentFrame();
-  const reveal = interpolate(f, [0, 50], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
-  const zoom = interpolate(f, [0, 239], [0.88, 1.13], {...clamp, easing: Easing.inOut(Easing.cubic)});
+  const reveal = interpolate(f, [0, 50], [0, 1], {...clamp});
+  const zoom = interpolate(f, [0, 239], [0.88, 1.13], {...clamp});
   const diskTurn = f * 0.34;
   const pulse = 0.82 + Math.sin(f / 17) * 0.08;
-  const flare = interpolate(f, [30, 105, 180, 239], [0.2, 1, 0.48, 0.88], {...clamp, easing: Easing.inOut(Easing.sine)});
+  const flare = interpolate(f, [30, 105, 180, 239], [0.2, 1, 0.48, 0.88], {...clamp});
 
   return (
     <AbsoluteFill style={{background: '#010208', overflow: 'hidden'}}>
