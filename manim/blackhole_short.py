@@ -220,3 +220,4 @@ class BlackHoleShort(MovingCameraScene):
         self.play(FadeIn(line1), run_time=1.2)
         self.play(FadeIn(line2, scale=0.92), self.camera.frame.animate.scale(0.9).move_to(DOWN*0.45), run_time=2.0)
         self.wait(1.0)
+        self.wait(6.8)  # Hold the final mystery frame to reach exactly 60 seconds.
