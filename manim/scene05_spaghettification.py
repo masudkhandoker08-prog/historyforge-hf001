@@ -1,7 +1,7 @@
 from manim import *
 import numpy as np
 
-# HistoryForge Scene 05 — Spaghettification (STATIC APPROVAL PREVIEW)
+# HistoryForge Scene 05 — Spaghettification
 # 9:16 portrait canvas; horizontal scientific illustration.
 config.pixel_width = 1080
 config.pixel_height = 1920
@@ -27,12 +27,14 @@ class SpaghettificationStatic(Scene):
             stars.add(Dot([x, y, 0], radius=0.012, color=BLUE,
                           fill_opacity=np.random.uniform(0.12, 0.30)))
         self.add(stars)
+        self.full_grid = VGroup()
         for x in np.arange(-3.8, 3.81, 0.38):
-            self.add(Line([x, -7.35, 0], [x, 7.35, 0],
-                          color=BLUE, stroke_width=0.95, stroke_opacity=0.30))
+            self.full_grid.add(Line([x, -7.35, 0], [x, 7.35, 0],
+                                    color=BLUE, stroke_width=0.95, stroke_opacity=0.30))
         for y in np.arange(-7.3, 7.31, 0.38):
-            self.add(Line([-3.95, y, 0], [3.95, y, 0],
-                          color=BLUE, stroke_width=0.55, stroke_opacity=0.13))
+            self.full_grid.add(Line([-3.95, y, 0], [3.95, y, 0],
+                                    color=BLUE, stroke_width=0.55, stroke_opacity=0.13))
+        self.add(self.full_grid)
 
         title = Text("SPAGHETTIFICATION", font="DejaVu Sans", weight=BOLD,
                      font_size=25, color=PALE)
@@ -58,7 +60,8 @@ class SpaghettificationStatic(Scene):
                 lambda t, x0=x0: warped(x0, t),
                 t_range=[-1.75, 1.75], color=BLUE,
                 stroke_width=0.95, stroke_opacity=0.42))
-        self.add(mesh)
+        self.mesh = mesh
+        self.add(self.mesh)
 
         # Astronaut vector figure: head is farther away; feet are nearer the black hole.
         # The elongated horizontal silhouette communicates tidal stretching.
@@ -91,7 +94,8 @@ class SpaghettificationStatic(Scene):
                       left_hand, right_arm, right_hand, near_leg, near_boot,
                       far_leg, far_boot)
         astronaut.scale(0.76)
-        self.add(astronaut)
+        self.astronaut = astronaut
+        self.add(self.astronaut)
 
         # Tidal-force arrows point away from the astronaut's center:
         # weaker pull at the distant head, stronger pull at the near end.
@@ -143,3 +147,28 @@ class SpaghettificationStatic(Scene):
                            color=CYAN, stroke_width=1, stroke_opacity=0.48))
         self.add(ticks)
         self.wait(1)
+
+class SpaghettificationAnimation(SpaghettificationStatic):
+    """Animate the approved composition with forward-moving spacetime grid and tidal stretch."""
+    def construct(self):
+        super().construct()
+        layers = list(self.mobjects)
+        self.remove(*layers)
+        self.play(FadeIn(Group(*layers), lag_ratio=0.018), run_time=2.0)
+        # Grid expands toward the viewer, creating a clear forward-motion effect.
+        self.play(
+            self.full_grid.animate.scale(1.18, about_point=ORIGIN).shift(DOWN * 0.22),
+            self.mesh.animate.scale(1.16, about_point=ORIGIN).shift(DOWN * 0.18),
+            run_time=4.0, rate_func=linear,
+        )
+        # Tidal forces pull the astronaut's silhouette lengthwise toward opposite ends.
+        self.play(
+            self.astronaut.animate.stretch(1.42, dim=0),
+            run_time=2.2,
+        )
+        self.play(
+            self.full_grid.animate.scale(1.08, about_point=ORIGIN).shift(DOWN * 0.12),
+            self.mesh.animate.scale(1.08, about_point=ORIGIN).shift(DOWN * 0.10),
+            run_time=1.8, rate_func=linear,
+        )
+        self.wait(0.5)
