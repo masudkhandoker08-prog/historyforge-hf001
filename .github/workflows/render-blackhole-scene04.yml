@@ -35,6 +35,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: HF-BlackHole-Scene04-Static-Preview
-          path: media/images/scene04_time_dilation/1920p30/TimeDilationStatic.png
+          path: media/images/scene04_time_dilation/TimeDilationStatic_ManimCE_v0.19.0.png
           if-no-files-found: error
           retention-days: 7
