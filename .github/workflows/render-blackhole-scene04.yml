@@ -1,0 +1,40 @@
+name: Render Black Hole Scene 04 Static Preview
+
+on:
+  push:
+    branches:
+      - blackhole-manim-scene04
+    paths:
+      - "manim/scene04_time_dilation.py"
+      - ".github/workflows/render-blackhole-scene04.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render-static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libcairo2-dev libpango1.0-dev pkg-config
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Manim
+        run: python -m pip install --upgrade pip manim==0.19.0
+      - name: Render static preview
+        run: manim -qh -s --fps 30 manim/scene04_time_dilation.py TimeDilationStatic
+      - name: Upload PNG preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: HF-BlackHole-Scene04-Static-Preview
+          path: media/images/scene04_time_dilation/1920p30/TimeDilationStatic.png
+          if-no-files-found: error
+          retention-days: 7
