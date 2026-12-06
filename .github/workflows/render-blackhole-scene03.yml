@@ -1,0 +1,53 @@
+name: Render Black Hole Scene 03
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/render-blackhole-scene03.yml"
+      - "src/BlackHoleScene03.tsx"
+      - "src/Root.tsx"
+      - "package.json"
+
+permissions:
+  contents: read
+
+jobs:
+  render-scene03:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out Scene 03 branch
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Add the approved Google Flow clip
+        run: |
+          mkdir -p public/videos
+          curl --fail --location --retry 3 \
+            "https://d2ol7oe51mr4n9.cloudfront.net/user_3Lji9r2kvVVcX7dSTqJLFBknEyS/f0a561ae-d99a-4084-8bd9-6f53fc4bb2f0.mp4" \
+            --output public/videos/blackhole_scene03_flow.mp4
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of default=noprint_wrappers=1 public/videos/blackhole_scene03_flow.mp4
+
+      - name: Render only Black Hole Scene 03
+        run: npm run render:blackhole:scene03 -- --concurrency=2
+
+      - name: Verify rendered video
+        run: |
+          test -s out/HistoryForge_BlackHole_Scene03.mp4
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1 out/HistoryForge_BlackHole_Scene03.mp4
+
+      - name: Upload Scene 03 MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: HistoryForge-BlackHole-Scene03
+          path: out/HistoryForge_BlackHole_Scene03.mp4
+          if-no-files-found: error
+          retention-days: 7
