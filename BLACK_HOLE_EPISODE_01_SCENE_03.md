@@ -14,7 +14,7 @@ A dedicated 12-second Remotion composition for the 00:18–00:30 section of the 
 | Time | Duration | Visual |
 |---|---:|---|
 | 00:00–00:03 | 3s | Einstein field equation presentation |
-| 00:03–00:07 | 4s | Animated gravitational-collapse / spacetime visual |
+| 00:03–00:07 | 4s | Approved 4-second Google Flow gravitational-collapse animation (`public/videos/blackhole_scene03_flow.mp4`) |
 | 00:07–00:12 | 5s | Roger Penrose research card and 1965 paper citation |
 
 ### Scientific source shown in the composition
@@ -25,9 +25,9 @@ The theorem is described carefully as a result about gravitational collapse and 
 
 ### Current media status / next integration step
 
-This branch was created without changing the original Photon Short project. The repository currently does not contain the Black Hole Scene 03 Google Flow MP4 or its voice-over MP3. The Penrose portrait is now sourced from Wikimedia Commons: “Roger Penrose-6Nov2005 (headshot).jpg,” photograph by Festival della Scienza, licensed CC BY-SA 2.0. The composition uses a native Remotion collapse animation until the approved Google Flow clip is integrated; it is not yet the final media-assembled export.
+This branch was created without changing the original Photon Short project. The repository still needs the user's approved 4-second Google Flow MP4 at `public/videos/blackhole_scene03_flow.mp4`. The scene composition now reads that exact file for Shot 02; Shot 01 (equation) and Shot 03 (Penrose portrait + 1965 paper) are made in Remotion. No voice-over is included yet. The Penrose portrait is sourced from Wikimedia Commons: “Roger Penrose-6Nov2005 (headshot).jpg,” photograph by Festival della Scienza, licensed CC BY-SA 2.0. The Remotion composition is ready for the actual Flow clip, but cannot render successfully until that MP4 is added at the path above.
 
-When the approved Google Flow clip and voice-over are added, replace the temporary native collapse visual with the actual clip. Keep the portrait credit visible and preserve the paper title, journal, volume, page range, year, and DOI as shown.
+Upload/commit the approved 4-second Flow MP4 as `public/videos/blackhole_scene03_flow.mp4`, then render. Add voice-over only after the user supplies it. Keep the portrait credit visible and preserve the paper title, journal, volume, page range, year, and DOI as shown.
 
 ### Preview / render
 
