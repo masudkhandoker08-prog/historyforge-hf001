@@ -41,8 +41,13 @@ jobs:
       - name: Download all six scenes and six voiceovers from Google Drive
         run: python scripts/download_blackhole_episode.py
 
-      - name: Generate original ambient background music
-        run: python scripts/generate_music.py
+      - name: Download licensed dark ambient music
+        run: |
+          python -m pip install --upgrade yt-dlp
+          yt-dlp --extract-audio --audio-format mp3 --audio-quality 5 \\
+            --output "public/audio/blackhole_music.%(ext)s" \\
+            "https://pixabay.com/music/ambient-mysterious-dark-ambient-535272/"
+          test -s public/audio/blackhole_music.mp3
 
       - name: Render complete Episode 01 with Remotion
         run: npm run render:blackhole:episode01:final -- --concurrency=2
