@@ -90,12 +90,23 @@ const PenroseResearchCard: React.FC = () => {
   );
 };
 
+const NarrationCaption: React.FC<{text: string}> = ({text}) => (
+  <AbsoluteFill style={{justifyContent: 'flex-end', alignItems: 'center', padding: '0 54px 118px', pointerEvents: 'none'}}>
+    <div style={{maxWidth: 960, padding: '18px 24px', borderRadius: 16, background: 'rgba(2,8,15,.76)', border: '1px solid rgba(103,232,249,.28)', color: '#fff', fontFamily: 'Arial', fontSize: 29, fontWeight: 700, lineHeight: 1.35, textAlign: 'center', textShadow: '0 2px 8px #000'}}>
+      {text}
+    </div>
+  </AbsoluteFill>
+);
+
 export const BlackHoleScene03: React.FC = () => {
   return (
     <AbsoluteFill style={{backgroundColor: BG}}>
       <Sequence from={0} durationInFrames={90}><EquationCard /></Sequence>
       <Sequence from={90} durationInFrames={120}><CollapseAnimation /></Sequence>
       <Sequence from={210} durationInFrames={150}><PenroseResearchCard /></Sequence>
+      <Sequence from={0} durationInFrames={90}><NarrationCaption text="In 1965, physicist Roger Penrose proved" /></Sequence>
+      <Sequence from={90} durationInFrames={120}><NarrationCaption text="that gravitational collapse can lead to a breakdown in the mathematical description of spacetime —" /></Sequence>
+      <Sequence from={210} durationInFrames={150}><NarrationCaption text="a result known as a singularity theorem." /></Sequence>
     </AbsoluteFill>
   );
 };
