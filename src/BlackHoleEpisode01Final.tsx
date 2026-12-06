@@ -59,7 +59,7 @@ const EinsteinEquationPopup: React.FC = () => {
   const opacity = interpolate(frame, [0, 8, 82, 90], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const scale = interpolate(frame, [0, 12], [0.82, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   return (
-    <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', padding: 48, pointerEvents: 'none'}}>
+    <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', padding: 48, pointerEvents: 'none', background: 'radial-gradient(ellipse at center, rgba(3,18,31,.99) 0%, rgba(1,7,15,.99) 72%)'}}>
       <div style={{
         width: '100%', maxWidth: 960, boxSizing: 'border-box', padding: '46px 24px',
         borderRadius: 28, textAlign: 'center', opacity, transform: `scale(${scale})`,
