@@ -1,7 +1,8 @@
 import React from 'react';
 import {
   AbsoluteFill,
-  Composition,
+  Video,
+  staticFile,
   Sequence,
   interpolate,
   useCurrentFrame,
@@ -42,22 +43,18 @@ const EquationCard: React.FC = () => {
   );
 };
 
-const CollapseAnimation: React.FC = () => {
-  const f = useCurrentFrame();
-  const progress = interpolate(f, [0, 105], [0, 1], {extrapolateRight: 'clamp'});
-  const starScale = interpolate(progress, [0, 1], [1, 0.12]);
-  const coreOpacity = interpolate(progress, [0.55, 1], [0, 0.95], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  const gridScale = interpolate(progress, [0, 1], [1, 0.72]);
+const FlowCollapseClip: React.FC = () => {
   return (
-    <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, #102b40 0%, #050e1b 55%, #01040a 100%)', justifyContent: 'center', alignItems: 'center'}}>
-      <div style={{position: 'absolute', inset: 0, opacity: 0.22, backgroundImage: 'linear-gradient(rgba(103,232,249,.7) 1px, transparent 1px), linear-gradient(90deg, rgba(103,232,249,.7) 1px, transparent 1px)', backgroundSize: '64px 64px', transform: `perspective(650px) rotateX(62deg) scale(${gridScale * 1.7})`, transformOrigin: 'center 58%'}} />
-      {Array.from({length: 9}).map((_, i) => (
-        <div key={i} style={{position: 'absolute', width: 500 + i * 62, height: 500 + i * 62, borderRadius: '50%', border: `1px solid rgba(103,232,249,${0.2 - i * 0.012})`, transform: `scale(${1 - progress * 0.35}) rotate(${f * (i % 2 ? 0.18 : -0.12)}deg)`}} />
-      ))}
-      <div style={{position: 'absolute', width: 500, height: 500, borderRadius: '50%', background: 'radial-gradient(circle, rgba(255,245,210,.98) 0%, rgba(255,172,66,.86) 25%, rgba(224,77,24,.3) 57%, transparent 72%)', filter: 'blur(4px)', transform: `scale(${starScale})`, opacity: 1 - progress * 0.42}} />
-      <div style={{position: 'absolute', width: 110, height: 110, borderRadius: '50%', background: '#020308', boxShadow: `0 0 70px 35px rgba(245,167,66,${coreOpacity * 0.35}), 0 0 120px 55px rgba(103,232,249,${coreOpacity * 0.16})`, opacity: coreOpacity}} />
-      <div style={{position: 'absolute', bottom: 150, color: '#e7f4ff', fontFamily: 'Arial', fontSize: 24, fontWeight: 800, letterSpacing: 4}}>GRAVITATIONAL COLLAPSE</div>
-      <div style={{position: 'absolute', top: 150, color: CYAN, fontFamily: 'Arial', fontSize: 20, letterSpacing: 5}}>SPACETIME CURVES</div>
+    <AbsoluteFill style={{background: '#020812'}}>
+      <Video
+        src={staticFile('videos/blackhole_scene03_flow.mp4')}
+        style={{width: '100%', height: '100%', objectFit: 'cover'}}
+        muted
+        pauseWhenBuffering
+      />
+      <AbsoluteFill style={{justifyContent: 'flex-start', alignItems: 'center', paddingTop: 150, pointerEvents: 'none'}}>
+        <div style={{fontFamily: 'Arial', fontSize: 20, letterSpacing: 5, color: CYAN, textShadow: '0 2px 12px #000'}}>SPACETIME CURVES</div>
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 };
@@ -102,7 +99,7 @@ export const BlackHoleScene03: React.FC = () => {
   return (
     <AbsoluteFill style={{backgroundColor: BG}}>
       <Sequence from={0} durationInFrames={90}><EquationCard /></Sequence>
-      <Sequence from={90} durationInFrames={120}><CollapseAnimation /></Sequence>
+      <Sequence from={90} durationInFrames={120}><FlowCollapseClip /></Sequence>
       <Sequence from={210} durationInFrames={150}><PenroseResearchCard /></Sequence>
       <Sequence from={0} durationInFrames={90}><NarrationCaption text="In 1965, physicist Roger Penrose proved" /></Sequence>
       <Sequence from={90} durationInFrames={120}><NarrationCaption text="that gravitational collapse can lead to a breakdown in the mathematical description of spacetime —" /></Sequence>
