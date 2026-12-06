@@ -4,10 +4,19 @@ import {HistoryForge} from './HistoryForge';
 import {HistoryForgeMotionGraphics} from './HistoryForgeMotionGraphics';
 import {HistoryForgeFullScreen} from './HistoryForgeFullScreen';
 import {BlackHoleScene03} from './BlackHoleScene03';
+import {BlackHoleEpisode01} from './BlackHoleEpisode01';
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="BlackHoleEpisode01"
+        component={BlackHoleEpisode01}
+        durationInFrames={1800}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
       <Composition
         id="BlackHoleScene03"
         component={BlackHoleScene03}
