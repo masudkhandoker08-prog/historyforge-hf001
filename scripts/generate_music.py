@@ -6,7 +6,7 @@ import struct
 import wave
 
 SAMPLE_RATE = 44100
-DURATION = 56.0
+DURATION = 63.0
 OUTPUT = "public/audio/ambient_music.wav"
 
 # Original, slowly evolving D-minor cinematic pad. No external samples or libraries.
