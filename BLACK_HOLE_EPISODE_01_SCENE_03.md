@@ -25,9 +25,9 @@ The theorem is described carefully as a result about gravitational collapse and 
 
 ### Current media status / next integration step
 
-This branch was created without changing the original Photon Short project. The repository currently does not contain the Black Hole Scene 03 Google Flow MP4, its voice-over MP3, or a verified Roger Penrose portrait asset. Therefore the current composition uses a native Remotion collapse animation and a clearly illustrative portrait silhouette as a temporary visual stand-in; it is a composition prototype, not the final media-assembled export.
+This branch was created without changing the original Photon Short project. The repository currently does not contain the Black Hole Scene 03 Google Flow MP4 or its voice-over MP3. The Penrose portrait is now sourced from Wikimedia Commons: “Roger Penrose-6Nov2005 (headshot).jpg,” photograph by Festival della Scienza, licensed CC BY-SA 2.0. The composition uses a native Remotion collapse animation until the approved Google Flow clip is integrated; it is not yet the final media-assembled export.
 
-When the approved Google Flow clip, voice-over, and a properly sourced portrait are added, replace the temporary collapse visual with the actual clip and replace the silhouette with the licensed/verified portrait. Keep the paper title, journal, volume, page range, year, and DOI as shown.
+When the approved Google Flow clip and voice-over are added, replace the temporary native collapse visual with the actual clip. Keep the portrait credit visible and preserve the paper title, journal, volume, page range, year, and DOI as shown.
 
 ### Preview / render
 
@@ -43,3 +43,11 @@ npx remotion render src/index.ts BlackHoleScene03 out/HistoryForge_BlackHole_Sce
 ```
 
 The original `HistoryForgeHF001` Photon compositions remain registered and unchanged on this branch.
+
+
+### Portrait source and license
+
+- File: [Roger Penrose-6Nov2005 (headshot).jpg](https://commons.wikimedia.org/wiki/File:Roger_Penrose-6Nov2005_(headshot).jpg)
+- Photographer / credit: Festival della Scienza
+- License: [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+- The composition includes an on-screen credit. The image is loaded from Wikimedia Commons at render time, so a network connection is required during rendering.
