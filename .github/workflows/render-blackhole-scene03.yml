@@ -1,8 +1,8 @@
 name: Render Black Hole Scene 03
 
 on:
-  pull_request:
-    branches: [main]
+  push:
+    branches: [black-hole-episode-01]
     paths:
       - ".github/workflows/render-blackhole-scene03.yml"
       - "src/BlackHoleScene03.tsx"
