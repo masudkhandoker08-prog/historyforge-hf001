@@ -52,6 +52,35 @@ const VideoWithTail: React.FC<{
   );
 };
 
+const EinsteinEquationPopup: React.FC = () => {
+  const frame = useCurrentFrame();
+  const equation = 'Gμν + Λgμν = 8πG/c⁴ Tμν';
+  const typed = Math.min(equation.length, Math.max(0, Math.floor(interpolate(frame, [10, 66], [0, equation.length], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}))));
+  const opacity = interpolate(frame, [0, 8, 82, 90], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const scale = interpolate(frame, [0, 12], [0.82, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  return (
+    <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', padding: 48, pointerEvents: 'none'}}>
+      <div style={{
+        width: '100%', maxWidth: 960, boxSizing: 'border-box', padding: '46px 24px',
+        borderRadius: 28, textAlign: 'center', opacity, transform: `scale(${scale})`,
+        background: 'linear-gradient(145deg, rgba(5,22,36,.96), rgba(2,9,19,.97))',
+        border: '2px solid rgba(103,232,249,.82)',
+        boxShadow: '0 0 24px rgba(103,232,249,.35), 0 0 90px rgba(26,164,210,.2), inset 0 0 32px rgba(103,232,249,.08)',
+      }}>
+        <div style={{fontFamily: 'Arial, sans-serif', fontSize: 22, fontWeight: 800, letterSpacing: 5, color: '#67e8f9', marginBottom: 30}}>
+          EINSTEIN FIELD EQUATION
+        </div>
+        <div style={{fontFamily: 'Georgia, serif', fontSize: 43, fontWeight: 600, color: '#fff', whiteSpace: 'nowrap', minHeight: 62, textShadow: '0 0 20px rgba(103,232,249,.65)'}}>
+          {equation.slice(0, typed)}<span style={{color: '#67e8f9', opacity: frame % 18 < 9 ? 1 : 0}}>▌</span>
+        </div>
+        <div style={{fontFamily: 'Arial, sans-serif', fontSize: 18, letterSpacing: 2, color: '#c5d9e5', marginTop: 26}}>
+          MATTER &amp; ENERGY SHAPE SPACETIME
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 const Segment: React.FC<{
   duration: number;
   video: React.ReactNode;
@@ -95,7 +124,14 @@ export const BlackHoleEpisode01Final: React.FC = () => {
         <Segment
           duration={SEGMENTS.scene3}
           voice="audio/VO_03.mp3"
-          video={<VideoWithTail src="videos/scene_03.mp4" videoFrames={360} segmentFrames={SEGMENTS.scene3} />}
+          video={
+            <AbsoluteFill>
+              <VideoWithTail src="videos/scene_03.mp4" videoFrames={360} segmentFrames={SEGMENTS.scene3} />
+              <Sequence from={0} durationInFrames={90}>
+                <EinsteinEquationPopup />
+              </Sequence>
+            </AbsoluteFill>
+          }
         />
       </Sequence>
       <Sequence from={starts.scene4} durationInFrames={SEGMENTS.scene4}>
