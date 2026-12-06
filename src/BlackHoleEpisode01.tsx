@@ -38,7 +38,6 @@ export const BlackHoleEpisode01:React.FC=()=> <AbsoluteFill style={{background:'
  <Sequence from={1620} durationInFrames={180}><Scene06/></Sequence>
  <Sequence from={0} durationInFrames={240}><Caption>What if the most mysterious part of a black hole… is hidden deep inside it?</Caption></Sequence>
  <Sequence from={240} durationInFrames={300}><Caption>Beyond the event horizon, not even light can escape. In a simple, non-rotating black hole, falling matter moves toward the center.</Caption></Sequence>
- <Sequence from={540} durationInFrames={360}><Caption>In 1965, Roger Penrose showed that gravitational collapse can lead to a breakdown in the classical description of spacetime.</Caption></Sequence>
  <Sequence from={900} durationInFrames={390}><Caption>But does that mean an infinitely dense point really exists? Not necessarily. A singularity is associated with geodesic incompleteness.</Caption></Sequence>
  <Sequence from={1290} durationInFrames={330}><Caption>Our current theory cannot fully describe this limit. A complete theory of quantum gravity may be needed.</Caption></Sequence>
  <Sequence from={1620} durationInFrames={180}><Caption>So, is the singularity real… or is it where our understanding of the universe breaks down?</Caption></Sequence>
