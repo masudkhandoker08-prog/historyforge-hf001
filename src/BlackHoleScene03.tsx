@@ -5,6 +5,7 @@ import {
   Sequence,
   interpolate,
   useCurrentFrame,
+  Img,
 } from 'remotion';
 
 const BG = '#030912';
@@ -68,13 +69,11 @@ const PenroseResearchCard: React.FC = () => {
     <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 40%, #13283a 0%, #050c16 55%, #01040a 100%)', justifyContent: 'center', alignItems: 'center', padding: 64}}>
       <div style={{position: 'absolute', inset: 0, opacity: 0.12, backgroundImage: 'linear-gradient(rgba(103,232,249,.3) 1px, transparent 1px), linear-gradient(90deg, rgba(103,232,249,.3) 1px, transparent 1px)', backgroundSize: '80px 80px'}} />
       <div style={{width: '100%', transform: `translateY(${rise}px)`, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-        <div style={{width: 250, height: 250, borderRadius: '50%', border: '2px solid rgba(103,232,249,.6)', background: 'linear-gradient(145deg, #203e52, #08121d)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 0 40px rgba(103,232,249,.15)'}}>
-          <div style={{width: 112, height: 150, position: 'relative'}}>
-            <div style={{position: 'absolute', top: 2, left: 23, width: 68, height: 78, borderRadius: '48% 48% 44% 44%', background: 'linear-gradient(135deg,#d4dce0,#657785)'}} />
-            <div style={{position: 'absolute', top: 66, left: 4, width: 104, height: 82, borderRadius: '48% 48% 10% 10%', background: 'linear-gradient(120deg,#aab9c4,#334a5c)'}} />
-            <div style={{position: 'absolute', top: 36, left: 31, width: 12, height: 5, background: '#172634', borderRadius: 4}} />
-            <div style={{position: 'absolute', top: 36, left: 69, width: 12, height: 5, background: '#172634', borderRadius: 4}} />
-          </div>
+        <div style={{width: 250, height: 250, borderRadius: '50%', overflow: 'hidden', border: '2px solid rgba(103,232,249,.72)', boxShadow: '0 0 40px rgba(103,232,249,.2)'}}>
+          <Img
+            src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Roger_Penrose-6Nov2005_%28headshot%29.jpg"
+            style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 35%'}}
+          />
         </div>
         <div style={{fontFamily: 'Arial', fontSize: 18, letterSpacing: 4, color: CYAN, marginTop: 28}}>THE 1965 BREAKTHROUGH</div>
         <div style={{fontFamily: 'Georgia', fontSize: 46, color: '#fff', marginTop: 12, fontWeight: 700}}>Roger Penrose</div>
@@ -84,7 +83,8 @@ const PenroseResearchCard: React.FC = () => {
           <div style={{fontFamily: 'Arial', fontSize: 18, lineHeight: 1.5}}>Physical Review Letters · Volume 14 · Pages 57–59 · 1965</div>
           <div style={{fontFamily: 'Arial', fontSize: 17, marginTop: 12, color: '#36566b'}}>DOI: 10.1103/PhysRevLett.14.57</div>
         </div>
-        <div style={{fontFamily: 'Arial', fontSize: 19, color: '#b8cad8', marginTop: 32, textAlign: 'center', lineHeight: 1.45}}>A theorem on gravitational collapse and geodesic incompleteness</div>
+        <div style={{fontFamily: 'Arial', fontSize: 19, color: '#b8cad8', marginTop: 24, textAlign: 'center', lineHeight: 1.45}}>A theorem on gravitational collapse and geodesic incompleteness</div>
+        <div style={{fontFamily: 'Arial', fontSize: 13, color: '#8ba5b8', marginTop: 16, textAlign: 'center'}}>Portrait: Festival della Scienza · CC BY-SA 2.0</div>
       </div>
     </AbsoluteFill>
   );
