@@ -1,4 +1,5 @@
 name: Download Black Hole Assets from Drive
+# Re-run asset collection for the completed six-scene episode.
 
 on:
   push:
