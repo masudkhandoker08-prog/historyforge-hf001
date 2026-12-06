@@ -1,5 +1,5 @@
 name: Render Black Hole Episode 01 Final
-# Re-render after adding the centered typewriter Einstein equation popup.
+# Re-render after refining the centered typewriter Einstein equation popup.
 
 on:
   push:
