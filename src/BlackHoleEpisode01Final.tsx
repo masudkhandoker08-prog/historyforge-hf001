@@ -41,7 +41,7 @@ const VideoWithTail: React.FC<{
 }> = ({src, videoFrames, segmentFrames}) => {
   return (
     <AbsoluteFill>
-      <Loop durationInFrames={segmentFrames}>
+      <Loop durationInFrames={videoFrames}>
         <OffthreadVideo
           src={staticFile(src)}
           muted
@@ -106,11 +106,7 @@ export const BlackHoleEpisode01Final: React.FC = () => {
             <AbsoluteFill>
               <VideoWithTail src="videos/scene_04_shot_1.mp4" videoFrames={121} segmentFrames={121} />
               <Sequence from={121} durationInFrames={181}>
-                <OffthreadVideo
-                  src={staticFile('videos/scene_04_shot_2.mp4')}
-                  muted
-                  style={{width: '100%', height: '100%', objectFit: 'cover'}}
-                />
+                <VideoWithTail src="videos/scene_04_shot_2.mp4" videoFrames={181} segmentFrames={181} />
               </Sequence>
             </AbsoluteFill>
           }
