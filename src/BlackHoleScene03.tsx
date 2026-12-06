@@ -107,3 +107,5 @@ export const BlackHoleScene03: React.FC = () => (
     <Sequence from={210} durationInFrames={150}><NarrationCaption text="a result known as a singularity theorem." /></Sequence>
   </AbsoluteFill>
 );
+
+// Render workflow uses FFmpeg validation in the dedicated Scene 03 runner.
