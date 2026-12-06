@@ -5,6 +5,7 @@ on:
     branches: [black-hole-episode-01]
     paths:
       - ".github/workflows/render-blackhole-episode01.yml"
+      - "src/BlackHoleEpisode01Final.tsx"
 
 permissions:
   contents: read
