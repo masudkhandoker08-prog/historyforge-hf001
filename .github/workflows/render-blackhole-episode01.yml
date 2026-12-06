@@ -42,11 +42,6 @@ jobs:
       - name: Download all six scenes and six voiceovers from Google Drive
         run: python scripts/download_blackhole_episode.py
 
-      - name: Download licensed dark ambient music
-        run: |
-          curl --location --fail --retry 3 "https://www.scottbuckley.com.au/library/wp-content/uploads/2024/09/Incantation.mp3" --output public/audio/blackhole_music.mp3
-          test -s public/audio/blackhole_music.mp3
-
       - name: Render complete Episode 01 with Remotion
         run: npm run render:blackhole:episode01:final -- --concurrency=2
 
