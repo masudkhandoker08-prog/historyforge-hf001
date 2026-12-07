@@ -2,17 +2,19 @@ import asyncio
 import edge_tts
 from pathlib import Path
 
-TEXT = """What happens when you travel deep inside a black hole? As gravity pulls you closer, space and time begin to behave in ways that seem impossible. At the center lies one of the greatest mysteries in physics: the singularity.
+TEXT = """What happens when you travel deep inside a black hole? As gravity pulls you closer, space and time behave in extraordinary ways. At the center lies the mystery of the singularity.
 
-First, you cross the event horizon. This is the point of no return. Once you pass it, nothing—not even light—can escape the black hole.
+First, you cross the event horizon. Beyond this point, not even light can escape.
 
-Einstein's equations describe how gravity bends spacetime. In 1965, physicist Roger Penrose showed that gravitational collapse can lead to a singularity under certain conditions.
+Newton imagined time as a universal clock. Einstein changed that picture. His field equation connects spacetime curvature with matter and energy. Matter tells spacetime how to curve.
 
-This is called geodesic incompleteness. It means that, within classical general relativity, spacetime itself reaches a limit where our equations can no longer describe what happens.
+In 1965, Roger Penrose proved a landmark result about gravitational collapse. His key condition is null convergence: R mu nu contracted with a null direction is greater than or equal to zero.
 
-But does a singularity really contain infinite density? We don't know. The mathematics predicts it, but the true nature of a singularity remains unknown.
+If a suitable spacetime contains a trapped surface, Penrose's theorem shows that it cannot be future null geodesically complete. At least one path of light reaches a limit.
 
-Scientists are searching for a theory of quantum gravity to unite Einstein's theory with quantum physics. Perhaps the deepest secrets of the universe are still waiting to be discovered."""
+A trapped surface forms when both families of light rays converge inward. Does this prove infinite density? Not by itself. The true nature of a singularity remains an open question.
+
+Scientists are still searching for quantum gravity."""
 async def main():
     out=Path("public/audio/singularity_vo.mp3")
     out.parent.mkdir(parents=True,exist_ok=True)
