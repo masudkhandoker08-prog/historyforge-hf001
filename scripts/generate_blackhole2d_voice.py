@@ -25,6 +25,6 @@ async def main():
         seconds=float(raw.strip())
         # Add a short visual tail after each spoken segment; no gaps between scenes.
         frames.append(int(seconds*30+0.999)+14)
-    (ROOT/'src'/'blackhole2d-timing.ts').write_text('export const BLACKHOLE_2D_FRAMES = '+json.dumps(frames)+';\\n',encoding='utf-8')
+    (ROOT/'src'/'blackhole2d-timing.ts').write_text('export const BLACKHOLE_2D_FRAMES = '+json.dumps(frames)+';\n',encoding='utf-8')
     print('Scene frames:',frames,'Total seconds:',round(sum(frames)/30,2))
 asyncio.run(main())
