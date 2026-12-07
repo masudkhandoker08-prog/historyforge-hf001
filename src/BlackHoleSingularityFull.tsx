@@ -173,26 +173,19 @@ export const BlackHoleSingularityFull: React.FC = () => (
     <Sequence from={600} durationInFrames={300}><SceneWrap><SceneThree/><SceneTitle eyebrow="EINSTEIN'S REVOLUTION" title="GRAVITY IS CURVED SPACETIME" subtitle="Matter and energy shape the geometry of the universe"/><GlassPanel top={1280} kicker="EINSTEIN FIELD EQUATION" accent={gold}>
       <div style={{fontFamily:'Georgia,serif',fontSize:42,color:white,lineHeight:1.35}}>G<sub>μν</sub> + Λg<sub>μν</sub> = <span style={{color:gold}}>(8πG / c⁴)</span> T<sub>μν</sub></div>
       <div style={{height:1,background:'rgba(255,255,255,.2)',margin:'22px 0'}}/>
-      <div style={{fontFamily:'Arial',fontSize:24,color:cyan,lineHeight:1.45}}>Geometry of spacetime = how energy and momentum shape it</div>
+      <div style={{fontFamily:'Arial',fontSize:24,color:cyan,lineHeight:1.45}}>Gμν: curvature  •  Tμν: matter & energy<br/>Λ: cosmological constant  •  G and c: universal constants<br/><br/>In simple terms: matter and energy shape spacetime; curved spacetime guides motion.</div>
     </GlassPanel></SceneWrap></Sequence>
-    <Sequence from={900} durationInFrames={300}><SceneWrap><EquationScene/><SceneTitle eyebrow="READING THE EQUATION" title="WHAT DOES IT ACTUALLY SAY?" subtitle="The left side describes spacetime. The right side describes its contents."/><GlassPanel top={1260} kicker="THE SYMBOLS, MADE SIMPLE">
-      <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:14,textAlign:'left',fontFamily:'Arial',fontSize:21,color:white,lineHeight:1.35}}>
-        <div><b style={{color:gold}}>Gμν</b><br/>Spacetime curvature</div><div><b style={{color:gold}}>Λgμν</b><br/>Cosmological constant</div>
-        <div><b style={{color:cyan}}>Tμν</b><br/>Matter, energy, momentum</div><div><b style={{color:cyan}}>G and c</b><br/>Gravity and light-speed constants</div>
-      </div>
-      <div style={{fontFamily:'Arial',fontSize:22,color:muted,marginTop:22}}>In short: energy tells spacetime how to curve; curved spacetime guides motion.</div>
-    </GlassPanel></SceneWrap></Sequence>
-    <Sequence from={1200} durationInFrames={300}><SceneWrap><SceneFour/><SceneTitle eyebrow="ROGER PENROSE · 1965" title="THE TRAPPED SURFACE" subtitle="A new geometric idea made realistic black-hole formation provable"/><GlassPanel top={1280} kicker="THE KEY CONDITION" accent={gold}>
+    <Sequence from={900} durationInFrames={300}><SceneWrap><SceneFour/><SceneTitle eyebrow="ROGER PENROSE · 1965" title="THE TRAPPED SURFACE" subtitle="A new geometric idea made realistic black-hole formation provable"/><GlassPanel top={1280} kicker="THE KEY CONDITION" accent={gold}>
       <div style={{fontFamily:'Georgia,serif',fontSize:48,color:white}}>θ₊ &lt; 0  AND  θ₋ &lt; 0</div>
       <div style={{fontFamily:'Arial',fontSize:23,color:cyan,lineHeight:1.4,marginTop:20}}>Both families of future-directed light rays converge inward — even the rays that would normally travel outward.</div>
     </GlassPanel></SceneWrap></Sequence>
-    <Sequence from={1500} durationInFrames={300}><SceneWrap><SceneFive/><SceneTitle eyebrow="THE PENROSE SINGULARITY THEOREM" title="A MATHEMATICAL BREAKTHROUGH" subtitle="Under its physical and geometric assumptions, trapped surfaces imply future null geodesic incompleteness"/><GlassPanel top={1230} kicker="NULL CONVERGENCE CONDITION" accent={gold}>
+    <Sequence from={1200} durationInFrames={300}><SceneWrap><SceneFive/><SceneTitle eyebrow="THE PENROSE SINGULARITY THEOREM" title="A MATHEMATICAL BREAKTHROUGH" subtitle="Under its physical and geometric assumptions, trapped surfaces imply future null geodesic incompleteness"/><GlassPanel top={1230} kicker="NULL CONVERGENCE CONDITION" accent={gold}>
       <div style={{fontFamily:'Georgia,serif',fontSize:43,color:white}}>R<sub>μν</sub> k<sup>μ</sup> k<sup>ν</sup> ≥ 0</div>
       <div style={{fontFamily:'Arial',fontSize:21,color:muted,marginTop:16}}>Together with the theorem's other assumptions, this condition helps establish the result.</div>
       <div style={{height:1,background:'rgba(255,255,255,.2)',margin:'20px 0'}}/>
       <div style={{fontFamily:'Arial',fontSize:24,color:cyan,fontWeight:800}}>TRAPPED SURFACE → INCOMPLETE LIGHTLIKE PATH</div>
     </GlassPanel><LowerCaption text="NOBEL PRIZE IN PHYSICS · 2020" accent={gold}/></SceneWrap></Sequence>
-    <Sequence from={1800} durationInFrames={300}><SceneWrap><SceneSix/><SceneTitle eyebrow="WHAT IS THE SINGULARITY?" title="WHERE OUR PHYSICS REACHES ITS LIMIT" subtitle="The theorem signals a breakdown in classical spacetime description — not a complete quantum explanation"/><GlassPanel top={1290} kicker="THE OPEN QUESTION">
+    <Sequence from={1500} durationInFrames={300}><SceneWrap><SceneSix/><SceneTitle eyebrow="WHAT IS THE SINGULARITY?" title="WHERE OUR PHYSICS REACHES ITS LIMIT" subtitle="The theorem signals a breakdown in classical spacetime description — not a complete quantum explanation"/><GlassPanel top={1290} kicker="THE OPEN QUESTION">
       <div style={{fontFamily:'Arial',fontSize:25,color:white,lineHeight:1.45}}>What truly happens at the centre? We still need a tested theory of quantum gravity to know.</div>
     </GlassPanel><LowerCaption text="THE UNIVERSE STILL HAS SECRETS"/></SceneWrap></Sequence>
     <Audio src={staticFile('audio/singularity_vo.mp3')} volume={1}/>
