@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Sequence, interpolate, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 
 const W = 1080, H = 1920;
 const C = {
@@ -66,6 +66,8 @@ const Scene7:React.FC=()=>{const f=useCurrentFrame();const a=interpolate(f,[0,25
 
 export const SunVanished2D:React.FC=()=>(
   <AbsoluteFill style={{background:C.bg}}>
+    <Audio src={staticFile('audio/sun-vanished-vo.mp3')} volume={1}/>
+    <Audio src={staticFile('audio/sun-vanished-bed.wav')} volume={0.18}/>
     <Sequence from={0} durationInFrames={90}><Scene1/></Sequence>
     <Sequence from={90} durationInFrames={240}><Scene2/></Sequence>
     <Sequence from={330} durationInFrames={330}><Scene3/></Sequence>
