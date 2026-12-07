@@ -1,0 +1,54 @@
+name: Render Sun Vanished 2D Short
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/render-sun-vanished.yml"
+      - "src/SunVanished2D.tsx"
+      - "src/Root.tsx"
+      - "scripts/generate_sun_vanished_audio.py"
+      - "package.json"
+      - "package-lock.json"
+
+permissions:
+  contents: read
+
+jobs:
+  render-sun-vanished:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Remotion dependencies
+        run: npm install
+
+      - name: Generate narration and original ambient score
+        run: |
+          python -m pip install edge-tts
+          python scripts/generate_sun_vanished_audio.py
+
+      - name: Render 60-second vertical Short
+        run: npx remotion render src/index.ts SunVanished2D out/Sun_Vanished_Final.mp4 --codec=h264 --crf=18 --concurrency=2
+
+      - name: Upload finished Short
+        uses: actions/upload-artifact@v4
+        with:
+          name: HistoryForge-Sun-Vanished-Final
+          path: out/Sun_Vanished_Final.mp4
+          if-no-files-found: error
+          retention-days: 7
