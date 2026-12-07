@@ -182,7 +182,7 @@ const EquationExplainer: React.FC = () => {
       const progress = interpolate(f,[start+i*step,start+i*step+29],[0,1],clamp);
       return <div key={item.symbol} style={{display:'flex',alignItems:'center',minHeight:76,borderBottom:i===items.length-1?'none':'1px solid rgba(255,255,255,.13)',gap:18}}>
         <div style={{width:150,flexShrink:0,fontFamily:'Georgia,serif',fontSize:37,fontWeight:700,color:i===2?gold:cyan,textAlign:'left'}}>{item.symbol}</div>
-        <div style={{flex:1,minWidth:0,overflow:'hidden',fontFamily:'Arial,sans-serif',fontSize:24,lineHeight:1.25,color:white,whiteSpace:'nowrap',clipPath:'inset(0 '+((1-progress)*100)+'% 0 0)'}}>{item.meaning}</div>
+        <div style={{flex:1,minWidth:0,overflow:'hidden',fontFamily:'Arial,sans-serif',fontSize:24,lineHeight:1.25,color:white,whiteSpace:'nowrap',clipPath:'inset(0 '+((1-progress)*100)+'% 0 0)'}}>{item.meaning.slice(0, Math.floor(progress * item.meaning.length))}</div>
       </div>;
     })}
     <div style={{height:1,background:'rgba(255,255,255,.22)',margin:'20px 0 22px'}}/>
