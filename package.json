@@ -10,7 +10,8 @@
     "render:blackhole:scene03": "remotion render src/index.ts BlackHoleScene03 out/HistoryForge_BlackHole_Scene03.mp4",
     "render:blackhole:episode01": "remotion render src/index.ts BlackHoleEpisode01 out/HistoryForge_BlackHole_Episode01_NoVO.mp4",
     "render:blackhole:episode01:final": "remotion render src/index.ts BlackHoleEpisode01Final out/HistoryForge_BlackHole_Mysteries_Episode01_Final.mp4",
-    "render:singularity:2d": "remotion render src/index.ts BlackHoleSingularity2D out/HistoryForge_BlackHole_Singularity_2D.mp4"
+    "render:singularity:2d": "remotion render src/index.ts BlackHoleSingularity2D out/HistoryForge_BlackHole_Singularity_2D.mp4",
+    "render:singularity:scene01": "remotion render src/index.ts BlackHoleSingularityScene01 out/HistoryForge_BlackHole_Singularity_Scene01.mp4"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.0",
