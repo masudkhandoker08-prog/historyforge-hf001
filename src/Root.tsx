@@ -13,7 +13,7 @@ import {BlackHoleSingularityFull} from './BlackHoleSingularityFull';
 export const RemotionRoot: React.FC = () => {
   return (
     <>
-      <Composition id="BlackHoleSingularityFull" component={BlackHoleSingularityFull} durationInFrames={2100} fps={30} width={1080} height={1920} />
+      <Composition id="BlackHoleSingularityFull" component={BlackHoleSingularityFull} durationInFrames={1800} fps={30} width={1080} height={1920} />
       <Composition id="BlackHoleSingularityScene01" component={BlackHoleSingularityScene01} durationInFrames={180} fps={30} width={1080} height={1920} />
       <Composition id="BlackHoleSingularity2D" component={BlackHoleSingularity2D} durationInFrames={1800} fps={30} width={1080} height={1920} />
       <Composition id="BlackHoleEpisode01Final" component={BlackHoleEpisode01Final} durationInFrames={1885} fps={30} width={1080} height={1920} />
