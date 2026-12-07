@@ -7,8 +7,8 @@ import {BLACKHOLE_2D_FRAMES} from './blackhole2d-timing';
 const W=1080, H=1920, FPS=30;
 const C={bg:'#0B0F19',navy:'#111827',cyan:'#00E5FF',yellow:'#FFEA00',white:'#FFFFFF',gray:'#9E9E9E',gold:'#FFB300',blue:'#54B8FF'};
 const TOTAL=BLACKHOLE_2D_FRAMES.reduce((a,b)=>a+b,0);
-const fade=(f:number,span=18)=>interpolate(f,[0,span],[0,1],{extrapolateRight:'clamp',easing:Easing.out(Easing.cubic)});
-const drift=(f:number,a:number,b:number)=>interpolate(f,[0,180],[a,b],{extrapolateRight:'clamp',easing:Easing.inOut(Easing.sine)});
+const fade=(f:number,span=18)=>interpolate(f,[0,span],[0,1],{extrapolateRight:'clamp',easing:Easing.out(Easing.ease)});
+const drift=(f:number,a:number,b:number)=>interpolate(f,[0,180],[a,b],{extrapolateRight:'clamp',easing:Easing.inOut(Easing.ease)});
 
 const Starfield:React.FC=()=>(
  <svg viewBox={`0 0 ${W} ${H}`} style={{position:'absolute',inset:0,width:'100%',height:'100%'}}>
@@ -26,7 +26,7 @@ const Header:React.FC<{kicker:string;title:string;sub?:string;gold?:boolean}> = 
 };
 const Label:React.FC<{children:React.ReactNode;top?:number;color?:string}> = ({children,top=1470,color=C.gray})=><div style={{position:'absolute',top,left:70,right:70,textAlign:'center',font:'700 22px Arial',letterSpacing:2,color}}>{children}</div>;
 
-const Scene1:React.FC=()=>{const f=useCurrentFrame();const z=interpolate(f,[0,180],[.78,1.16],{extrapolateRight:'clamp',easing:Easing.inOut(Easing.cubic)});const orbit=f*.55;
+const Scene1:React.FC=()=>{const f=useCurrentFrame();const z=interpolate(f,[0,180],[.78,1.16],{extrapolateRight:'clamp',easing:Easing.inOut(Easing.ease)});const orbit=f*.55;
  return <Backdrop>
   <Header kicker="BLACK HOLE MYSTERIES • EPISODE 01" title="WHAT HAPPENS INSIDE A BLACK HOLE?" sub="A journey toward the edge of known physics"/>
   <svg viewBox="0 0 1080 1920" style={{position:'absolute',inset:0,width:'100%',height:'100%'}}>
@@ -40,7 +40,7 @@ const Scene1:React.FC=()=>{const f=useCurrentFrame();const z=interpolate(f,[0,18
   <Label top={1515} color={C.cyan}>SINGULARITY • EVENT HORIZON • SPACETIME</Label>
  </Backdrop>};
 
-const Scene2:React.FC=()=>{const f=useCurrentFrame();const p=interpolate(f,[0,190],[0,1],{extrapolateRight:'clamp',easing:Easing.inOut(Easing.cubic)});
+const Scene2:React.FC=()=>{const f=useCurrentFrame();const p=interpolate(f,[0,190],[0,1],{extrapolateRight:'clamp',easing:Easing.inOut(Easing.ease)});
  return <Backdrop>
   <Header kicker="01 / THE POINT OF NO RETURN" title="THE EVENT HORIZON" sub="A boundary beyond which light cannot escape"/>
   <svg viewBox="0 0 1080 1920" style={{position:'absolute',inset:0,width:'100%',height:'100%'}}>
@@ -54,7 +54,7 @@ const Scene2:React.FC=()=>{const f=useCurrentFrame();const p=interpolate(f,[0,19
   <Label top={1515} color={C.yellow}>NOT A SOLID WALL — A LIMIT ON ESCAPE</Label>
  </Backdrop>};
 
-const Scene3:React.FC=()=>{const f=useCurrentFrame();const t=interpolate(f,[0,190],[0,1],{extrapolateRight:'clamp',easing:Easing.inOut(Easing.cubic)});const rot=drift(f,-9,9);
+const Scene3:React.FC=()=>{const f=useCurrentFrame();const t=interpolate(f,[0,190],[0,1],{extrapolateRight:'clamp',easing:Easing.inOut(Easing.ease)});const rot=drift(f,-9,9);
  return <Backdrop>
   <Header kicker="02 / EINSTEIN & PENROSE" title="WHEN GRAVITY SHAPES SPACE" sub="From classical ideas to curved spacetime"/>
   <svg viewBox="0 0 1080 1920" style={{position:'absolute',inset:0,width:'100%',height:'100%'}}>
@@ -75,7 +75,7 @@ const Scene3:React.FC=()=>{const f=useCurrentFrame();const t=interpolate(f,[0,19
   <Label top={1615} color={C.gray}>NEWTON'S ABSOLUTE CLOCK GIVES WAY TO RELATIVITY</Label>
  </Backdrop>};
 
-const Scene4:React.FC=()=>{const f=useCurrentFrame();const q=interpolate(f,[0,190],[0,1],{extrapolateRight:'clamp',easing:Easing.inOut(Easing.cubic)});
+const Scene4:React.FC=()=>{const f=useCurrentFrame();const q=interpolate(f,[0,190],[0,1],{extrapolateRight:'clamp',easing:Easing.inOut(Easing.ease)});
  return <Backdrop>
   <Header kicker="03 / THE MATHEMATICAL LIMIT" title="GEODESIC INCOMPLETENESS" sub="Some paths through spacetime cannot be continued"/>
   <svg viewBox="0 0 1080 1920" style={{position:'absolute',inset:0,width:'100%',height:'100%'}}>
@@ -88,7 +88,7 @@ const Scene4:React.FC=()=>{const f=useCurrentFrame();const q=interpolate(f,[0,19
   <Label top={1550} color={C.cyan}>CLASSICAL GENERAL RELATIVITY CANNOT DESCRIBE THE ENDPOINT</Label>
  </Backdrop>};
 
-const Scene5:React.FC=()=>{const f=useCurrentFrame();const scale=interpolate(f,[0,160],[.65,1.15],{extrapolateRight:'clamp',easing:Easing.inOut(Easing.cubic)});
+const Scene5:React.FC=()=>{const f=useCurrentFrame();const scale=interpolate(f,[0,160],[.65,1.15],{extrapolateRight:'clamp',easing:Easing.inOut(Easing.ease)});
  return <Backdrop>
   <Header kicker="04 / THE BIG QUESTION" title="INFINITE DENSITY?" sub="The mathematics points to a singularity — but is it physical?"/>
   <svg viewBox="0 0 1080 1920" style={{position:'absolute',inset:0,width:'100%',height:'100%'}}>
@@ -101,7 +101,7 @@ const Scene5:React.FC=()=>{const f=useCurrentFrame();const scale=interpolate(f,[
   <Label top={1550} color={C.yellow}>PREDICTION IS NOT THE SAME AS PROOF</Label>
  </Backdrop>};
 
-const Scene6:React.FC=()=>{const f=useCurrentFrame();const p=interpolate(f,[0,190],[0,1],{extrapolateRight:'clamp',easing:Easing.inOut(Easing.cubic)});
+const Scene6:React.FC=()=>{const f=useCurrentFrame();const p=interpolate(f,[0,190],[0,1],{extrapolateRight:'clamp',easing:Easing.inOut(Easing.ease)});
  return <Backdrop>
   <Header kicker="05 / THE SEARCH CONTINUES" title="QUANTUM GRAVITY" sub="A missing bridge between Einstein and quantum physics"/>
   <svg viewBox="0 0 1080 1920" style={{position:'absolute',inset:0,width:'100%',height:'100%'}}>
