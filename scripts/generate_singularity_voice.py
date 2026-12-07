@@ -1,26 +1,29 @@
 import asyncio
-import edge_tts
 from pathlib import Path
+import edge_tts
 
-TEXT = """What happens when you travel deep inside a black hole? As gravity pulls you closer, space and time behave in extraordinary ways. At the center lies the mystery of the singularity.
+TEXT = """What happens when a massive star collapses under its own gravity? Its core keeps falling inward, and a black hole is born.
 
-First, you cross the event horizon. Beyond this point, not even light can escape.
+At the event horizon, the point of no return, even light can no longer escape.
 
-Newton imagined time as a universal clock. Einstein changed that picture. His field equation connects spacetime curvature with matter and energy. Matter tells spacetime how to curve.
+But why does gravity become so extreme? Einstein's field equation connects the curvature of spacetime to matter and energy. In simple terms, matter shapes spacetime, and curved spacetime guides motion.
 
-In 1965, Roger Penrose proved a landmark result about gravitational collapse. His key condition is null convergence: R mu nu contracted with a null direction is greater than or equal to zero.
+The left side describes geometry. The right side describes energy and momentum. This is the rulebook behind modern gravity.
 
-If a suitable spacetime contains a trapped surface, Penrose's theorem shows that it cannot be future null geodesically complete. At least one path of light reaches a limit.
+In 1965, Roger Penrose introduced the idea of a trapped surface. Imagine a sphere where both sets of future-directed light rays are forced inward. Even the rays that should travel outward begin to converge.
 
-A trapped surface forms when both families of light rays converge inward. Does this prove infinite density? Not by itself. The true nature of a singularity remains an open question.
+His singularity theorem showed that, under specific physical and geometric assumptions, such a surface means spacetime cannot remain complete along every future light path.
 
-Scientists are still searching for quantum gravity."""
+For this discovery that black-hole formation is a robust prediction of general relativity, Penrose received half of the 2020 Nobel Prize in Physics.
+
+Does the theorem reveal exactly what happens at the centre? No. It signals a breakdown in the classical description. A complete answer may require quantum gravity."""
 async def main():
-    out=Path("public/audio/singularity_vo.mp3")
-    out.parent.mkdir(parents=True,exist_ok=True)
-    communicate=edge_tts.Communicate(TEXT, "en-US-GuyNeural", rate="+8%", volume="+0%")
-    await communicate.save(str(out))
+    out = Path("public/audio/singularity_vo.mp3")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    voice = edge_tts.Communicate(TEXT, "en-US-GuyNeural", rate="+4%", volume="+0%")
+    await voice.save(str(out))
     if not out.exists() or out.stat().st_size < 10000:
         raise RuntimeError("Voiceover generation failed")
     print(f"Voiceover created: {out.stat().st_size} bytes")
+
 asyncio.run(main())
