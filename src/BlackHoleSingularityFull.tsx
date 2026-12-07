@@ -188,7 +188,7 @@ const EquationExplainer: React.FC = () => {
     <div style={{height:1,background:'rgba(255,255,255,.22)',margin:'20px 0 22px'}}/>
     <div style={{fontFamily:'Arial,sans-serif',fontSize:18,fontWeight:800,letterSpacing:4,color:gold,textAlign:'center',marginBottom:14}}>THE COMPLETE EINSTEIN FIELD EQUATION</div>
     <div style={{textAlign:'center',fontFamily:'Georgia,serif',fontSize:42,fontWeight:700,color:white,whiteSpace:'nowrap',opacity:interpolate(f,[222,252],[0,1],clamp),transform:'translateY('+interpolate(f,[222,252],[18,0],clamp)+'px)',textShadow:'0 0 22px rgba(154,223,255,.35)'}}>
-      G<sub>μν</sub> + Λg<sub>μν</sub> = <span style={{color:gold}}>8πG</span> / c⁴ T<sub>μν</sub>
+      G<sub>μν</sub> + Λg<sub>μν</sub> = <span style={{color:gold}}>(8πG / c⁴)</span> T<sub>μν</sub>
     </div>
   </div>;
 };
