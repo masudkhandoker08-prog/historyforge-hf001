@@ -20,6 +20,8 @@ Then the news arrives. Daylight disappears. The Sun's pull on Earth ends.
 
 But Earth does not stop, or fall toward the Sun. It keeps going in a straight line, in the direction it was already moving, at roughly thirty kilometers per second.
 
+The light and the change in gravity both obey the same cosmic speed limit. Earth only responds when that change finally reaches it. Nothing can send the news faster.
+
 In our universe, not even gravity outruns light."""
 
 async def make_voice():
