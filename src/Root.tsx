@@ -6,6 +6,7 @@ import {HistoryForgeFullScreen} from './HistoryForgeFullScreen';
 import {BlackHoleScene03} from './BlackHoleScene03';
 import {BlackHoleEpisode01} from './BlackHoleEpisode01';
 import {BlackHoleEpisode01Final} from './BlackHoleEpisode01Final';
+import {BlackHoleSingularity2D} from './BlackHoleSingularity2D';
 
 export const RemotionRoot: React.FC = () => {
   return (
