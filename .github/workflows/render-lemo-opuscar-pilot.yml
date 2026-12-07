@@ -1,0 +1,45 @@
+name: Render Lemo-Opuscar Inspired Pilot
+on:
+  push:
+    branches: [lemo-opuscar-pilot]
+    paths:
+      - ".github/workflows/render-lemo-opuscar-pilot.yml"
+      - "src/LemoOpuscarPilot.tsx"
+      - "src/Root.tsx"
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Install dependencies
+        run: npm install
+      - name: Generate English narration
+        run: |
+          python -m pip install --upgrade edge-tts
+          mkdir -p public/audio
+          edge-tts --voice en-US-GuyNeural --text "A black hole pushes physics to its limits. Beyond the event horizon, light cannot escape. Einstein showed that matter and energy curve spacetime. But what truly happens at the center? A complete theory of quantum gravity may hold the answer." --write-media public/audio/lemo-opuscar-pilot.mp3
+      - name: Render vertical pilot
+        run: npx remotion render src/index.ts LemoOpuscarPilot out/HistoryForge_LemoOpuscar_Pilot.mp4 --concurrency=2
+      - name: Verify output
+        run: |
+          test -s out/HistoryForge_LemoOpuscar_Pilot.mp4
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate -of json out/HistoryForge_LemoOpuscar_Pilot.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HistoryForge-Lemo-Opuscar-Pilot
+          path: out/HistoryForge_LemoOpuscar_Pilot.mp4
+          if-no-files-found: error
+          retention-days: 7
