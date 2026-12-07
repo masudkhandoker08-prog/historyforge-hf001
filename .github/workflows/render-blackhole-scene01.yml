@@ -1,0 +1,32 @@
+name: Render Black Hole Singularity Scene 01
+
+on:
+  push:
+    branches:
+      - blackhole-singularity-cinematic-3d
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render-scene-01:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm install
+      - name: Render Scene 01
+        run: npm run render:singularity:scene01
+      - name: Upload rendered video
+        uses: actions/upload-artifact@v4
+        with:
+          name: HistoryForge-BlackHole-Singularity-Scene01
+          path: out/HistoryForge_BlackHole_Singularity_Scene01.mp4
+          if-no-files-found: error
