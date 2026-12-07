@@ -164,17 +164,42 @@ const EquationScene: React.FC = () => {
   </Space>;
 };
 
+
+const EquationExplainer: React.FC = () => {
+  const f = useCurrentFrame();
+  const items = [
+    {symbol: 'Gμν', meaning: 'Spacetime curvature — the geometry of spacetime'},
+    {symbol: 'Λgμν', meaning: 'The cosmological-constant term in the equation'},
+    {symbol: '8πG', meaning: 'A factor containing Newton’s gravitational constant'},
+    {symbol: 'c⁴', meaning: 'The speed of light, c, raised to the fourth power'},
+    {symbol: 'Tμν', meaning: 'Matter, energy, momentum and pressure'},
+  ];
+  const start = 12;
+  const step = 36;
+  return <div style={{position:'absolute',left:48,right:48,top:690,padding:'26px 28px 30px',borderRadius:26,background:'linear-gradient(145deg,rgba(8,20,36,.96),rgba(3,8,18,.97))',border:'1.5px solid '+gold+'99',boxShadow:'0 0 38px '+gold+'22, inset 0 0 30px rgba(130,190,255,.05)'}}>
+    <div style={{fontFamily:'Arial,sans-serif',fontSize:21,fontWeight:800,letterSpacing:4,color:gold,textAlign:'center',marginBottom:22}}>WHAT EACH SYMBOL MEANS</div>
+    {items.map((item,i) => {
+      const progress = interpolate(f,[start+i*step,start+i*step+29],[0,1],clamp);
+      return <div key={item.symbol} style={{display:'flex',alignItems:'center',minHeight:76,borderBottom:i===items.length-1?'none':'1px solid rgba(255,255,255,.13)',gap:18}}>
+        <div style={{width:150,flexShrink:0,fontFamily:'Georgia,serif',fontSize:37,fontWeight:700,color:i===2?gold:cyan,textAlign:'left'}}>{item.symbol}</div>
+        <div style={{flex:1,minWidth:0,overflow:'hidden',fontFamily:'Arial,sans-serif',fontSize:24,lineHeight:1.25,color:white,whiteSpace:'nowrap',clipPath:'inset(0 '+((1-progress)*100)+'% 0 0)'}}>{item.meaning}</div>
+      </div>;
+    })}
+    <div style={{height:1,background:'rgba(255,255,255,.22)',margin:'20px 0 22px'}}/>
+    <div style={{fontFamily:'Arial,sans-serif',fontSize:18,fontWeight:800,letterSpacing:4,color:gold,textAlign:'center',marginBottom:14}}>THE COMPLETE EINSTEIN FIELD EQUATION</div>
+    <div style={{textAlign:'center',fontFamily:'Georgia,serif',fontSize:42,fontWeight:700,color:white,whiteSpace:'nowrap',opacity:interpolate(f,[222,252],[0,1],clamp),transform:'translateY('+interpolate(f,[222,252],[18,0],clamp)+'px)',textShadow:'0 0 22px rgba(154,223,255,.35)'}}>
+      G<sub>μν</sub> + Λg<sub>μν</sub> = <span style={{color:gold}}>8πG</span> / c⁴ T<sub>μν</sub>
+    </div>
+  </div>;
+};
+
 const SceneTitle: React.FC<{eyebrow: string; title: string; subtitle: string}> = ({eyebrow, title, subtitle}) => <Header eyebrow={eyebrow} title={title} subtitle={subtitle}/>;
 
 export const BlackHoleSingularityFull: React.FC = () => (
   <AbsoluteFill style={{background: bg}}>
     <Sequence from={0} durationInFrames={300}><SceneWrap><SceneOne/><SceneTitle eyebrow="A COSMIC COLLAPSE" title="WHEN A STAR FALLS INWARD" subtitle="Gravity crushes a massive star beyond any known resistance"/><LowerCaption text="THE BIRTH OF A BLACK HOLE"/></SceneWrap></Sequence>
     <Sequence from={300} durationInFrames={300}><SceneWrap><SceneTwo/><SceneTitle eyebrow="THE EVENT HORIZON" title="THE POINT OF NO RETURN" subtitle="Cross this boundary, and every future path leads inward"/><GlassPanel top={1330} kicker="EVENT HORIZON"> <div style={{fontFamily:'Arial',fontSize:25,color:white,lineHeight:1.4}}>Not a solid surface — a boundary in spacetime beyond which light cannot escape</div></GlassPanel></SceneWrap></Sequence>
-    <Sequence from={600} durationInFrames={300}><SceneWrap><SceneThree/><SceneTitle eyebrow="EINSTEIN'S REVOLUTION" title="GRAVITY IS CURVED SPACETIME" subtitle="Matter and energy shape the geometry of the universe"/><GlassPanel top={1280} kicker="EINSTEIN FIELD EQUATION" accent={gold}>
-      <div style={{fontFamily:'Georgia,serif',fontSize:42,color:white,lineHeight:1.35}}>G<sub>μν</sub> + Λg<sub>μν</sub> = <span style={{color:gold}}>(8πG / c⁴)</span> T<sub>μν</sub></div>
-      <div style={{height:1,background:'rgba(255,255,255,.2)',margin:'22px 0'}}/>
-      <div style={{fontFamily:'Arial',fontSize:24,color:cyan,lineHeight:1.45}}>Gμν: curvature  •  Tμν: matter & energy<br/>Λ: cosmological constant  •  G and c: universal constants<br/><br/>In simple terms: matter and energy shape spacetime; curved spacetime guides motion.</div>
-    </GlassPanel></SceneWrap></Sequence>
+    <Sequence from={600} durationInFrames={300}><SceneWrap><SceneThree/><SceneTitle eyebrow="EINSTEIN'S REVOLUTION" title="GRAVITY IS CURVED SPACETIME" subtitle="Matter and energy shape the geometry of the universe"/><EquationExplainer/></SceneWrap></Sequence>
     <Sequence from={900} durationInFrames={300}><SceneWrap><SceneFour/><SceneTitle eyebrow="ROGER PENROSE · 1965" title="THE TRAPPED SURFACE" subtitle="A new geometric idea made realistic black-hole formation provable"/><GlassPanel top={1280} kicker="THE KEY CONDITION" accent={gold}>
       <div style={{fontFamily:'Georgia,serif',fontSize:48,color:white}}>θ₊ &lt; 0  AND  θ₋ &lt; 0</div>
       <div style={{fontFamily:'Arial',fontSize:23,color:cyan,lineHeight:1.4,marginTop:20}}>Both families of future-directed light rays converge inward — even the rays that would normally travel outward.</div>
