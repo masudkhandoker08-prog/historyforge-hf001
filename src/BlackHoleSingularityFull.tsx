@@ -193,6 +193,27 @@ const EquationExplainer: React.FC = () => {
   </div>;
 };
 
+
+const PenroseTheoryTyping: React.FC = () => {
+  const f = useCurrentFrame();
+  const lines = [
+    {text: 'TRAPPED SURFACE: BOTH FUTURE LIGHT CONGRUENCES FOCUS INWARD', start: 18},
+    {text: 'THEOREM: FUTURE NULL GEODESIC INCOMPLETENESS', start: 91},
+    {text: 'BLACK-HOLE FORMATION IS A ROBUST PREDICTION OF GENERAL RELATIVITY', start: 164},
+  ];
+  return <div style={{position:'absolute',left:48,right:48,top:650,padding:'30px 30px 34px',borderRadius:26,background:'linear-gradient(145deg,rgba(8,20,36,.96),rgba(3,8,18,.97))',border:'1.5px solid '+gold+'99',boxShadow:'0 0 38px '+gold+'22, inset 0 0 30px rgba(130,190,255,.05)'}}>
+    <div style={{fontFamily:'Arial,sans-serif',fontSize:21,fontWeight:800,letterSpacing:4,color:gold,textAlign:'center',marginBottom:24}}>PENROSE'S THEOREM — THE CORE IDEA</div>
+    {lines.map((line,i) => {
+      const p = interpolate(f,[line.start,line.start+63],[0,1],clamp);
+      const shown = line.text.slice(0,Math.floor(p*line.text.length));
+      return <div key={line.text} style={{minHeight:i===2?130:116,padding:'20px 4px',borderBottom:i===2?'none':'1px solid rgba(255,255,255,.16)',fontFamily:'Arial,sans-serif',fontSize:27,lineHeight:1.38,fontWeight:800,color:i===1?gold:white,textAlign:'left',overflowWrap:'anywhere'}}>
+        <span style={{color:cyan,marginRight:12}}>{i+1}.</span>{shown}<span style={{opacity:p<1?(.35+.65*Math.sin(f/4)):0,color:cyan}}>▍</span>
+      </div>;
+    })}
+    <div style={{fontFamily:'Arial,sans-serif',fontSize:19,lineHeight:1.4,color:muted,textAlign:'center',marginTop:14}}>A result under specific physical and geometric assumptions — not a direct proof of infinite density</div>
+  </div>;
+};
+
 const SceneTitle: React.FC<{eyebrow: string; title: string; subtitle: string}> = ({eyebrow, title, subtitle}) => <Header eyebrow={eyebrow} title={title} subtitle={subtitle}/>;
 
 export const BlackHoleSingularityFull: React.FC = () => (
@@ -210,9 +231,7 @@ export const BlackHoleSingularityFull: React.FC = () => (
       <div style={{height:1,background:'rgba(255,255,255,.2)',margin:'20px 0'}}/>
       <div style={{fontFamily:'Arial',fontSize:24,color:cyan,fontWeight:800}}>TRAPPED SURFACE → INCOMPLETE LIGHTLIKE PATH</div>
     </GlassPanel><LowerCaption text="NOBEL PRIZE IN PHYSICS · 2020" accent={gold}/></SceneWrap></Sequence>
-    <Sequence from={1500} durationInFrames={300}><SceneWrap><SceneSix/><SceneTitle eyebrow="WHAT IS THE SINGULARITY?" title="WHERE OUR PHYSICS REACHES ITS LIMIT" subtitle="The theorem signals a breakdown in classical spacetime description — not a complete quantum explanation"/><GlassPanel top={1290} kicker="THE OPEN QUESTION">
-      <div style={{fontFamily:'Arial',fontSize:25,color:white,lineHeight:1.45}}>What truly happens at the centre? We still need a tested theory of quantum gravity to know.</div>
-    </GlassPanel><LowerCaption text="THE UNIVERSE STILL HAS SECRETS"/></SceneWrap></Sequence>
+    <Sequence from={1500} durationInFrames={300}><SceneWrap><SceneSix/><SceneTitle eyebrow="ROGER PENROSE'S 1965 THEOREM" title="WHAT THE THEOREM SHOWS" subtitle="A landmark result about the limits of classical spacetime"/><PenroseTheoryTyping/><LowerCaption text="THE CENTRE STILL REQUIRES QUANTUM GRAVITY" accent={gold}/></SceneWrap></Sequence>
     <Audio src={staticFile('audio/singularity_vo.mp3')} volume={1}/>
   </AbsoluteFill>
 );
