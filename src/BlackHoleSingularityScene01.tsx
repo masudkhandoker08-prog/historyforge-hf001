@@ -16,6 +16,23 @@ export const BlackHoleSingularityScene01: React.FC = () => {
   const diskTurn = frame * 0.7;
   const glow = 0.72 + Math.sin(frame / 13) * 0.08;
   const titleOpacity = interpolate(frame, [18, 42, 145, 175], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  // Perspective-projected 3D accretion flow: orbiting particles on a tilted volume.
+  const flowParticles = Array.from({length: 260}, (_, i) => {
+    const orbit = (i / 260) * Math.PI * 2 * 5 + frame * (0.012 + (i % 7) * 0.001);
+    const radius = 178 + ((i * 47) % 170);
+    const depth = Math.sin(orbit * 0.5 + i) * (0.22 + (i % 5) * 0.025);
+    const x3 = Math.cos(orbit) * radius;
+    const z3 = Math.sin(orbit) * radius * 0.34;
+    const perspective = 1 / (1 + depth * 0.18);
+    return {
+      x: x3 * perspective,
+      y: z3 * perspective + Math.sin(orbit * 2 + i) * 5,
+      size: 0.8 + ((i * 11) % 18) / 10,
+      alpha: 0.22 + ((i * 19) % 70) / 100,
+      warm: i % 5 === 0,
+      depth,
+    };
+  });
 
   return (
     <AbsoluteFill style={{backgroundColor: '#02040a', overflow: 'hidden'}}>
@@ -48,11 +65,21 @@ export const BlackHoleSingularityScene01: React.FC = () => {
             <path d="M-360 0 C-220 -80 160 -90 360 0" fill="none" stroke="#fff1d2" strokeWidth="4" opacity="0.55" filter="url(#glow)"/>
             <path d="M-345 14 C-180 88 160 90 350 5" fill="none" stroke="#ff6a25" strokeWidth="6" opacity="0.5" filter="url(#blur8)"/>
           </g>
+          <g>
+            {flowParticles.filter(p => p.depth < 0.12).map((p, i) => (
+              <circle key={i} cx={p.x} cy={p.y} r={p.size} fill={p.warm ? '#ffb45c' : '#ffe7b8'} opacity={p.alpha * glow} filter="url(#glow)"/>
+            ))}
+          </g>
           <circle cx="0" cy="0" r="176" fill="url(#lens)"/>
           <circle cx="0" cy="0" r="158" fill="none" stroke="#b7dcff" strokeWidth="3" opacity="0.5" filter="url(#glow)"/>
           <circle cx="0" cy="0" r="145" fill="url(#horizon)"/>
           <circle cx="0" cy="0" r="139" fill="#000" />
           <path d="M-155 -20 C-120 -190 95 -205 153 -45" fill="none" stroke="#d8edff" strokeWidth="7" opacity="0.32" filter="url(#blur8)"/>
+          <g>
+            {flowParticles.filter(p => p.depth >= 0.12).map((p, i) => (
+              <circle key={i} cx={p.x} cy={p.y} r={p.size * 1.15} fill={p.warm ? '#ff8d36' : '#fff0d2'} opacity={p.alpha * glow} filter="url(#glow)"/>
+            ))}
+          </g>
         </g>
         <g opacity="0.36" fill="none" stroke="#8ecbff">
           <path d="M90 700 C260 510 820 510 990 700" strokeWidth="1.5"/>
