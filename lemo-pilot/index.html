@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HistoryForge — Black Hole Singularity / Lemo-Opuscar Pilot</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#010402}
+canvas{display:block;width:100vw;height:100vh}
+</style>
+</head>
+<body>
+<canvas id="screen"></canvas>
+<script>
+(() => {
+  const canvas = document.getElementById('screen');
+  const ctx = canvas.getContext('2d');
+  let W=1080,H=1920;
+  const BG='#010402', GREEN='#4DFF88', PALE='#8DFFB0', HOT='#E6FFEC', AMBER='#FFB547';
+  const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+  const smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
+  const seg=(t,a,b)=>smooth((t-a)/(b-a));
+  function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+  window.addEventListener('resize',resize); resize();
+  function line(x1,y1,x2,y2,color=GREEN,width=2,glow=12,alpha=1){
+    ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=width;ctx.shadowColor=color;ctx.shadowBlur=glow;
+    ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.restore();
+  }
+  function text(str,x,y,size,color=PALE,align='left',alpha=1,font='monospace'){
+    ctx.save();ctx.globalAlpha=alpha;ctx.font='500 '+size+'px '+font;ctx.textAlign=align;ctx.fillStyle=color;ctx.shadowColor=color;ctx.shadowBlur=5;ctx.fillText(str,x,y);ctx.restore();
+  }
+  function grid(t){
+    ctx.save();ctx.globalAlpha=.22;ctx.fillStyle=PALE;
+    const step=Math.max(30,W/18), drift=(t*18)%step;
+    for(let x=-step;x<W+step;x+=step)for(let y=-step;y<H+step;y+=step){
+      ctx.beginPath();ctx.arc(x+drift,y,1.7,0,Math.PI*2);ctx.fill();
+    }
+    ctx.restore();
+    line(W*.08,H*.5,W*.92,H*.5,PALE,1,0,.2);
+    line(W*.5,H*.12,W*.5,H*.88,PALE,1,0,.16);
+  }
+  function wave(t,phase=0,amp=90){
+    ctx.save();ctx.beginPath();
+    for(let x=0;x<=W;x+=3){
+      const y=H*.51+Math.sin(x*.012-t*2.1+phase)*amp*Math.exp(-Math.pow((x-W*.5)/(W*.62),2));
+      if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+    }
+    ctx.strokeStyle=GREEN;ctx.lineWidth=3;ctx.shadowColor=GREEN;ctx.shadowBlur=18;ctx.stroke();ctx.restore();
+  }
+  function blackHole(t,alpha=1){
+    const cx=W*.5,cy=H*.49,r=W*.19;
+    ctx.save();ctx.globalAlpha=alpha;
+    for(let k=0;k<7;k++){
+      ctx.beginPath();
+      const rr=r*(1.25+k*.16);
+      for(let i=0;i<=240;i++){
+        const a=i/240*Math.PI*2;
+        const bend=1+0.06*Math.sin(a*3+t*.8+k);
+        const x=cx+Math.cos(a)*rr*bend;
+        const y=cy+Math.sin(a)*rr*.72*bend;
+        if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+      }
+      ctx.strokeStyle=GREEN;ctx.lineWidth=1.5;ctx.globalAlpha=alpha*(.52-k*.055);ctx.shadowColor=GREEN;ctx.shadowBlur=14;ctx.stroke();
+    }
+    ctx.globalAlpha=alpha;
+    const g=ctx.createRadialGradient(cx,cy,4,cx,cy,r*.95);
+    g.addColorStop(0,'#000000');g.addColorStop(.72,'#000000');g.addColorStop(1,'rgba(77,255,136,.08)');
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.ellipse(cx,cy,r*1.42,r*.42,-.08,0,Math.PI*2);
+    ctx.strokeStyle=HOT;ctx.lineWidth=3;ctx.shadowColor=GREEN;ctx.shadowBlur=24;ctx.stroke();
+    ctx.restore();
+  }
+  function formula(t){
+    const s='Gμν + Λgμν = (8πG / c⁴) Tμν';
+    const n=Math.floor(clamp((t-7.0)/2.4)*s.length);
+    text('EINSTEIN FIELD EQUATION',W*.5,H*.18,27,PALE,'center',seg(t,6.7,7.3));
+    text(s.slice(0,n),W*.5,H*.31,Math.max(27,W*.044),HOT,'center',1,'serif');
+    line(W*.16,H*.35,W*.84,H*.35,AMBER,2,10,seg(t,8.2,9));
+    text('SPACETIME CURVATURE',W*.5,H*.40,20,PALE,'center',seg(t,8.8,9.4));
+  }
+  function geodesic(t){
+    const cx=W*.5,cy=H*.53;
+    for(let j=0;j<5;j++){
+      ctx.save();ctx.beginPath();
+      for(let i=0;i<=180;i++){
+        const p=i/180, a=p*Math.PI*2;
+        const r=W*(.08+p*.37);
+        const x=cx+Math.cos(a+j*.28+t*.2)*r;
+        const y=cy+Math.sin(a+j*.28+t*.2)*r*.6;
+        if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+      }
+      ctx.strokeStyle=GREEN;ctx.globalAlpha=.45;ctx.lineWidth=1.5;ctx.shadowColor=GREEN;ctx.shadowBlur=10;ctx.stroke();ctx.restore();
+    }
+    const p=clamp((t-11)/3);
+    const px=cx+(W*.34)*p, py=cy-(H*.12)*p;
+    ctx.beginPath();ctx.arc(px,py,7,0,Math.PI*2);ctx.fillStyle=HOT;ctx.shadowColor=HOT;ctx.shadowBlur=20;ctx.fill();
+    line(px-22,py,px+22,py,AMBER,2,10);
+    text('A LIMIT OF CLASSICAL SPACETIME',W*.5,H*.83,22,PALE,'center',seg(t,11.2,12));
+  }
+  window.DUR=15;
+  window.render=(t)=>{
+    ctx.clearRect(0,0,W,H);ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);
+    const v=ctx.createRadialGradient(W*.5,H*.45,20,W*.5,H*.45,H*.8);
+    v.addColorStop(0,'#0B2412');v.addColorStop(1,BG);ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
+    grid(t);
+    if(t<3.2){
+      wave(t);
+      text('HISTORYFORGE',W*.5,H*.16,25,PALE,'center',seg(t,0,.5));
+      text('BLACK HOLE',W*.5,H*.35,72,HOT,'center',seg(t,.3,1.2),'serif');
+      text('SINGULARITY',W*.5,H*.405,48,GREEN,'center',seg(t,.8,1.6),'serif');
+      text('WHAT HAPPENS AT THE EDGE OF PHYSICS?',W*.5,H*.82,19,PALE,'center',seg(t,1.7,2.4));
+    }else if(t<7){
+      blackHole(t,seg(t,3.1,3.8));
+      text('SPACETIME BENDS',W*.5,H*.16,27,PALE,'center',seg(t,3.3,4));
+      text('LIGHT FOLLOWS THE CURVATURE',W*.5,H*.84,20,PALE,'center',seg(t,5.2,6));
+    }else if(t<11){
+      blackHole(t,.28);
+      formula(t);
+    }else{
+      geodesic(t);
+      text('THE SINGULARITY QUESTION',W*.5,H*.15,27,PALE,'center',seg(t,11,11.6));
+      text('WHERE CLASSICAL THEORY',W*.5,H*.25,32,HOT,'center',seg(t,12,12.5),'serif');
+      text('REACHES ITS LIMIT',W*.5,H*.30,38,GREEN,'center',seg(t,12.4,13),'serif');
+    }
+    const vignette=ctx.createRadialGradient(W*.5,H*.5,H*.25,W*.5,H*.5,H*.8);
+    vignette.addColorStop(0,'rgba(0,0,0,0)');vignette.addColorStop(1,'rgba(0,0,0,.58)');
+    ctx.fillStyle=vignette;ctx.fillRect(0,0,W,H);
+    text('HISTORYFORGE  •  SCIENCE & SPACE',W*.5,H*.955,15,PALE,'center',.62);
+  };
+  window.READY=true;
+  window.render(0);
+})();
+</script>
+</body>
+</html>
