@@ -1,0 +1,47 @@
+name: Render Black Hole Singularity 2D Explainer
+on:
+  push:
+    branches: [blackhole-singularity-2d]
+    paths:
+      - ".github/workflows/render-singularity-2d.yml"
+      - "src/BlackHoleSingularity2D.tsx"
+      - "src/Root.tsx"
+      - "package.json"
+      - "scripts/generate_singularity_voice.py"
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Install Remotion
+        run: npm install
+      - name: Generate English narration
+        run: |
+          python -m pip install --upgrade edge-tts
+          python scripts/generate_singularity_voice.py
+      - name: Render 2D physics explainer
+        run: npm run render:singularity:2d -- --concurrency=2
+      - name: Verify MP4 and audio
+        run: |
+          test -s out/HistoryForge_BlackHole_Singularity_2D.mp4
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate -of json out/HistoryForge_BlackHole_Singularity_2D.mp4
+          ffmpeg -i out/HistoryForge_BlackHole_Singularity_2D.mp4 -af volumedetect -f null - 2>&1 | grep -E "mean_volume|max_volume"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HistoryForge-BlackHole-Singularity-2D
+          path: out/HistoryForge_BlackHole_Singularity_2D.mp4
+          if-no-files-found: error
+          retention-days: 7
