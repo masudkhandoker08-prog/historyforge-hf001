@@ -1,0 +1,52 @@
+name: Render Black Hole Singularity Pro
+on:
+  workflow_dispatch:
+  push:
+    branches: [blackhole-singularity-pro-3d]
+    paths:
+      - 'src/BlackHoleSingularityPro.tsx'
+      - 'src/Root.tsx'
+      - '.github/workflows/render-blackhole-singularity-pro.yml'
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Install dependencies
+        run: npm install
+      - name: Install Edge TTS
+        run: pip install edge-tts
+      - name: Generate English narration
+        run: |
+          mkdir -p public/audio
+          cat > narration.txt <<'EOF'
+          Imagine falling toward a black hole. Around it, superheated gas forms a brilliant accretion disk, while gravity bends the paths of light. At the event horizon, the boundary of no return, every future-directed path points inward. Einstein's theory describes gravity as the curvature of spacetime, shaped by matter and energy. But what happens when a massive star collapses under its own gravity? In nineteen sixty-five, Roger Penrose showed that, under specific physical assumptions, the formation of a trapped surface leads to geodesic incompleteness. In simple terms, classical spacetime cannot be extended along certain paths forever. This is what the singularity theorem tells us. It does not prove that we have found a tiny point of infinite density, or explain the true interior of a black hole. Instead, it reveals a limit of classical general relativity. To understand what really happens, physicists need a theory that brings gravity together with quantum mechanics. The mystery is not solved. It is where the next revolution begins.
+          EOF
+          edge-tts --voice en-US-GuyNeural --rate="+4%" --file narration.txt --write-media public/audio/singularity_vo.mp3
+      - name: Render 9:16 video
+        run: npx remotion render src/index.ts BlackHoleSingularityPro out/HistoryForge_BlackHole_Singularity_Pro.mp4 --codec h264
+      - name: Verify video
+        run: |
+          test -s out/HistoryForge_BlackHole_Singularity_Pro.mp4
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 out/HistoryForge_BlackHole_Singularity_Pro.mp4
+      - name: Upload video
+        uses: actions/upload-artifact@v4
+        with:
+          name: HistoryForge-BlackHole-Singularity-Pro
+          path: out/HistoryForge_BlackHole_Singularity_Pro.mp4
+          retention-days: 7
