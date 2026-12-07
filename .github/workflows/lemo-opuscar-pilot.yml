@@ -1,0 +1,65 @@
+name: HistoryForge Lemo-Opuscar Pilot Render
+
+on:
+  push:
+    branches: [lemo-opuscar-pilot]
+    paths:
+      - ".github/workflows/lemo-opuscar-pilot.yml"
+      - "lemo-pilot/**"
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout HistoryForge pilot
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libnss3 libnspr4 libatk1.0-0 libatk-bridge2.0-0 \
+            libcups2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 \
+            libgbm1 libasound2t64 libpango-1.0-0 libcairo2 libatspi2.0-0 \
+            libdrm2 libx11-xcb1 libxcb-dri3-0 libxshmfence1 libxext6 libxrender1
+
+      - name: Get Lemo-Opuscar rendering engine
+        run: |
+          git clone --depth 1 https://github.com/lemomo-ai/lemo-opuscar.git "$RUNNER_TEMP/lemo-opuscar"
+          cd "$RUNNER_TEMP/lemo-opuscar"
+          sh plugin/skills/lemo-opuscar/scripts/setup.sh deps
+
+      - name: Render 15-second vertical pilot
+        run: |
+          cd "$RUNNER_TEMP/lemo-opuscar"
+          node core/render/video.mjs "$GITHUB_WORKSPACE/lemo-pilot" \
+            --fps 24 --workers 2 --size 1080x1920 \
+            --out "$GITHUB_WORKSPACE/out/HistoryForge_Lemo_Opuscar_Pilot.mp4"
+
+      - name: Verify MP4
+        run: |
+          test -s out/HistoryForge_Lemo_Opuscar_Pilot.mp4
+          ffprobe -v error -show_entries format=duration,size \
+            -show_entries stream=codec_name,width,height,r_frame_rate \
+            -of json out/HistoryForge_Lemo_Opuscar_Pilot.mp4
+
+      - name: Upload pilot video
+        uses: actions/upload-artifact@v4
+        with:
+          name: HistoryForge-Lemo-Opuscar-Pilot
+          path: out/HistoryForge_Lemo_Opuscar_Pilot.mp4
+          if-no-files-found: error
+          retention-days: 7
