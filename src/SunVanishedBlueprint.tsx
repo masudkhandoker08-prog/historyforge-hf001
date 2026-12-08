@@ -133,7 +133,7 @@ const Shot:React.FC<{data:ShotData;index:number}> = ({data,index}) => {
   const accent=data.accent||C.cyan;
   return <AbsoluteFill style={{background:C.bg,opacity,transform:'scale('+zoom+')',fontFamily:'Arial,sans-serif',color:C.white}}>
     <Visual kind={data.kind} f={f}/>
-    <div style={{position:'absolute',left:64,right:64,top:(data.kind==='park'||data.kind==='park-dark'?1000:1325),textAlign:'center'}}>
+    <div style={{position:'absolute',left:64,right:64,top:(data.kind==='park'||data.kind==='park-dark'?880:1325),textAlign:'center'}}>
       <div style={{height:5,width:94,background:accent,margin:'0 auto 24px',borderRadius:5}}/>
       <div style={{fontSize:42,lineHeight:1.12,fontWeight:900,letterSpacing:-.8,color:C.white,textShadow:'0 4px 20px #0008'}}>{data.caption}</div>
       <div style={{fontSize:24,lineHeight:1.25,fontWeight:800,letterSpacing:1.1,color:accent,marginTop:18}}>{data.sub}</div>
