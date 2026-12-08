@@ -133,11 +133,13 @@ const Visual:React.FC<{kind:string;f:number}> = ({kind,f}) => {
 const Shot:React.FC<{data:ShotData;index:number}> = ({data,index}) => {
   const f=useCurrentFrame();
   const opacity=interpolate(f,[0,7],[0,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
-  const zoom=interpolate(f,[0,149],[1.035,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
+  const zoom=interpolate(f,[0,149],[1.075,1.015],{extrapolateLeft:'clamp',extrapolateRight:'clamp'})+Math.sin(f/90)*.006;
   const accent=data.accent||C.cyan;
   return <AbsoluteFill style={{background:C.bg,opacity,transform:'scale('+zoom+')',fontFamily:'Arial,sans-serif',color:C.white}}>
     <Visual kind={data.kind} f={f}/>
-    <div style={{position:'absolute',left:64,right:64,top:(data.kind==='park'||data.kind==='park-dark'?880:1325),textAlign:'center'}}>
+    <AbsoluteFill style={{pointerEvents:'none',background:'radial-gradient(ellipse at 50% 42%, rgba(94,218,245,.075) 0%, rgba(5,13,26,0) 47%, rgba(1,5,14,.48) 100%), linear-gradient(135deg, rgba(152,230,255,.055), transparent 34%, transparent 70%, rgba(20,87,130,.08))'}} />
+    <div style={{position:'absolute',inset:0,pointerEvents:'none',background:'linear-gradient(180deg, rgba(0,0,0,.10), transparent 18%, transparent 78%, rgba(0,0,0,.18))'}}/>
+    <div style={{position:'absolute',left:54,right:54,top:(data.kind==='park'||data.kind==='park-dark'?880:1325),textAlign:'center',padding:'24px 20px 26px',borderRadius:22,background:'linear-gradient(135deg, rgba(5,17,30,.70), rgba(5,17,30,.32))',border:'1px solid rgba(190,240,255,.16)',boxShadow:'0 18px 60px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.07)',backdropFilter:'blur(5px)'}}>
       <div style={{height:5,width:94,background:accent,margin:'0 auto 24px',borderRadius:5}}/>
       <div style={{fontSize:42,lineHeight:1.12,fontWeight:900,letterSpacing:-.8,color:C.white,textShadow:'0 4px 20px #0008'}}>{data.caption}</div>
       <div style={{fontSize:24,lineHeight:1.25,fontWeight:800,letterSpacing:1.1,color:accent,marginTop:18}}>{data.sub}</div>
