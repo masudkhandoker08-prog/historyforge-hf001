@@ -36,6 +36,11 @@ jobs:
       - name: Render 60-second blueprint-aligned vertical Short
         run: npx remotion render src/index.ts SunVanishedBlueprint out/Sun_Vanished_Blueprint_Final.mp4 --codec=h264 --crf=18 --concurrency=2
 
+      - name: Install FFmpeg for audio stream copy
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
       - name: Recover the previously delivered video and preserve its exact audio
         env:
           GH_TOKEN: ${{ github.token }}
