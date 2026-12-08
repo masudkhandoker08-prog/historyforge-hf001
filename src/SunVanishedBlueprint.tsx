@@ -11,28 +11,16 @@ const C = {
 type ShotData = {kind:string; caption:string; sub:string; accent?:string; timer?:string};
 const SHOTS: ShotData[] = [
   {kind:'park',caption:'WHAT IF THE SUN VANISHED?',sub:'RIGHT NOW?',accent:C.gold},
-  {kind:'park-dark',caption:'THE SKY WOULD NOT GO DARK',sub:'NOT IMMEDIATELY',accent:C.cyan},
-  {kind:'sun-outline',caption:'A THOUGHT EXPERIMENT',sub:'THE SUN CANNOT SIMPLY DISAPPEAR',accent:C.cyan},
   {kind:'sun-earth',caption:'SUNLIGHT TAKES 8 MINUTES 20 SECONDS',sub:'TO REACH EARTH',accent:C.gold},
   {kind:'photon',caption:'THE LIGHT IS ALREADY ON ITS WAY',sub:'PHOTONS KEEP TRAVELLING',accent:C.gold},
-  {kind:'daylight',caption:'SO DAYLIGHT LOOKS NORMAL',sub:'EVEN AFTER THE SUN IS GONE',accent:C.cyan},
   {kind:'timer',caption:'THE COUNTDOWN BEGINS',sub:'COMPRESSED FOR THIS EXPLAINER',timer:'08:20',accent:C.gold},
-  {kind:'timer-mid',caption:'MORE THAN FOUR MINUTES LATER',sub:'EARTH STILL SEES SUNLIGHT',timer:'04:10',accent:C.gold},
+  {kind:'timer-mid',caption:'EARTH STILL SEES SUNLIGHT',sub:'MORE THAN FOUR MINUTES LATER',timer:'04:10',accent:C.gold},
   {kind:'timer-end',caption:'THEN THE LAST LIGHT ARRIVES',sub:'THE DELAY IS OVER',timer:'00:00',accent:C.red},
-  {kind:'dark-earth',caption:'DAYLIGHT DISAPPEARS',sub:'THE SUN IS NO LONGER VISIBLE',accent:C.red},
-  {kind:'gravity-wave',caption:'BUT THERE IS ANOTHER DELAY',sub:'WHAT ABOUT GRAVITY?',accent:C.cyan},
-  {kind:'gravity-wave',caption:'GRAVITY DOES NOT UPDATE INSTANTLY',sub:'CHANGES TRAVEL OUTWARD',accent:C.cyan},
-  {kind:'orbit',caption:'EARTH KEEPS ORBITING',sub:'UNTIL THE CHANGE REACHES US',accent:C.gold},
-  {kind:'orbit-close',caption:'THE OLD ORBIT CONTINUES',sub:'FOR THOSE SAME 8 MINUTES 20 SECONDS',accent:C.gold},
+  {kind:'gravity-wave',caption:'BUT THERE IS ANOTHER DELAY',sub:'GRAVITY CHANGES ALSO TRAVEL AT LIGHT SPEED',accent:C.cyan},
+  {kind:'orbit-close',caption:'EARTH KEEPS ORBITING',sub:'UNTIL THE CHANGE REACHES US',accent:C.gold},
   {kind:'gravity-arrival',caption:'THE GRAVITY CHANGE ARRIVES',sub:'THE SUN’S PULL NO LONGER GUIDES EARTH',accent:C.red},
-  {kind:'dark-earth',caption:'THE SUNLIGHT IS GONE',sub:'AND THE SOLAR PULL IS GONE',accent:C.red},
-  {kind:'earth-alone',caption:'EARTH DOES NOT FREEZE',sub:'AND IT DOES NOT FALL INWARD',accent:C.cyan},
-  {kind:'tangent',caption:'IT KEEPS MOVING IN A STRAIGHT LINE',sub:'ALONG ITS ORBIT’S TANGENT',accent:C.cyan},
-  {kind:'tangent',caption:'AT ABOUT 29.8 KILOMETRES PER SECOND',sub:'EARTH KEEPS ITS SIDEWAYS MOTION',accent:C.gold},
-  {kind:'speed',caption:'HERE IS THE SURPRISING PART',sub:'LIGHT AND GRAVITY SHARE A LIMIT',accent:C.cyan},
-  {kind:'speed',caption:'THE SPEED OF LIGHT',sub:'THE COSMIC SPEED LIMIT',accent:C.gold},
-  {kind:'cosmos',caption:'NEITHER CAN SEND THE NEWS EARLIER',sub:'NO SIGNAL OUTRUNS LIGHT',accent:C.cyan},
-  {kind:'payoff',caption:'THE SKY LOOKS NORMAL FIRST',sub:'THEN EVERYTHING CHANGES',accent:C.gold},
+  {kind:'tangent',caption:'EARTH CONTINUES IN A STRAIGHT LINE',sub:'AT ABOUT 29.8 KILOMETRES PER SECOND',accent:C.gold},
+  {kind:'speed',caption:'NOTHING CAN OUTRUN LIGHT',sub:'THE UNIVERSE HAS A COSMIC SPEED LIMIT',accent:C.cyan},
   {kind:'loop',caption:'SO… WHAT IF THE SUN VANISHED?',sub:'FOR 8 MINUTES, YOU WOULD NEVER KNOW',accent:C.gold}
 ];
 
@@ -44,16 +32,24 @@ const Sun:React.FC<{x:number;y:number;r:number;f:number;fade?:number}> = ({x,y,r
     <ellipse cx={x-r*.25} cy={y-r*.28} rx={r*.32} ry={r*.19} fill="#fff3cf" opacity=".5"/>
   </g>
 );
-const Earth:React.FC<{x:number;y:number;r:number;night?:boolean;f?:number}> = ({x,y,r,night=false,f=0}) => (
-  <g>
-    <circle cx={x} cy={y} r={r+12} fill={C.cyan} opacity=".12"/>
-    <circle cx={x} cy={y} r={r} fill={night?'#102b43':'#168bb3'} stroke="#8beaff" strokeWidth="5"/>
-    <path d={'M'+(x-r*.72)+' '+(y-r*.2)+' q'+(r*.28)+' '+(-r*.5)+' '+(r*.55)+' '+(-r*.2)+' q'+(r*.25)+' '+(r*.18)+' '+(r*.08)+' '+(r*.4)+' l'+(-r*.23)+' '+(r*.2)+' q'+(-r*.22)+' '+(r*.05)+' '+(-r*.4)+' '+(-.05*r)+'z'} fill={C.green}/>
-    <path d={'M'+(x+r*.05)+' '+(y+r*.2)+' q'+(r*.24)+' '+(-r*.3)+' '+(r*.5)+' '+(-.02*r)+' l'+(r*.13)+' '+(r*.25)+' q'+(-r*.25)+' '+(r*.35)+' '+(-r*.53)+' '+(r*.28)+'z'} fill="#83d68e"/>
-    <path d={'M'+x+' '+(y-r)+' A'+r+' '+r+' 0 0 1 '+x+' '+(y+r)+'Z'} fill="#020a16" opacity={night?.84:.08}/>
-    <path d={'M'+(x-r*.8)+' '+(y-r*.1)+' Q'+x+' '+(y-r*.9)+' '+(x+r*.8)+' '+(y-r*.1)} fill="none" stroke="#d6fbff" opacity=".24" strokeWidth="4"/>
-  </g>
-);
+const Earth:React.FC<{x:number;y:number;r:number;night?:boolean;f?:number}> = ({x,y,r,night=false,f=0}) => {
+  const clipId = 'globe-' + Math.round(x*10) + '-' + Math.round(y*10) + '-' + Math.round(r*10);
+  const meridians = [-0.72,-0.42,0,0.42,0.72];
+  const latitudes = [-0.62,-0.3,0.3,0.62];
+  return <g>
+    <defs><clipPath id={clipId}><circle cx={x} cy={y} r={r-2}/></clipPath></defs>
+    <circle cx={x} cy={y} r={r+18} fill={C.cyan} opacity=".055"/>
+    <circle cx={x} cy={y} r={r} fill={night?'#071522':'#0b2638'} opacity=".88"/>
+    <g clipPath={`url(#${clipId})`} fill="none" stroke={night?'#54cce8':'#75e6f5'} strokeWidth={Math.max(1.5,r*.018)} opacity=".82">
+      <ellipse cx={x} cy={y} rx={r*.98} ry={r*.32}/>
+      {latitudes.map((v,i)=><ellipse key={'lat'+i} cx={x} cy={y+v*r*.72} rx={r*Math.sqrt(1-v*v)*.98} ry={r*.13} opacity=".72"/>)}
+      {meridians.map((v,i)=><ellipse key={'lon'+i} cx={x+v*r*.18} cy={y} rx={Math.max(1,r*(1-Math.abs(v))*.32)} ry={r*.98} opacity={v===0?1:.7}/>)}
+    </g>
+    <circle cx={x} cy={y} r={r} fill="none" stroke="#a6f4ff" strokeWidth={Math.max(3,r*.035)} opacity=".95"/>
+    <path d={`M${x-r*.7} ${y-r*.68} A${r*.98} ${r*.98} 0 0 1 ${x+r*.35} ${y-r*.93}`} fill="none" stroke="#e1fcff" strokeWidth={Math.max(2,r*.018)} opacity=".5"/>
+    {night&&<path d={`M${x} ${y-r} A${r} ${r} 0 0 1 ${x} ${y+r}Z`} fill="#020914" opacity=".38"/>}
+  </g>;
+};
 const Human:React.FC<{f:number;worried?:boolean}> = ({f,worried=false}) => (
   <g transform={'translate(540 '+(1190+Math.sin(f/9)*3)+')'}>
     <ellipse cx="0" cy="8" rx="74" ry="14" fill="#020913" opacity=".3"/>
@@ -129,7 +125,7 @@ const Visual:React.FC<{kind:string;f:number}> = ({kind,f}) => {
 const Shot:React.FC<{data:ShotData;index:number}> = ({data,index}) => {
   const f=useCurrentFrame();
   const opacity=interpolate(f,[0,7],[0,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
-  const zoom=interpolate(f,[0,75],[1.025,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
+  const zoom=interpolate(f,[0,149],[1.035,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
   const accent=data.accent||C.cyan;
   return <AbsoluteFill style={{background:C.bg,opacity,transform:'scale('+zoom+')',fontFamily:'Arial,sans-serif',color:C.white}}>
     <Visual kind={data.kind} f={f}/>
@@ -146,6 +142,6 @@ export const SunVanishedBlueprint:React.FC=()=>(
     <Audio src={staticFile('audio/sun-vanished-vo.mp3')} volume={1}/>
     <Audio src={staticFile('audio/sun-vanished-bed.wav')} volume={(f)=>0.11+0.055*Math.min(1,f/450)+0.025*Math.max(0,Math.sin(f/220))}/>
     <Audio src={staticFile('audio/sun-vanished-sfx.wav')} volume={0.42}/>
-    {SHOTS.map((shot,i)=><Sequence key={i} from={i*75} durationInFrames={75}><Shot data={shot} index={i}/></Sequence>)}
+    {SHOTS.map((shot,i)=><Sequence key={i} from={i*150} durationInFrames={150}><Shot data={shot} index={i}/></Sequence>)}
   </AbsoluteFill>
 );
