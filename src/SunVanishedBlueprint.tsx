@@ -10,7 +10,7 @@ const C = {
 
 type ShotData = {kind:string; caption:string; sub:string; accent?:string; timer?:string};
 const SHOTS: ShotData[] = [
-  {kind:'park',caption:'WHAT IF THE SUN VANISHED?',sub:'RIGHT NOW?',accent:C.gold},
+  {kind:'opening-space',caption:'WHAT IF THE SUN VANISHED?',sub:'RIGHT NOW?',accent:C.gold},
   {kind:'sun-earth',caption:'SUNLIGHT TAKES 8 MINUTES 20 SECONDS',sub:'TO REACH EARTH',accent:C.gold},
   {kind:'photon',caption:'THE LIGHT IS ALREADY ON ITS WAY',sub:'PHOTONS KEEP TRAVELLING',accent:C.gold},
   {kind:'timer',caption:'THE COUNTDOWN BEGINS',sub:'COMPRESSED FOR THIS EXPLAINER',timer:'08:20',accent:C.gold},
@@ -85,18 +85,21 @@ const Visual:React.FC<{kind:string;f:number}> = ({kind,f}) => {
       <radialGradient id="vbg"><stop stopColor="#17354b"/><stop offset="1" stopColor="#07111f"/></radialGradient>
       <linearGradient id="parkSky" x2="0" y2="1"><stop stopColor="#367b9c"/><stop offset="1" stopColor="#18394d"/></linearGradient>
     </defs>
-    {kind==='park'||kind==='park-dark'?<>
-      <rect width="1080" height="1920" fill="url(#parkSky)"/>
-      <circle cx="820" cy="350" r="190" fill={C.gold} opacity=".08"/>
-      {kind==='park'&&<Sun x={820} y={350} r={95} f={f}/>}
-      <path d="M0 900 Q220 710 430 890 T1080 850 V1320 H0Z" fill="#326b62"/>
-      <path d="M0 1080 Q240 890 520 1050 T1080 1010 V1450 H0Z" fill="#24584f"/>
-      <path d="M0 1270 L1080 1180 V1920 H0Z" fill="#416c5d"/>
-      <path d="M360 1920 L460 1180 L630 1180 L800 1920Z" fill="#182a3c"/>
-      <path d="M540 1920 L540 1200" stroke="#f3d995" strokeWidth="12" strokeDasharray="70 60"/>
-      {[100,260,850,1000].map((x,i)=><g key={i}><path d={'M'+x+' 1050 L'+x+' 650'} stroke="#564c3c" strokeWidth="25"/><circle cx={x} cy={650+(i%2)*45} r="112" fill={i%2?'#286b52':'#34785a'}/><circle cx={x-48} cy="690" r="72" fill="#398363"/></g>)}
-      <Human f={f} worried={kind==='park-dark'}/>
-      {kind==='park-dark'&&<rect width="1080" height="1920" fill="#07111f" opacity=".18"/>}
+    {kind==='opening-space'?<>
+      <rect width="1080" height="1920" fill="#050d1b"/>
+      {Array.from({length:34},(_,i)=><circle key={i} cx={(i*197+f*.35)%1080} cy={(i*311+75)%1050} r={i%6===0?3:1.6} fill="#d7f4ff" opacity={.28+(i%4)*.12}/>)}
+      <circle cx="760" cy="430" r="310" fill={C.gold} opacity=".075"/>
+      <circle cx="760" cy="430" r="220" fill={C.gold} opacity=".10"/>
+      <Sun x={760} y={430} r={142} f={f}/>
+      <path d="M0 1450 Q540 1080 1080 1450 V1920 H0Z" fill="#09243a" stroke="#66dff5" strokeWidth="5"/>
+      <path d="M0 1470 Q540 1100 1080 1470" fill="none" stroke="#a7efff" strokeWidth="7" opacity=".6"/>
+      <path d="M0 1510 Q540 1140 1080 1510" fill="none" stroke="#1c6687" strokeWidth="24" opacity=".25"/>
+      <g transform={'translate(540 '+(1160+Math.sin(f/10)*2)+')'}>
+        <ellipse cx="0" cy="244" rx="42" ry="9" fill="#020711" opacity=".65"/>
+        <circle cx="0" cy="0" r="31" fill="#020711"/>
+        <path d="M0 34 L0 145 M0 62 L-38 112 M0 62 L38 112 M0 145 L-35 240 M0 145 L35 240" fill="none" stroke="#020711" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round"/>
+      </g>
+      <path d="M540 1165 L760 610" stroke="#ffe6a6" strokeWidth="3" strokeDasharray="5 20" opacity=".22"/>
     </>:<rect width="1080" height="1920" fill="url(#vbg)"/>}
     {kind==='sun-outline'&&<g><circle cx="540" cy="780" r="185" fill="none" stroke={C.gold} strokeWidth="5" strokeDasharray="15 17"/><Sun x={540} y={780} r={110} f={f} fade={.16}/><path d="M340 780 H740" stroke={C.cyan} strokeWidth="4" strokeDasharray="10 15"/><text x="540" y="1110" textAnchor="middle" fill={C.muted} fontSize="27" fontWeight="800">AN IMPOSSIBLE SCENARIO</text></g>}
     {['sun-earth','photon','daylight','timer','timer-mid','timer-end'].includes(kind)&&<g>
@@ -139,10 +142,9 @@ const Shot:React.FC<{data:ShotData;index:number}> = ({data,index}) => {
     <Visual kind={data.kind} f={f}/>
     <AbsoluteFill style={{pointerEvents:'none',background:'radial-gradient(ellipse at 50% 42%, rgba(94,218,245,.075) 0%, rgba(5,13,26,0) 47%, rgba(1,5,14,.48) 100%), linear-gradient(135deg, rgba(152,230,255,.055), transparent 34%, transparent 70%, rgba(20,87,130,.08))'}} />
     <div style={{position:'absolute',inset:0,pointerEvents:'none',background:'linear-gradient(180deg, rgba(0,0,0,.10), transparent 18%, transparent 78%, rgba(0,0,0,.18))'}}/>
-    <div style={{position:'absolute',left:54,right:54,top:(data.kind==='park'||data.kind==='park-dark'?880:1325),textAlign:'center',padding:'24px 20px 26px',borderRadius:22,background:'linear-gradient(135deg, rgba(5,17,30,.70), rgba(5,17,30,.32))',border:'1px solid rgba(190,240,255,.16)',boxShadow:'0 18px 60px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.07)',backdropFilter:'blur(5px)'}}>
-      <div style={{height:5,width:94,background:accent,margin:'0 auto 24px',borderRadius:5}}/>
-      <div style={{fontSize:42,lineHeight:1.12,fontWeight:900,letterSpacing:-.8,color:C.white,textShadow:'0 4px 20px #0008'}}>{data.caption}</div>
-      <div style={{fontSize:24,lineHeight:1.25,fontWeight:800,letterSpacing:1.1,color:accent,marginTop:18}}>{data.sub}</div>
+    <div style={{position:'absolute',left:58,right:58,top:190,textAlign:'center',padding:0,background:'transparent',border:'none',boxShadow:'none'}}>
+      <div style={{fontSize:32,lineHeight:1.16,fontWeight:900,letterSpacing:-.45,color:C.white,textShadow:'0 3px 14px rgba(0,0,0,.85)'}}>{data.caption}</div>
+      <div style={{fontSize:19,lineHeight:1.25,fontWeight:900,letterSpacing:.65,color:accent,marginTop:10,textShadow:'0 2px 10px rgba(0,0,0,.9)'}}>{data.sub}</div>
     </div>
   </AbsoluteFill>;
 };
