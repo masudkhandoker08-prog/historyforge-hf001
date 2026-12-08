@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Sequence, interpolate, useCurrentFrame} from 'remotion';
 
 const C = {
   bg: '#07111f', panel: '#0d2134', panel2: '#132c42',
@@ -154,9 +154,6 @@ const Shot:React.FC<{data:ShotData;index:number}> = ({data,index}) => {
 
 export const SunVanishedBlueprint:React.FC=()=>(
   <AbsoluteFill style={{background:C.bg}}>
-    <Audio src={staticFile('audio/sun-vanished-vo.mp3')} volume={1}/>
-    <Audio src={staticFile('audio/sun-vanished-bed.wav')} volume={(f)=>0.11+0.055*Math.min(1,f/450)+0.025*Math.max(0,Math.sin(f/220))}/>
-    <Audio src={staticFile('audio/sun-vanished-sfx.wav')} volume={0.42}/>
     {SHOTS.map((shot,i)=><Sequence key={i} from={i*150} durationInFrames={150}><Shot data={shot} index={i}/></Sequence>)}
   </AbsoluteFill>
 );
