@@ -6,7 +6,24 @@ const clamp={extrapolateLeft:'clamp' as const,extrapolateRight:'clamp' as const}
 const Txt:React.FC<{children:React.ReactNode;top?:number;size?:number;color?:string}> = ({children,top=205,size=64,color=C.white})=><div style={{position:'absolute',left:64,right:64,top,fontFamily:'Arial,sans-serif',fontWeight:900,fontSize:size,lineHeight:1.06,letterSpacing:-1.8,color,textShadow:'0 5px 22px #0008'}}>{children}</div>;
 const Base:React.FC<{n:string;tag:string}> = ({n,tag})=><AbsoluteFill style={{background:C.bg,fontFamily:'Arial,sans-serif',color:C.white}}><svg viewBox="0 0 1080 1920" style={{position:'absolute',inset:0,width:'100%',height:'100%'}}><defs><radialGradient id="spacebg"><stop stopColor="#17364c"/><stop offset="1" stopColor="#06101c"/></radialGradient></defs><rect width="1080" height="1920" fill="url(#spacebg)"/>{Array.from({length:55},(_,i)=><circle key={i} cx={(i*197+50)%1080} cy={(i*311+120)%1920} r={i%7===0?3:1.5} fill={C.cyan} opacity={.12+(i%4)*.05}/>)}</svg></AbsoluteFill>;
 const Sun:React.FC<{x:number;y:number;r:number;frame:number;opacity?:number}> = ({x,y,r,frame,opacity=1})=><g opacity={opacity}><circle cx={x} cy={y} r={r*1.6} fill={C.gold} opacity=".16"/>{Array.from({length:12},(_,i)=>{const a=i*Math.PI/6+frame*.003;return <line key={i} x1={x+Math.cos(a)*(r+12)} y1={y+Math.sin(a)*(r+12)} x2={x+Math.cos(a)*(r+30+4*Math.sin(frame/12+i))} y2={y+Math.sin(a)*(r+30+4*Math.sin(frame/12+i))} stroke={C.gold} strokeWidth="10" strokeLinecap="round"/>})}<circle cx={x} cy={y} r={r} fill="#ffbd4d" stroke="#ffe5a3" strokeWidth="5"/><ellipse cx={x-r*.27} cy={y-r*.3} rx={r*.3} ry={r*.18} fill="#fff2c8" opacity=".5"/></g>;
-const Earth:React.FC<{x:number;y:number;r:number;night?:boolean}> = ({x,y,r,night=false})=><g><circle cx={x} cy={y} r={r+12} fill={C.cyan} opacity=".14"/><circle cx={x} cy={y} r={r} fill={night?'#102d46':'#168bb3'} stroke="#8beaff" strokeWidth="6"/><path d={`M${x-r*.72} ${y-r*.2} q${r*.28} ${-r*.5} ${r*.55} ${-r*.2} q${r*.25} ${r*.18} ${r*.08} ${r*.4} l${-r*.23} ${r*.2} q${-r*.22} ${r*.05} ${-r*.4} ${-.05}z`} fill={C.green}/><path d={`M${x+r*.05} ${y+r*.2} q${r*.24} ${-r*.3} ${r*.5} ${-.02} l${r*.13} ${r*.25} q${-r*.25} ${r*.35} ${-r*.53} ${r*.28}z`} fill="#83d68e"/><path d={`M${x} ${y-r} A${r} ${r} 0 0 1 ${x} ${y+r}Z`} fill="#020a16" opacity={night?.82:.08}/></g>;
+const Earth:React.FC<{x:number;y:number;r:number;night?:boolean}> = ({x,y,r,night=false})=><g transform={`translate(${x} ${y}) scale(${r/100})`}>
+  <circle r="112" fill={C.cyan} opacity=".08"/>
+  <circle r="100" fill={night?'#061421':'#0a2940'} fillOpacity=".88" stroke="#8beaff" strokeWidth="3.5"/>
+  <g fill="none" stroke="#65dff5" strokeWidth="2.4" opacity=".88">
+    <ellipse rx="100" ry="30"/><ellipse rx="100" ry="61"/>
+    <ellipse rx="38" ry="100"/><ellipse rx="70" ry="100"/>
+    <path d="M-100 0H100" opacity=".55"/>
+    <path d="M0-100 C-34-65-34 65 0 100 M0-100 C34-65 34 65 0 100" opacity=".72"/>
+  </g>
+  <g fill="none" stroke="#b4f4c8" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" opacity=".9">
+    <path d="M-62-42l15-12 18 4 8 13-8 9-4 17-15 8-8-13-16-8z"/>
+    <path d="M-24 12l17 5 10 17-7 22-12 17-10-19-7-23z"/>
+    <path d="M18-50l18-8 23 10 12 18-13 11-18-5-11 12-15-11z"/>
+    <path d="M37 5l23-7 18 12-7 22-19 11-18-12z"/>
+  </g>
+  <circle r="100" fill="none" stroke="#c5f7ff" strokeWidth="2" opacity=".75"/>
+  <path d="M-70-72 A100 100 0 0 1 75-66" fill="none" stroke="#ffffff" strokeWidth="5" strokeLinecap="round" opacity=".35"/>
+</g>;
 const Human:React.FC<{x:number;y:number;s?:number;frame:number}> = ({x,y,s=1,frame})=><g transform={`translate(${x} ${y+Math.sin(frame/10)*2}) scale(${s})`} strokeLinecap="round" strokeLinejoin="round">
   <ellipse cx="0" cy="10" rx="64" ry="13" fill="#020913" opacity=".28"/>
   <path d="M-8 94 L-12 164 L-48 225 M8 94 L12 164 L48 225" stroke="#172b40" strokeWidth="10" fill="none"/>
