@@ -53,3 +53,5 @@ jobs:
           path: out/Sun_Vanished_Blueprint_Final.mp4
           if-no-files-found: error
           retention-days: 14
+
+# Render the code-generated 2D illustrations and motion graphics directly; no scene MP4 downloads are required.
