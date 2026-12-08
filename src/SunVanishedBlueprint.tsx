@@ -95,9 +95,12 @@ const Visual:React.FC<{kind:string;f:number}> = ({kind,f}) => {
       <path d="M0 1470 Q540 1100 1080 1470" fill="none" stroke="#a7efff" strokeWidth="7" opacity=".6"/>
       <path d="M0 1510 Q540 1140 1080 1510" fill="none" stroke="#1c6687" strokeWidth="24" opacity=".25"/>
       <g transform={'translate(540 '+(1160+Math.sin(f/10)*2)+')'}>
-        <ellipse cx="0" cy="244" rx="42" ry="9" fill="#020711" opacity=".65"/>
-        <circle cx="0" cy="0" r="31" fill="#020711"/>
-        <path d="M0 34 L0 145 M0 62 L-38 112 M0 62 L38 112 M0 145 L-35 240 M0 145 L35 240" fill="none" stroke="#020711" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round"/>
+        <defs><filter id="stickmanNeonGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="9" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+        <ellipse cx="0" cy="244" rx="42" ry="9" fill="#eaffff" opacity=".32"/>
+        <g filter="url(#stickmanNeonGlow)">
+          <circle cx="0" cy="0" r="31" fill="#f2ffff" stroke="#ffffff" strokeWidth="4"/>
+          <path d="M0 34 L0 145 M0 62 L-38 112 M0 62 L38 112 M0 145 L-35 240 M0 145 L35 240" fill="none" stroke="#f2ffff" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round"/>
+        </g>
       </g>
       <path d="M540 1165 L760 610" stroke="#ffe6a6" strokeWidth="3" strokeDasharray="5 20" opacity=".22"/>
     </>:<rect width="1080" height="1920" fill="url(#vbg)"/>}
@@ -142,9 +145,9 @@ const Shot:React.FC<{data:ShotData;index:number}> = ({data,index}) => {
     <Visual kind={data.kind} f={f}/>
     <AbsoluteFill style={{pointerEvents:'none',background:'radial-gradient(ellipse at 50% 42%, rgba(94,218,245,.075) 0%, rgba(5,13,26,0) 47%, rgba(1,5,14,.48) 100%), linear-gradient(135deg, rgba(152,230,255,.055), transparent 34%, transparent 70%, rgba(20,87,130,.08))'}} />
     <div style={{position:'absolute',inset:0,pointerEvents:'none',background:'linear-gradient(180deg, rgba(0,0,0,.10), transparent 18%, transparent 78%, rgba(0,0,0,.18))'}}/>
-    <div style={{position:'absolute',left:58,right:58,top:190,textAlign:'center',padding:0,background:'transparent',border:'none',boxShadow:'none'}}>
-      <div style={{fontSize:32,lineHeight:1.16,fontWeight:900,letterSpacing:-.45,color:C.white,textShadow:'0 3px 14px rgba(0,0,0,.85)'}}>{data.caption}</div>
-      <div style={{fontSize:19,lineHeight:1.25,fontWeight:900,letterSpacing:.65,color:accent,marginTop:10,textShadow:'0 2px 10px rgba(0,0,0,.9)'}}>{data.sub}</div>
+    <div style={{position:'absolute',left:48,right:48,top:data.kind==='opening-space'?82:170,textAlign:'center',padding:0,background:'transparent',border:'none',boxShadow:'none'}}>
+      <div style={{fontSize:39,lineHeight:1.12,fontWeight:900,letterSpacing:-.5,color:'#f2ffff',textShadow:'0 0 7px rgba(220,255,255,.95), 0 0 18px rgba(85,223,244,.72), 0 3px 14px rgba(0,0,0,.9)'}}>{data.caption}</div>
+      <div style={{fontSize:22,lineHeight:1.22,fontWeight:900,letterSpacing:.65,color:'#f2ffff',marginTop:10,textShadow:'0 0 6px rgba(220,255,255,.9), 0 0 14px rgba(85,223,244,.62), 0 2px 10px rgba(0,0,0,.9)'}}>{data.sub}</div>
     </div>
   </AbsoluteFill>;
 };
