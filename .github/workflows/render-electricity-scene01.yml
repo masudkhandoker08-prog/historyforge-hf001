@@ -36,3 +36,5 @@ jobs:
           path: out/HistoryForge_Electricity_Scene01.mp4
           if-no-files-found: error
           retention-days: 14
+
+# Scene-only proof render; no Google Flow clips or 3D assets are used.
