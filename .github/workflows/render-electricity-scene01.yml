@@ -1,0 +1,38 @@
+name: Render Electricity Scene 01 Line Art
+
+on:
+  push:
+    branches:
+      - electricity-scene01-lineart
+    paths:
+      - "src/ElectricityScene01.tsx"
+      - "src/Root.tsx"
+      - ".github/workflows/render-electricity-scene01.yml"
+      - "package.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render-scene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Remotion dependencies
+        run: npm install
+      - name: Render the 3-second illustrated scene
+        run: npx remotion render src/index.ts ElectricityScene01 out/HistoryForge_Electricity_Scene01.mp4 --codec=h264 --crf=18 --concurrency=2
+      - name: Upload scene preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: HistoryForge-Electricity-Scene01-LineArt
+          path: out/HistoryForge_Electricity_Scene01.mp4
+          if-no-files-found: error
+          retention-days: 14
