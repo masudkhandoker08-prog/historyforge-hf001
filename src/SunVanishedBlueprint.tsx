@@ -33,21 +33,29 @@ const Sun:React.FC<{x:number;y:number;r:number;f:number;fade?:number}> = ({x,y,r
   </g>
 );
 const Earth:React.FC<{x:number;y:number;r:number;night?:boolean;f?:number}> = ({x,y,r,night=false,f=0}) => {
-  const clipId = 'globe-' + Math.round(x*10) + '-' + Math.round(y*10) + '-' + Math.round(r*10);
-  const meridians = [-0.72,-0.42,0,0.42,0.72];
-  const latitudes = [-0.62,-0.3,0.3,0.62];
+  const clipId = 'wire-earth-' + Math.round(x) + '-' + Math.round(y) + '-' + Math.round(r);
+  const sw = Math.max(1.5,r*.014);
   return <g>
-    <defs><clipPath id={clipId}><circle cx={x} cy={y} r={r-2}/></clipPath></defs>
-    <circle cx={x} cy={y} r={r+18} fill={C.cyan} opacity=".055"/>
-    <circle cx={x} cy={y} r={r} fill={night?'#071522':'#0b2638'} opacity=".88"/>
-    <g clipPath={`url(#${clipId})`} fill="none" stroke={night?'#54cce8':'#75e6f5'} strokeWidth={Math.max(1.5,r*.018)} opacity=".82">
-      <ellipse cx={x} cy={y} rx={r*.98} ry={r*.32}/>
-      {latitudes.map((v,i)=><ellipse key={'lat'+i} cx={x} cy={y+v*r*.72} rx={r*Math.sqrt(1-v*v)*.98} ry={r*.13} opacity=".72"/>)}
-      {meridians.map((v,i)=><ellipse key={'lon'+i} cx={x+v*r*.18} cy={y} rx={Math.max(1,r*(1-Math.abs(v))*.32)} ry={r*.98} opacity={v===0?1:.7}/>)}
+    <circle cx={x} cy={y} r={r+20} fill={C.cyan} opacity=".045"/>
+    <circle cx={x} cy={y} r={r} fill={night?'#061321':'#09263b'} fillOpacity=".72" stroke="#a9f4ff" strokeWidth={Math.max(2.5,r*.025)}/>
+    <defs><clipPath id={clipId}><circle cx={x} cy={y} r={r-1}/></clipPath></defs>
+    <g clipPath={`url(#${clipId})`} fill="none" stroke="#66def3" strokeWidth={sw} opacity=".82">
+      <ellipse cx={x} cy={y} rx={r*.98} ry={r*.29}/>
+      <ellipse cx={x} cy={y} rx={r*.98} ry={r*.58}/>
+      <ellipse cx={x} cy={y} rx={r*.36} ry={r*.99}/>
+      <ellipse cx={x} cy={y} rx={r*.68} ry={r*.99}/>
+      <path d={`M${x-r*.98} ${y} H${x+r*.98}`} opacity=".45"/>
+      <path d={`M${x} ${y-r} C${x-r*.42} ${y-r*.62} ${x-r*.42} ${y+r*.62} ${x} ${y+r}`} opacity=".7"/>
+      <path d={`M${x} ${y-r} C${x+r*.42} ${y-r*.62} ${x+r*.42} ${y+r*.62} ${x} ${y+r}`} opacity=".7"/>
     </g>
-    <circle cx={x} cy={y} r={r} fill="none" stroke="#a6f4ff" strokeWidth={Math.max(3,r*.035)} opacity=".95"/>
-    <path d={`M${x-r*.7} ${y-r*.68} A${r*.98} ${r*.98} 0 0 1 ${x+r*.35} ${y-r*.93}`} fill="none" stroke="#e1fcff" strokeWidth={Math.max(2,r*.018)} opacity=".5"/>
-    {night&&<path d={`M${x} ${y-r} A${r} ${r} 0 0 1 ${x} ${y+r}Z`} fill="#020914" opacity=".38"/>}
+    <g clipPath={`url(#${clipId})`} fill="none" stroke="#b5f2c9" strokeWidth={Math.max(2,r*.018)} strokeLinecap="round" strokeLinejoin="round" opacity=".88">
+      <path d={`M${x-r*.66} ${y-r*.36} l${r*.13} ${-r*.12} ${r*.18} ${r*.04} ${r*.08} ${r*.14} ${-r*.08} ${r*.1} ${-r*.04} ${r*.17} ${-r*.14} ${r*.08} ${-r*.07} ${-r*.1} ${-r*.15} ${-r*.06}z`}/>
+      <path d={`M${x-r*.18} ${y+r*.08} l${r*.15} ${r*.04} ${r*.08} ${r*.16} ${-r*.06} ${r*.2} ${-r*.1} ${r*.16} ${-r*.08} ${-r*.17} ${-r*.06} ${-r*.18}z`}/>
+      <path d={`M${x+r*.18} ${y-r*.5} l${r*.18} ${-r*.06} ${r*.2} ${r*.1} ${r*.1} ${r*.18} ${-r*.12} ${r*.1} ${-r*.16} ${-r*.04} ${-r*.12} ${r*.12} ${-r*.14} ${-r*.12}z`}/>
+      <path d={`M${x+r*.34} ${y+r*.08} l${r*.16} ${-r*.05} ${r*.17} ${r*.11} ${-r*.06} ${r*.2} ${-r*.17} ${r*.12} ${-r*.14} ${-r*.1}z`}/>
+    </g>
+    <path d={`M${x-r*.68} ${y-r*.72} A${r*.98} ${r*.98} 0 0 1 ${x+r*.48} ${y-r*.86}`} fill="none" stroke="#effdff" strokeWidth={Math.max(2,r*.02)} strokeLinecap="round" opacity=".52"/>
+    {night&&<path d={`M${x} ${y-r} A${r} ${r} 0 0 1 ${x} ${y+r}Z`} fill="#020914" opacity=".3"/>}
   </g>;
 };
 const Human:React.FC<{f:number;worried?:boolean}> = ({f,worried=false}) => (
