@@ -63,7 +63,7 @@ jobs:
           
           Follow HistoryForge for more mind-blowing science and physics."""
           tts = Kokoro("kokoro-v1.0.onnx", "voices-v1.0.bin")
-          audio, rate = tts.create(text, voice="am_michael", speed=0.98, lang="en-us")
+          audio, rate = tts.create(text, voice="am_michael", speed=1.08, lang="en-us")
           sf.write("public/audio/voiceover.wav", audio, rate, subtype="PCM_16")
           tts.voices.close()
           print(f"Voiceover generated: {len(audio)/rate:.2f}s at {rate} Hz")
@@ -71,7 +71,7 @@ jobs:
           python make_voice.py
       - name: Create a continuous cinematic ambient-futuristic score and subtle SFX
         run: |
-          ffmpeg -y -f lavfi -i "aevalsrc=0.045*sin(2*PI*55*t)+0.026*sin(2*PI*82.41*t)+0.018*sin(2*PI*110*t)+0.008*sin(2*PI*164.82*t):s=44100:d=60" -f lavfi -i "anoisesrc=color=pink:amplitude=0.006:duration=60:sample_rate=44100" -filter_complex "[0:a]volume='0.72+0.18*sin(2*PI*0.075*t)',lowpass=f=900[a];[1:a]lowpass=f=1300,volume=0.6[b];[a][b]amix=inputs=2:duration=longest,afade=t=in:d=2,afade=t=out:st=55:d=5,alimiter=limit=0.85[m]" -map "[m]" -ac 2 -ar 44100 public/audio/music.wav
+          ffmpeg -y -f lavfi -i "aevalsrc=0.045*sin(2*PI*55*t)+0.026*sin(2*PI*82.41*t)+0.018*sin(2*PI*110*t)+0.008*sin(2*PI*164.82*t):s=44100:d=60" -f lavfi -i "anoisesrc=color=pink:amplitude=0.006:duration=60:sample_rate=44100" -filter_complex "[0:a]volume='0.72+0.18*sin(2*PI*0.075*t)':eval=frame,lowpass=f=900[a];[1:a]lowpass=f=1300,volume=0.6[b];[a][b]amix=inputs=2:duration=longest,afade=t=in:d=2,afade=t=out:st=55:d=5,alimiter=limit=0.85[m]" -map "[m]" -ac 2 -ar 44100 public/audio/music.wav
           ffmpeg -y -f lavfi -i "sine=frequency=980:duration=0.16:sample_rate=44100" -af "afade=t=out:st=0.02:d=0.14,volume=0.22" public/audio/switch.wav
           ffmpeg -y -f lavfi -i "sine=frequency=120:duration=0.7:sample_rate=44100" -af "afade=t=in:d=0.1,afade=t=out:st=0.35:d=0.35,volume=0.18" public/audio/pulse.wav
       - name: Render complete 60-second Short with narration, score, SFX and captions
