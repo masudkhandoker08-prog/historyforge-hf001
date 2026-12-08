@@ -4,10 +4,19 @@ import {HistoryForge} from './HistoryForge';
 import {HistoryForgeMotionGraphics} from './HistoryForgeMotionGraphics';
 import {HistoryForgeFullScreen} from './HistoryForgeFullScreen';
 import {SunVanished2D} from './SunVanished2D';
+import {SunVanishedBlueprint} from './SunVanishedBlueprint';
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="SunVanishedBlueprint"
+        component={SunVanishedBlueprint}
+        durationInFrames={1800}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
       <Composition
         id="SunVanished2D"
         component={SunVanished2D}
