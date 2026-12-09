@@ -2,6 +2,9 @@ name: Light Has No Time - 10s Manim Benchmark
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - light-has-no-time-automation
 
 permissions:
   contents: read
