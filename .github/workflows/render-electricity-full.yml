@@ -48,19 +48,17 @@ jobs:
           import soundfile as sf
           from kokoro_onnx import Kokoro
           text = """You use electricity every single day. But have you ever wondered... what is actually flowing through a wire?
-          
-          Most people imagine tiny particles racing all the way from a power station to your home. But that's not exactly how it works.
-          
-          Inside a metal wire, billions of electrons are already there. When you apply a voltage, it creates an electric field that makes those electrons slowly drift.
-          
-          And here's the surprising part: individual electrons usually move incredibly slowly. Yet electrical energy reaches your devices almost instantly.
-          
-          Why? Because energy is transferred through electromagnetic fields surrounding the circuit.
-          
-          Think of it as a coordinated signal spreading through the entire circuit — not one electron racing from a power station to your phone.
-          
-          So electricity isn't simply a stream of fast-moving electrons. It's much more fascinating than that.
-          
+
+          Most people imagine tiny particles racing from a power station to your home. But that is not how it works.
+
+          Inside a metal wire, billions of electrons are already there. A voltage creates an electric field that makes them drift.
+
+          The electrons themselves usually drift slowly. Yet energy can travel through the electromagnetic field around the circuit at a substantial fraction of the speed of light, depending on the circuit.
+
+          Think of it as a coordinated signal spreading through the circuit — not one electron racing from the power station to your phone.
+
+          Electricity is more than fast-moving electrons. It is a coordinated transfer of energy.
+
           Follow HistoryForge for more mind-blowing science and physics."""
           tts = Kokoro("kokoro-v1.0.onnx", "voices-v1.0.bin")
           audio, rate = tts.create(text, voice="am_michael", speed=1.08, lang="en-us")
