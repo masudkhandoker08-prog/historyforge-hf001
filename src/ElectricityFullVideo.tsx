@@ -45,19 +45,43 @@ const SceneArt:React.FC<{s:number;f:number}> = ({s,f}) => {
    <g><path d="M205 1085 H875" stroke={MUTED} strokeWidth="2" opacity=".45"/><Tag x={540} y={1160} color={MUTED} size={22}>LIGHT • HEAT • MOTION • COMPUTING</Tag></g>
   </g>;
   case 1: return <g>
-   <path d="M125 850 C330 760 740 940 955 835" fill="none" stroke={CYAN} strokeWidth="92" strokeLinecap="round" opacity=".17"/>
-   <path d="M125 850 C330 760 740 940 955 835" fill="none" stroke={CYAN} strokeWidth="5" strokeLinecap="round"/>
-   <path d="M125 850 C330 760 740 940 955 835" fill="none" stroke={PURPLE} strokeWidth="2" strokeDasharray="12 22" strokeDashoffset={-pulse}/>
-   <g transform={'translate('+(-30+((f*3)%60))+' 0)'}><Electron x={350} y={805}/></g>
-   <g transform={'translate('+(-30+((f*3)%60))+' 0)'}><Electron x={610} y={875}/></g>
-   <Tag x={540} y={1080} color={MUTED} size={23}>ZOOM IN: A METAL CONDUCTOR</Tag>
+   <path d="M105 850 C290 760 760 930 975 835" fill="none" stroke={CYAN} strokeWidth="112" strokeLinecap="round" opacity=".12"/>
+   <path d="M105 850 C290 760 760 930 975 835" fill="none" stroke={CYAN} strokeWidth="72" strokeLinecap="round" opacity=".22"/>
+   <path d="M105 850 C290 760 760 930 975 835" fill="none" stroke={ICE} strokeWidth="3" strokeLinecap="round" opacity=".75"/>
+   <path d="M105 850 C290 760 760 930 975 835" fill="none" stroke={PURPLE} strokeWidth="2" strokeDasharray="10 18" strokeDashoffset={-pulse}/>
+   <g transform={'translate('+(-20+((f*2.2)%45))+' 0)'}><Electron x={300} y={805} r={8}/><Electron x={610} y={875} r={8}/></g>
+   <path d="M690 780 L770 650" stroke={GOLD} strokeWidth="3" strokeDasharray="7 9"/>
+   <circle cx="820" cy="590" r="205" fill="#06131B" stroke={GOLD} strokeWidth="4"/>
+   <circle cx="820" cy="590" r="168" fill="none" stroke={CYAN} strokeWidth="17" opacity=".5"/>
+   <circle cx="820" cy="590" r="132" fill="none" stroke={PURPLE} strokeWidth="12" opacity=".65"/>
+   <circle cx="820" cy="590" r="98" fill="#102B37" stroke={CYAN} strokeWidth="4"/>
+   {[0,1,2,3,4,5,6].map(i=>{const a=i*Math.PI*2/7+f*.006;return <g key={i}><circle cx={820+Math.cos(a)*48} cy={590+Math.sin(a)*48} r="28" fill="#0B1D26" stroke={GOLD} strokeWidth="3"/><circle cx={820+Math.cos(a)*48} cy={590+Math.sin(a)*48} r="9" fill={ICE}/></g>})}
+   <circle cx="820" cy="590" r="18" fill={GOLD}/>
+   <path d="M610 820 L700 730" stroke={GOLD} strokeWidth="3" strokeDasharray="6 8"/>
+   <Tag x={820} y={850} color={GOLD} size={22}>CROSS-SECTION</Tag>
+   <Tag x={540} y={1135} color={ICE} size={24}>OUTER INSULATION • METAL CORE • MOBILE CHARGES</Tag>
   </g>;
   case 2: return <g>
-   <g transform="translate(130 0)"><path d="M130 1030 L240 570 L350 1030 M165 885 H315 M185 800 H295 M205 715 H275 M150 950 H330" fill="none" stroke={PURPLE} strokeWidth="5"/><path d="M170 850 L310 715 M310 850 L170 715" stroke={PURPLE} strokeWidth="3"/><Tag x={240} y={1100} color={MUTED} size={21}>POWER STATION</Tag></g>
-   <path d="M490 760 H825" stroke={CYAN} strokeWidth="5"/><path d="M490 780 H825" stroke={CYAN} strokeWidth="2" opacity=".45"/>
-   <g transform={'translate('+((f*6)%330)+' 0)'}><Electron x={520} y={760} r={9}/></g>
-   <g transform="translate(0 0)"><path d="M820 1030 V800 L900 720 L980 800 V1030 M850 1030 V900 H950 V1030" fill="none" stroke={GOLD} strokeWidth="5"/><Tag x={900} y={1100} color={MUTED} size={21}>YOUR HOME</Tag></g>
-   <Tag x={540} y={1210} color={GOLD} size={24}>THE SIMPLE MENTAL PICTURE</Tag>
+   <g>
+    <path d="M250 1110 L430 510 L610 1110 M300 940 H560 M325 850 H535 M350 760 H510 M375 670 H485 M400 580 H460" fill="none" stroke={PURPLE} strokeWidth="7" strokeLinejoin="round"/>
+    <path d="M250 1110 L560 940 L300 940 L535 850 L325 850 L510 760 L350 760 L485 670 L375 670 L460 580" fill="none" stroke={CYAN} strokeWidth="4"/>
+    <path d="M610 1110 L300 940 L560 940 L325 850 L535 850 L350 760 L510 760 L375 670 L485 670 L430 510" fill="none" stroke={CYAN} strokeWidth="4"/>
+    <path d="M190 650 H670 M220 710 H640" stroke={GOLD} strokeWidth="9" strokeLinecap="round"/>
+    <path d="M280 650 V690 M580 650 V690" stroke={GOLD} strokeWidth="8"/>
+    {[280,580].map(x=><g key={x}><path d={'M'+x+' 690 v26 m-17 0 h34 m-26 13 h18 m-13 13 h8'} stroke={ICE} strokeWidth="5" fill="none"/><circle cx={x} cy="742" r="8" fill={GOLD}/></g>)}
+    <path d="M190 650 C90 600 65 600 25 600 M670 650 C770 600 810 600 865 600" stroke={CYAN} strokeWidth="4" fill="none"/>
+    <path d="M250 1110 H610 M330 1110 L430 510 L530 1110" stroke={GOLD} strokeWidth="3" opacity=".65"/>
+    <Tag x={430} y={1190} color={MUTED} size={22}>HIGH-VOLTAGE TRANSMISSION TOWER</Tag>
+   </g>
+   <g>
+    <path d="M690 880 H955 V1040 H690 Z" fill="#08141C" stroke={GOLD} strokeWidth="4"/>
+    <path d="M725 880 V1040 M920 880 V1040" stroke={PURPLE} strokeWidth="4"/>
+    <path d="M690 920 H955 M690 1000 H955" stroke={CYAN} strokeWidth="3" opacity=".7"/>
+    <path d="M710 860 l-20 -25 m50 25 l-20 -25 m50 25 l-20 -25 m50 25 l-20 -25 m50 25 l-20 -25" stroke={ICE} strokeWidth="3"/>
+    <Tag x={820} y={1100} color={GOLD} size={21}>GRID CONNECTION</Tag>
+   </g>
+   <path d="M110 1280 H970" stroke={MUTED} strokeWidth="2" opacity=".3"/>
+   <Tag x={540} y={1350} color={ICE} size={24}>POWER STATIONS • TRANSMISSION LINES • HOMES</Tag>
   </g>;
   case 3: return <g>
    <path d="M170 800 H910" stroke={MUTED} strokeWidth="30" strokeLinecap="round" opacity=".4"/>
