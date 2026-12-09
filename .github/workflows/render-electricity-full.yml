@@ -58,16 +58,16 @@ jobs:
             "Without voltage, they wander.",
             "Their motion points in every direction.",
             "A voltage creates an electric field.",
-            "That field nudges charges into drift.",
+            "The field pushes charges.",
             "The average electron drift is slow.",
             "But the field signal spreads quickly.",
-            "Energy travels through fields around wires.",
-            "A circuit works as one connected system.",
-            "The battery maintains the voltage difference.",
-            "The wire guides energy toward the device.",
-            "Inside the bulb, energy becomes light and heat.",
-            "So electricity is more than moving electrons.",
-            "Charges respond to fields; fields transfer energy."
+            "Fields carry energy.",
+            "A circuit forms one path.",
+            "The battery sustains voltage.",
+            "Wires guide energy.",
+            "The bulb gives off light and heat.",
+            "It is more than electron motion.",
+            "Charges drift; fields carry energy."
           ]
           tts = Kokoro("kokoro-v1.0.onnx", "voices-v1.0.bin")
           os.makedirs("public/audio/beats", exist_ok=True)
