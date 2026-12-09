@@ -72,7 +72,7 @@ class LightHasNoTime60(Scene):
         zero.set_stroke("#087DFF", width=3, opacity=.35)
         self.play(FadeIn(zero, shift=UP*.2), run_time=1.0)
         self.play(FadeOut(clock_group), FadeOut(zero), run_time=1.0)
-        self.wait(2.4)
+        self.wait(3.4)
 
         # 40-50s: no photon rest frame; avoid depicting a literal photon POV.
         photon = Dot([-2.9,0,0], radius=.17, color="#FFFFFF")
