@@ -1,9 +1,8 @@
-name: Render Full Electricity Short (Neon Blue Line Art)
+name: Render Full Electricity Short (Professional 2D Motion Graphics)
 
 on:
   push:
     branches:
-      - electricity-scene01-lineart
       - electricity-full-rebuild-v1
     paths:
       - "src/ElectricityFullVideo.tsx"
@@ -32,7 +31,7 @@ jobs:
       - name: Install system audio tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg espeak-ng
+          sudo apt-get install -y ffmpeg
       - name: Install Remotion dependencies
         run: npm install
       - name: Install free local TTS runtime
@@ -43,46 +42,60 @@ jobs:
         run: |
           curl -L --fail --retry 3 -o kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/kokoro-v1.0.onnx
           curl -L --fail --retry 3 -o voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/voices-v1.0.bin
-      - name: Generate documentary narration (male, warm, natural)
+      - name: Generate voiceover in 20 narration-matched beats
         run: |
           cat > make_voice.py <<'PY'
-          import soundfile as sf
+          import os, subprocess, soundfile as sf
           from kokoro_onnx import Kokoro
-          text = """You use electricity every single day. But have you ever wondered... what is actually flowing through a wire?
-
-          Most people imagine tiny particles racing from a power station to your home. But that is not how it works.
-
-          Inside a metal wire, billions of electrons are already there. A voltage creates an electric field that makes them drift.
-
-          The electrons themselves usually drift slowly. Yet energy can travel through the electromagnetic field around the circuit at a substantial fraction of the speed of light, depending on the circuit.
-
-          Think of it as a coordinated signal spreading through the circuit — not one electron racing from the power station to your phone.
-
-          Electricity is more than fast-moving electrons. It is a coordinated transfer of energy.
-
-          The electrons drift slowly, while electromagnetic fields carry energy through the circuit to power the devices we use every day.
-
-          Follow HistoryForge for more mind-blowing science and physics."""
+          beats = [
+            "You use electricity every single day.",
+            "But what actually moves through a wire?",
+            "Most people picture electrons racing from power stations.",
+            "Straight to your home, at incredible speed.",
+            "But that picture misses the real physics.",
+            "The electrons are already inside the metal.",
+            "Billions of mobile charges fill the conductor.",
+            "Without voltage, they move in random directions.",
+            "Their motion mostly cancels out overall.",
+            "Apply voltage, and an electric field forms.",
+            "The field gives charges a tiny net drift.",
+            "Individual electrons still move surprisingly slowly.",
+            "Meanwhile, energy travels through fields around the circuit.",
+            "That signal spreads far faster than electron drift.",
+            "Think of the whole circuit as one system.",
+            "The battery maintains the electric potential difference.",
+            "Fields transfer energy along the wire to devices.",
+            "At the bulb, that energy becomes light and heat.",
+            "So electricity is not just fast electrons.",
+            "It is charges responding, and fields transferring energy."
+          ]
           tts = Kokoro("kokoro-v1.0.onnx", "voices-v1.0.bin")
-          audio, rate = tts.create(text, voice="am_michael", speed=1.04, lang="en-us")
-          sf.write("public/audio/voiceover_raw.wav", audio, rate, subtype="PCM_16")
+          os.makedirs("public/audio/beats", exist_ok=True)
+          for i, line in enumerate(beats):
+              audio, rate = tts.create(line, voice="am_michael", speed=1.0, lang="en-us")
+              raw = f"public/audio/beats/{i:02d}_raw.wav"
+              out = f"public/audio/beats/{i:02d}.wav"
+              sf.write(raw, audio, rate, subtype="PCM_16")
+              duration = len(audio) / rate
+              target = 2.92
+              tempo = max(0.82, min(1.22, duration / target))
+              subprocess.run(["ffmpeg","-y","-v","error","-i",raw,"-af",f"atempo={tempo:.5f},apad,atrim=duration=2.92","-ar","48000","-ac","2",out],check=True)
+              print(f"Beat {i+1:02d}: source={duration:.2f}s tempo={tempo:.2f}")
           tts.voices.close()
-          print(f"Raw voiceover generated: {len(audio)/rate:.2f}s at {rate} Hz")
+          files = [f"public/audio/beats/{i:02d}.wav" for i in range(len(beats))]
+          with open("concat.txt","w") as f:
+              for p in files: f.write("file '"+p+"'\n")
+          subprocess.run(["ffmpeg","-y","-v","error","-f","concat","-safe","0","-i","concat.txt","-af","apad,atrim=duration=60","-ar","48000","-ac","2","public/audio/voiceover.wav"],check=True)
+          print("Voiceover assembled: 20 synchronized 2.92-second narration beats.")
           PY
           python make_voice.py
-          ffmpeg -y -i public/audio/voiceover_raw.wav -af "loudnorm=I=-15:TP=-1.5:LRA=7,apad=pad_dur=60,atrim=duration=60" -ar 48000 -ac 2 public/audio/voiceover.wav
-          ffmpeg -i public/audio/voiceover.wav -af volumedetect -f null - 2>&1 | tail -n 8
-      - name: Create a continuous cinematic ambient-futuristic score and subtle SFX
-        run: |
-          ffmpeg -y -f lavfi -i "aevalsrc=0.045*sin(2*PI*55*t)+0.026*sin(2*PI*82.41*t)+0.018*sin(2*PI*110*t)+0.008*sin(2*PI*164.82*t):s=44100:d=60" -f lavfi -i "anoisesrc=color=pink:amplitude=0.006:duration=60:sample_rate=44100" -filter_complex "[0:a]volume='0.72+0.18*sin(2*PI*0.075*t)':eval=frame,lowpass=f=900[a];[1:a]lowpass=f=1300,volume=0.6[b];[a][b]amix=inputs=2:duration=longest,afade=t=in:d=2,afade=t=out:st=55:d=5,alimiter=limit=0.85[m]" -map "[m]" -ac 2 -ar 44100 public/audio/music.wav
-          ffmpeg -y -f lavfi -i "sine=frequency=980:duration=0.16:sample_rate=44100" -af "afade=t=out:st=0.02:d=0.14,volume=0.22" public/audio/switch.wav
-          ffmpeg -y -f lavfi -i "sine=frequency=120:duration=0.7:sample_rate=44100" -af "afade=t=in:d=0.1,afade=t=out:st=0.35:d=0.35,volume=0.18" public/audio/pulse.wav
-      - name: Render complete 60-second Short with narration, score, SFX and captions
-        run: npx remotion render src/index.ts ElectricityFullVideo out/HistoryForge_Electricity_NeonBlue_Full.mp4 --codec=h264 --crf=18 --concurrency=2
+          ffmpeg -y -f lavfi -i "aevalsrc=0.035*sin(2*PI*55*t)+0.021*sin(2*PI*82.41*t)+0.014*sin(2*PI*110*t)+0.006*sin(2*PI*164.82*t):s=44100:d=60" -f lavfi -i "anoisesrc=color=pink:amplitude=0.003:duration=60:sample_rate=44100" -filter_complex "[0:a]volume='0.70+0.12*sin(2*PI*0.06*t)':eval=frame,lowpass=f=700[a];[1:a]lowpass=f=900,volume=0.35[b];[a][b]amix=inputs=2:duration=longest,afade=t=in:d=2,afade=t=out:st=55:d=5,alimiter=limit=0.8[m]" -map "[m]" -ac 2 -ar 44100 public/audio/music.wav
+      - name: Render 60-second professional 2D Short
+        run: npx remotion render src/index.ts ElectricityFullVideo out/HistoryForge_Electricity_Professional2D.mp4 --codec=h264 --crf=17 --concurrency=2
       - name: Upload final preview artifact
         uses: actions/upload-artifact@v4
         with:
-          name: HistoryForge-Electricity-NeonBlue-Full-Preview
-          path: out/HistoryForge_Electricity_NeonBlue_Full.mp4
+          name: HistoryForge-Electricity-Professional2D-Preview
+          path: out/HistoryForge_Electricity_Professional2D.mp4
           if-no-files-found: error
           retention-days: 14
