@@ -71,6 +71,7 @@ jobs:
           ]
           tts = Kokoro("kokoro-v1.0.onnx", "voices-v1.0.bin")
           os.makedirs("public/audio/beats", exist_ok=True)
+          durations = []
           for i, line in enumerate(beats):
               audio, rate = tts.create(line, voice="am_michael", speed=0.92, lang="en-us")
               raw = f"public/audio/beats/{i:02d}_raw.wav"
@@ -78,10 +79,13 @@ jobs:
               sf.write(raw, audio, rate, subtype="PCM_16")
               duration = len(audio) / rate
               target = 3.0
-              if duration > 2.96:
-                  raise RuntimeError(f"Voice beat {i+1} is too long ({duration:.2f}s); shorten narration instead of speeding it up.")
               subprocess.run(["ffmpeg","-y","-v","error","-i",raw,"-af","apad,atrim=duration=3.0","-ar","48000","-ac","2",out],check=True)
               print(f"Beat {i+1:02d}: source={duration:.2f}s; padded naturally to 3.0s (no speed-up)")
+              durations.append((i+1, duration, line))
+          too_long = [(i, d, line) for i, d, line in durations if d > 2.96]
+          if too_long:
+              details = "; ".join(f"Beat {i}: {d:.2f}s [{line}]" for i, d, line in too_long)
+              raise RuntimeError("All beats measured. Shorten these lines without speeding up: " + details)
           tts.voices.close()
           files = [f"public/audio/beats/{i:02d}.wav" for i in range(len(beats))]
           with open("concat.txt","w") as f:
