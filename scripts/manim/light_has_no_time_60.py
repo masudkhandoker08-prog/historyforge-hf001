@@ -142,4 +142,4 @@ class LightHasNoTime60(Scene):
         self.play(cone_l.animate.set_opacity(.55), cone_r.animate.set_opacity(.55), final_halo.animate.set_opacity(.08), run_time=1.0)
         self.play(FadeOut(final_pulse), FadeOut(final_halo), origin.animate.set_opacity(.25), run_time=.6)
         self.play(far.animate.set_opacity(.55), mid.animate.set_opacity(.4), near.animate.set_opacity(.25), run_time=3.0)
-        self.wait(2.55)  # Hold the final cinematic frame to make the render exactly 60 seconds.
+        self.wait(2.5)  # Hold the final cinematic frame to make the render exactly 60 seconds.
