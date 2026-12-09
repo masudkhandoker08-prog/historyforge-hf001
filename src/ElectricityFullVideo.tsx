@@ -31,7 +31,17 @@ const Art:React.FC<{s:number;f:number}> = ({s,f}) => {
   <path d="M350 1110 L430 1050 L650 1050 L730 1110 V1195 H350 Z" fill="none" stroke={C} strokeWidth="5" opacity=".7"/>
   <circle cx="540" cy="445" r="18" fill={GOLD}/><circle cx="540" cy="445" r="155" fill={GOLD} opacity=".07"/>
   {Array.from({length:34},(_,i)=><circle key={i} cx={540+Math.cos(i*2.4)*((i*37)%185)} cy={445+Math.sin(i*2.4)*((i*37)%105)} r={i%4===0?4:2} fill={GOLD} opacity=".65"/>)}
-  <path d="M105 1370 H975" stroke={C} strokeWidth="4" opacity=".4"/><Label y={1470}>ONE SWITCH. A WHOLE ROOM LIGHTS UP.</Label>
+  <path d="M105 1370 H975" stroke={C} strokeWidth="4" opacity=".4"/>
+  {/* Minimal transmission infrastructure: a substation and a high-voltage tower, drawn in the same clean neon line-art style. */}
+  <g fill="none" stroke={C} strokeWidth="5" opacity=".72" strokeLinecap="round" strokeLinejoin="round">
+   <path d="M125 1030 H285 V1190 H125 Z M145 1030 V980 H265 V1030 M155 1190 V1245 M255 1190 V1245"/>
+   <path d="M145 980 L205 930 L265 980 M165 1030 V1190 M245 1030 V1190 M125 1080 H285 M125 1135 H285"/>
+   <path d="M790 1260 L865 900 L940 1260 M815 1140 H915 M828 1070 H902 M840 1000 H890 M800 1190 L930 1080 M930 1190 L800 1080"/>
+   <path d="M790 950 H940 M810 920 H920 M830 890 H900 M790 950 L760 925 M940 950 L970 925"/>
+   <path d="M790 950 Q690 890 610 910 M940 950 Q1000 890 1030 910" strokeWidth="3"/>
+  </g>
+  <g fill="none" stroke={GOLD} strokeWidth="4" opacity=".75"><rect x="150" y="1060" width="35" height="45"/><rect x="225" y="1060" width="35" height="45"/><path d="M205 930 V1010"/></g>
+  <Label y={1470}>ONE SWITCH. A WHOLE ROOM LIGHTS UP.</Label>
  </g>;
  if(s===1) return <g>
   <Label y={500}>ZOOM INTO THE POWER CABLE</Label>
@@ -193,9 +203,7 @@ export const ElectricityFullVideo:React.FC = () => {
    <g transform={'translate(540 930) scale('+zoom+') translate(-540 -930)'}><Art s={s} f={f}/></g>
    <text x="540" y="135" textAnchor="middle" fill={P} fontSize="32" fontWeight="700" letterSpacing="8">HISTORYFORGE • SCIENCE</text>
    <text x="540" y="225" textAnchor="middle" fill={P} fontSize="38" fontWeight="700" letterSpacing="3">{title}</text>
-   <rect x="70" y="1510" width="940" height="290" rx="28" fill="#020914" opacity=".96" stroke={C} strokeWidth="2"/>
-   <text x="540" y="1590" textAnchor="middle" fill="#f0fbff" fontSize="35" fontWeight="700">{caption.split('\\n').map((line,i)=><tspan key={i} x="540" dy={i===0?0:48}>{line}</tspan>)}</text>
-   <rect x="80" y="1840" width="920" height="7" rx="4" fill="#16334a"/><rect x="80" y="1840" width={920*frame/1800} height="7" rx="4" fill={C}/>
+
   </svg>
   <Audio src={staticFile('audio/voiceover.wav')} volume={1}/>
   <Audio src={staticFile('audio/music.wav')} volume={0.18}/>
