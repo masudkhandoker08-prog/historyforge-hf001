@@ -45,7 +45,7 @@ jobs:
       - name: Mix voiceover and music
         run: |
           ffmpeg -y -i out/full/visuals.mp4 -i out/full/narration.wav -i out/full/ending.wav -i out/full/music.wav \
-            -filter_complex "[1:a]aresample=48000,volume=1.0[main];[2:a]aresample=48000,adelay=50000|50000,volume=1.0[end];[main][end]amix=inputs=2:duration=longest:dropout_transition=0[vo];[3:a]aresample=48000,volume=0.20[music];[vo][music]amix=inputs=2:duration=longest:dropout_transition=2,alimiter=limit=0.95,afade=t=out:st=58:d=2[a]" \
+            -filter_complex "[1:a]aresample=48000[main];[2:a]aresample=48000[end];[main][end]concat=n=2:v=0:a=1,atempo=1.12,apad,atrim=0:60[vo];[3:a]aresample=48000,volume=0.17[music];[vo][music]amix=inputs=2:duration=first:dropout_transition=1,alimiter=limit=0.95,afade=t=out:st=58:d=2[a]" \
             -map 0:v:0 -map "[a]" -t 60 -c:v copy -c:a aac -b:a 192k -movflags +faststart out/full/HistoryForge_Light_Has_No_Time_60s.mp4
           ffprobe -v error -show_entries format=duration:stream=width,height,r_frame_rate -of json out/full/HistoryForge_Light_Has_No_Time_60s.mp4
       - name: Upload finished video
