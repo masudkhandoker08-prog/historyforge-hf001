@@ -60,6 +60,8 @@ jobs:
 
           Electricity is more than fast-moving electrons. It is a coordinated transfer of energy.
 
+          The electrons drift slowly, while electromagnetic fields carry energy through the circuit to power the devices we use every day.
+
           Follow HistoryForge for more mind-blowing science and physics."""
           tts = Kokoro("kokoro-v1.0.onnx", "voices-v1.0.bin")
           audio, rate = tts.create(text, voice="am_michael", speed=1.04, lang="en-us")
