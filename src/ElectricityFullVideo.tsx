@@ -3,6 +3,8 @@ import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame}
 
 const C = '#35cfff';
 const P = '#c9f5ff';
+const GOLD = '#ffc75e';
+const MAGENTA = '#e16bff';
 const BG = '#040b17';
 const clamp = {extrapolateLeft:'clamp' as const, extrapolateRight:'clamp' as const};
 const captions = [
@@ -21,13 +23,15 @@ const Label:React.FC<{x?:number;y:number;children:React.ReactNode;size?:number}>
 const Art:React.FC<{s:number;f:number}> = ({s,f}) => {
  const pulse=(f*11)%650;
  if(s===0) return <g>
-  <rect x="85" y="290" width="910" height="1040" rx="20" fill="none" stroke={C} strokeWidth="5" opacity=".45"/>
-  <Line d="M90 1110 H990 M540 290 V390" op={.6}/>
-  <path d="M455 400 Q540 345 625 400 L660 470 Q540 510 420 470 Z" fill="none" stroke={C} strokeWidth="6"/>
-  <circle cx="540" cy="470" r="30" fill={P}/><circle cx="540" cy="470" r="170" fill={C} opacity=".08"/>
-  <rect x="205" y="900" width="270" height="190" rx="12" fill="none" stroke={C} strokeWidth="6"/><rect x="225" y="920" width="230" height="145" fill={C} opacity=".15"/>
-  <rect x="700" y="930" width="100" height="170" rx="18" fill="none" stroke={C} strokeWidth="6"/><path d="M750 1100 V1140 H840" stroke={C} strokeWidth="5" fill="none"/>
-  <path d="M90 1330 H990" stroke={C} strokeWidth="5"/><Label y={1420}>ONE SWITCH. A WHOLE ROOM LIGHTS UP.</Label>
+  <path d="M105 410 L540 285 L975 410 L975 1215 L540 1370 L105 1215 Z" fill="none" stroke={C} strokeWidth="5" opacity=".72"/>
+  <path d="M105 410 L105 1215 M975 410 L975 1215 M540 285 V1370 M105 410 L975 410 M105 1215 L975 1215" fill="none" stroke={C} strokeWidth="3" opacity=".35"/>
+  <path d="M105 410 L540 1370 M975 410 L540 1370" stroke={C} strokeWidth="2" opacity=".18"/>
+  <rect x="170" y="590" width="155" height="250" fill="none" stroke={C} strokeWidth="5"/><path d="M247 590 V840 M170 715 H325" stroke={C} strokeWidth="3" opacity=".65"/>
+  <rect x="755" y="790" width="170" height="105" fill="none" stroke={MAGENTA} strokeWidth="5"/><path d="M755 790 L820 735 H990 L925 790" fill="none" stroke={MAGENTA} strokeWidth="4"/>
+  <path d="M350 1110 L430 1050 L650 1050 L730 1110 V1195 H350 Z" fill="none" stroke={C} strokeWidth="5" opacity=".7"/>
+  <circle cx="540" cy="445" r="18" fill={GOLD}/><circle cx="540" cy="445" r="155" fill={GOLD} opacity=".07"/>
+  {Array.from({length:34},(_,i)=><circle key={i} cx={540+Math.cos(i*2.4)*((i*37)%185)} cy={445+Math.sin(i*2.4)*((i*37)%105)} r={i%4===0?4:2} fill={GOLD} opacity=".65"/>)}
+  <path d="M105 1370 H975" stroke={C} strokeWidth="4" opacity=".4"/><Label y={1470}>ONE SWITCH. A WHOLE ROOM LIGHTS UP.</Label>
  </g>;
  if(s===1) return <g>
   <Label y={500}>ZOOM INTO THE POWER CABLE</Label>
@@ -95,17 +99,20 @@ const Art:React.FC<{s:number;f:number}> = ({s,f}) => {
   <Label y={1280}>BATTERY • WIRES • BULB • CLOSED PATH</Label>
  </g>;
  if(s===10) return <g>
-  <Label y={460}>THE FIELD SURROUNDS THE WIRE</Label>
-  <circle cx="540" cy="850" r="95" fill="none" stroke={P} strokeWidth="15"/><circle cx="540" cy="850" r="175" fill="none" stroke={C} strokeWidth="5" strokeDasharray="16 12"/><circle cx="540" cy="850" r="265" fill="none" stroke={C} strokeWidth="5" opacity=".7"/>
-  {Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return <Arrow key={i} x={540+Math.cos(a)*190} y={850+Math.sin(a)*190} dx={-Math.sin(a)*50} dy={Math.cos(a)*50}/>})}
-  <Label y={1280}>ELECTRIC AND MAGNETIC FIELDS</Label>
+  <Label y={440}>THE FIELD SURROUNDS THE WIRE</Label>
+  <path d="M155 850 H925" stroke={C} strokeWidth="72" strokeLinecap="round"/><path d="M155 850 H925" stroke={P} strokeWidth="5" strokeDasharray="14 18"/>
+  {Array.from({length:5},(_,i)=>{const x=250+i*145;return <g key={i}><ellipse cx={x} cy="850" rx="78" ry="190" fill="none" stroke={C} strokeWidth="4" opacity=".72"/><ellipse cx={x} cy="850" rx="78" ry="190" fill="none" stroke={MAGENTA} strokeWidth="2" strokeDasharray="8 16" opacity=".75"/><Arrow x={x+65} y={850} dx={0} dy={70} op={.8}/></g>})}
+  <Label y={1210}>ELECTRIC FIELD + MAGNETIC FIELD</Label><Label y={1280} size={26}>SCHEMATIC VIEW AROUND A CONDUCTOR</Label>
  </g>;
  if(s===11) return <g>
-  <Label y={460}>ENERGY FLOWS IN THE FIELD</Label>
-  <path d="M150 780 H930" stroke={C} strokeWidth="34" strokeLinecap="round"/>
-  <path d="M150 780 H930" stroke={P} strokeWidth="4" strokeDasharray="15 25"/>
-  {Array.from({length:7},(_,i)=>{const x=180+i*120;return <g key={i}><path d={'M'+x+' 780 C'+(x-40)+' 620 '+(x+40)+' 620 '+x+' 780'} fill="none" stroke={C} strokeWidth="5"/><path d={'M'+x+' 780 C'+(x+40)+' 940 '+(x-40)+' 940 '+x+' 780'} fill="none" stroke={C} strokeWidth="5"/><Arrow x={x-22} y={680} dx={35} dy={0}/></g>})}
-  <Label y={1120}>FIELD PATTERN AROUND THE CONDUCTOR</Label><Label y={1190} size={27}>ENERGY IS NOT A PACKAGE OF FAST ELECTRONS</Label>
+  <Label y={430}>ENERGY TRANSFER THROUGH THE FIELD</Label>
+  <rect x="135" y="650" width="130" height="330" rx="18" fill="none" stroke={C} strokeWidth="7"/><Label x={200} y={810} size={42}>+</Label><Label x={200} y={900} size={42}>−</Label>
+  <path d="M265 710 H810 V1110 H200 V980" fill="none" stroke={C} strokeWidth="13" strokeLinejoin="round"/>
+  <circle cx="810" cy="710" r="64" fill={GOLD} opacity=".12"/><circle cx="810" cy="710" r="54" fill="none" stroke={GOLD} strokeWidth="7"/><path d="M775 675 L845 745 M845 675 L775 745" stroke={GOLD} strokeWidth="5"/>
+  <path d="M290 610 Q530 480 770 610 M290 1195 Q530 1320 770 1195" fill="none" stroke={MAGENTA} strokeWidth="4" strokeDasharray="12 14" opacity=".8"/>
+  {Array.from({length:6},(_,i)=><Arrow key={i} x={320+i*78} y={645+Math.sin(f/9+i)*24} dx={42} dy={0} op={.9}/>)}
+  {Array.from({length:6},(_,i)=><Arrow key={'b'+i} x={320+i*78} y={1170+Math.sin(f/9+i)*18} dx={42} dy={0} op={.7}/>)}
+  <Label y={1390} size={28}>ENERGY IS TRANSFERRED BY ELECTROMAGNETIC FIELDS</Label>
  </g>;
  if(s===12) return <g>
   <Label y={460}>ENERGY REACHES THE DEVICE</Label>
@@ -146,13 +153,14 @@ const Art:React.FC<{s:number;f:number}> = ({s,f}) => {
   <Label y={1370} size={28}>NOT THE SAME SPEED, NOT THE SAME THING</Label>
  </g>;
  if(s===17) return <g>
-  <Label y={440}>WATCH THE CIRCUIT WORK AS ONE SYSTEM</Label>
-  <rect x="120" y="650" width="130" height="280" rx="18" fill="none" stroke={C} strokeWidth="8"/><Label x={185} y={810} size={40}>+</Label><Label x={185} y={890} size={40}>−</Label>
-  <path d="M250 700 H850 V1120 H185 V930" fill="none" stroke={C} strokeWidth="12" strokeLinejoin="round"/>
-  <circle cx="850" cy="700" r="62" fill={C} opacity={.08} stroke={P} strokeWidth="7"/><path d="M810 660 L890 740 M890 660 L810 740" stroke={P} strokeWidth="5"/>
-  {Array.from({length:8},(_,i)=><Electron key={i} x={280+((f*1.8+i*90)%540)} y={700} r={8}/>)}
-  <path d="M290 620 Q540 500 800 620 M290 1200 Q540 1320 800 1200" fill="none" stroke={P} strokeWidth="4" strokeDasharray="12 10"/>
-  <Label y={1390} size={28}>CHARGE MOTION + FIELD ENERGY + DEVICE</Label>
+  <Label y={420}>WATCH THE CIRCUIT WORK AS ONE SYSTEM</Label>
+  <rect x="110" y="650" width="135" height="300" rx="18" fill="none" stroke={C} strokeWidth="8"/><Label x={178} y={805} size={42}>+</Label><Label x={178} y={895} size={42}>−</Label>
+  <path d="M245 700 H865 V1135 H178 V950" fill="none" stroke={C} strokeWidth="13" strokeLinejoin="round"/>
+  <circle cx="865" cy="700" r="76" fill={GOLD} opacity=".13"/><circle cx="865" cy="700" r="58" fill="none" stroke={GOLD} strokeWidth="8"/><path d="M825 660 L905 740 M905 660 L825 740" stroke={GOLD} strokeWidth="6"/>
+  {Array.from({length:9},(_,i)=><Electron key={i} x={270+((f*.38+i*68)%550)} y={700} r={8}/>)}
+  <path d="M285 610 Q550 470 825 610 M285 1210 Q550 1350 825 1210" fill="none" stroke={MAGENTA} strokeWidth="5" strokeDasharray="12 12"/>
+  {Array.from({length:6},(_,i)=><Arrow key={i} x={320+i*82} y={650} dx={38} dy={0}/>)}
+  <Label y={1390} size={27}>SLOW CHARGE DRIFT • FIELD ENERGY • GLOWING LOAD</Label>
  </g>;
  if(s===18) return <g>
   <Label y={470}>SO WHAT IS ELECTRICITY?</Label>
@@ -161,9 +169,14 @@ const Art:React.FC<{s:number;f:number}> = ({s,f}) => {
   <Label y={1230} size={31}>CHARGES RESPOND TO FIELDS</Label><Label y={1300} size={31}>FIELDS TRANSFER ENERGY</Label>
  </g>;
  return <g>
-  <Label y={570}>ELECTRICITY IS MORE THAN</Label><Label y={650}>FAST-MOVING ELECTRONS.</Label>
-  <circle cx="540" cy="920" r="170" fill="none" stroke={C} strokeWidth="6"/><path d="M540 700 V1140 M320 920 H760" stroke={P} strokeWidth="5" opacity=".8"/>
-  <Label y={1250}>IT IS A COORDINATED TRANSFER OF ENERGY.</Label><Label y={1370} size={28}>FOLLOW HISTORYFORGE FOR MORE SCIENCE</Label>
+  <Label y={410}>ELECTRICITY IS MORE THAN FAST-MOVING ELECTRONS</Label>
+  <rect x="120" y="600" width="125" height="280" rx="18" fill="none" stroke={C} strokeWidth="8"/><Label x={182} y={750} size={40}>+</Label><Label x={182} y={830} size={40}>−</Label>
+  <path d="M245 650 H855 V1080 H182 V880" fill="none" stroke={C} strokeWidth="12" strokeLinejoin="round"/>
+  <circle cx="855" cy="650" r="62" fill={GOLD} opacity=".15"/><circle cx="855" cy="650" r="48" fill="none" stroke={GOLD} strokeWidth="7"/><path d="M820 615 L890 685 M890 615 L820 685" stroke={GOLD} strokeWidth="5"/>
+  {Array.from({length:7},(_,i)=><Electron key={i} x={280+((f*.35+i*85)%520)} y={650} r={8}/>)}
+  <path d="M280 570 Q550 450 825 570 M280 1160 Q550 1280 825 1160" fill="none" stroke={MAGENTA} strokeWidth="4" strokeDasharray="12 12"/>
+  {Array.from({length:5},(_,i)=><Arrow key={i} x={320+i*95} y={600} dx={48} dy={0}/>)}
+  <Label y={1320} size={29}>FIELDS TRANSFER ENERGY TO THE DEVICE</Label><Label y={1410} size={27}>FOLLOW HISTORYFORGE FOR MORE SCIENCE</Label>
  </g>;
 };
 
