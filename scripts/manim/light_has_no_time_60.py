@@ -47,7 +47,7 @@ class LightHasNoTime60(Scene):
             Circle(radius=1.42,color="#4BCBFF",stroke_width=5),
             Circle(radius=1.32,color="#1679C9",stroke_width=2).set_opacity(.8),
             *[Ellipse(width=w,height=h,color="#58D7FF",stroke_width=2).set_opacity(.55) for w,h in [(2.55,.68),(2.15,1.25),(1.55,2.55)]]
-        ).move_to([0,1.65,0)
+        ).move_to([0,1.65,0])
         earth_glow=Circle(radius=1.72,color="#168CFF",stroke_width=22).set_opacity(.12).move_to(earth)
         beam=Line([-3.7,-1.5,0],[3.7,-1.5,0],color="#FFE28A",stroke_width=5)
         beam_glow=beam.copy().set_stroke("#FFB52E",width=25,opacity=.13)
