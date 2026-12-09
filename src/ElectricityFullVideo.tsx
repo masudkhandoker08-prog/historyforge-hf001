@@ -11,7 +11,7 @@ const captions = [
  {from:0,to:225,text:'You use electricity every single day.\\nBut have you ever wondered what is flowing through a wire?'},
  {from:225,to:480,text:'Most people imagine tiny particles racing\\nfrom a power station to your home.\\nBut that is not how it works.'},
  {from:480,to:735,text:'Inside a metal wire, billions of electrons\\nare already there. Voltage makes them drift.'},
- {from:735,to:1110,text:'Electrons usually drift slowly. Yet energy travels\\nthrough electromagnetic fields around the circuit\\nat a substantial fraction of light speed.'},
+ {from:735,to:1110,text:'Electrons usually drift slowly. Yet energy travels\\nthrough electromagnetic fields around the circuit\\nat a substantial fraction of light speed,\\ndepending on the circuit.'},
  {from:1110,to:1395,text:'Think of a coordinated signal spreading\\nthrough the circuit—not one electron\\nracing from the power station to your phone.'},
  {from:1395,to:1800,text:'Electricity is more than fast-moving electrons.\\nIt is a coordinated transfer of energy.\\nFollow HistoryForge for more science.'},
 ];
