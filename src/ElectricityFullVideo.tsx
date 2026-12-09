@@ -190,17 +190,30 @@ const Art:React.FC<{s:number;f:number}> = ({s,f}) => {
  </g>;
 };
 
+const Atmosphere:React.FC<{frame:number}> = ({frame}) => <g pointerEvents="none">
+ {Array.from({length:46},(_,i)=>{const x=(i*233+Math.sin(frame/37+i)*38)%1080;const y=(i*419-frame*(0.35+(i%5)*0.12)+1920*4)%1920;const r=1.5+(i%4)*1.1;return <g key={i}><circle cx={x} cy={y} r={r*4} fill={C} opacity=".045"/><circle cx={x} cy={y} r={r} fill={P} opacity={.18+(i%5)*.09}/></g>})}
+ <path d={'M-100 '+(480+Math.sin(frame/28)*120)+' Q540 '+(250+Math.cos(frame/31)*150)+' 1180 '+(480+Math.sin(frame/28)*120)} fill="none" stroke={C} strokeWidth="2" opacity=".12"/>
+ <path d={'M-100 '+(1450+Math.cos(frame/35)*90)+' Q540 '+(1660+Math.sin(frame/29)*100)+' 1180 '+(1450+Math.cos(frame/35)*90)} fill="none" stroke={MAGENTA} strokeWidth="2" opacity=".10"/>
+ <rect width="1080" height="1920" fill="none" stroke={C} strokeWidth="28" opacity=".025"/>
+</g>;
+
 export const ElectricityFullVideo:React.FC = () => {
  const frame=useCurrentFrame(); const s=Math.min(19,Math.floor(frame/90)); const f=frame-s*90;
  const caption=captions.find(c=>frame>=c.from&&frame<c.to)?.text??'';
  const title=['EVERYDAY ELECTRICITY','INSIDE THE CABLE','THE MISLEADING PICTURE','CHARGES ALREADY IN THE WIRE','RANDOM MOTION','VOLTAGE CREATES A FIELD','RANDOM MOTION CONTINUES','NET DRIFT','TWO MOTIONS COMPARED','THE CIRCUIT','FIELD AROUND A WIRE','ENERGY IN THE FIELD','ENERGY REACHES THE LOAD','THE BATTERY','COMPLETE ENERGY PATH','LIGHT FROM ENERGY','DRIFT VS SIGNAL','THE WHOLE SYSTEM','THE TAKEAWAY','THE REAL EXPLANATION'][s];
- const zoom=s===0?interpolate(frame,[0,80],[.88,1],clamp):interpolate(f,[0,12,78,90],[.98,1.02,1.02,1],clamp);
+ const zoom=s===0?interpolate(frame,[0,80],[.94,1.06],clamp):interpolate(f,[0,45,90],[1.035,1.075,1.035],clamp);
  return <AbsoluteFill style={{backgroundColor:BG,fontFamily:'Arial,Helvetica,sans-serif'}}>
   <svg viewBox="0 0 1080 1920" width="100%" height="100%" style={{position:'absolute',inset:0}}>
-   <defs><radialGradient id="bg"><stop offset="0%" stopColor="#0b2946"/><stop offset="100%" stopColor={BG}/></radialGradient></defs>
+   <defs>
+    <radialGradient id="bg"><stop offset="0%" stopColor="#12385a"/><stop offset="58%" stopColor="#07182a"/><stop offset="100%" stopColor={BG}/></radialGradient>
+    <radialGradient id="vignette"><stop offset="52%" stopColor="#000" stopOpacity="0"/><stop offset="100%" stopColor="#000" stopOpacity=".62"/></radialGradient>
+    <filter id="neonGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+   </defs>
    <rect width="1080" height="1920" fill="url(#bg)"/>
    <g opacity=".08" stroke={C} strokeWidth="1">{Array.from({length:18},(_,i)=><path key={i} d={'M'+(i*64)+' 0 V1920'}/>)}{Array.from({length:32},(_,i)=><path key={i} d={'M0 '+(i*64)+' H1080'}/>)}</g>
-   <g transform={'translate(540 930) scale('+zoom+') translate(-540 -930)'}><Art s={s} f={f}/></g>
+   <Atmosphere frame={frame}/>
+   <g filter="url(#neonGlow)" transform={'translate(540 930) scale('+zoom+') translate(-540 -930)'}><Art s={s} f={f}/></g>
+   <rect width="1080" height="1920" fill="url(#vignette)"/>
    <text x="540" y="135" textAnchor="middle" fill={P} fontSize="32" fontWeight="700" letterSpacing="8">HISTORYFORGE • SCIENCE</text>
    <text x="540" y="225" textAnchor="middle" fill={P} fontSize="38" fontWeight="700" letterSpacing="3">{title}</text>
 
