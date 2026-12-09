@@ -48,45 +48,46 @@ jobs:
           import os, subprocess, soundfile as sf
           from kokoro_onnx import Kokoro
           beats = [
-            "You use electricity every single day.",
-            "But what actually moves through a wire?",
-            "Most people picture electrons racing from power stations.",
-            "Straight to your home, at incredible speed.",
-            "But that picture misses the real physics.",
-            "The electrons are already inside the metal.",
-            "Billions of mobile charges fill the conductor.",
-            "Without voltage, they move in random directions.",
-            "Their motion mostly cancels out overall.",
-            "Apply voltage, and an electric field forms.",
-            "The field gives charges a tiny net drift.",
-            "Individual electrons still move surprisingly slowly.",
-            "Meanwhile, energy travels through fields around the circuit.",
-            "That signal spreads far faster than electron drift.",
-            "Think of the whole circuit as one system.",
-            "The battery maintains the electric potential difference.",
-            "Fields transfer energy along the wire to devices.",
-            "At the bulb, that energy becomes light and heat.",
-            "So electricity is not just fast electrons.",
-            "It is charges responding, and fields transferring energy."
+            "Electricity powers almost everything.",
+            "But what moves inside a wire?",
+            "Picture a tower carrying high voltage.",
+            "Power lines connect cities to homes.",
+            "It seems electrons race all that way.",
+            "But the real picture is different.",
+            "Metal wires already contain mobile electrons.",
+            "Without voltage, charges move randomly.",
+            "Their motion points in every direction.",
+            "A voltage creates an electric field.",
+            "That field nudges charges into drift.",
+            "The average electron drift is slow.",
+            "But the field signal spreads quickly.",
+            "Energy travels through fields around wires.",
+            "A circuit works as one connected system.",
+            "The battery maintains the voltage difference.",
+            "The wire guides energy toward the device.",
+            "Inside the bulb, energy becomes light and heat.",
+            "So electricity is more than moving electrons.",
+            "Charges respond to fields; fields transfer energy."
           ]
           tts = Kokoro("kokoro-v1.0.onnx", "voices-v1.0.bin")
           os.makedirs("public/audio/beats", exist_ok=True)
           for i, line in enumerate(beats):
-              audio, rate = tts.create(line, voice="am_michael", speed=1.0, lang="en-us")
+              audio, rate = tts.create(line, voice="am_michael", speed=0.92, lang="en-us")
               raw = f"public/audio/beats/{i:02d}_raw.wav"
               out = f"public/audio/beats/{i:02d}.wav"
               sf.write(raw, audio, rate, subtype="PCM_16")
               duration = len(audio) / rate
               target = 3.0
-              tempo = max(0.82, min(1.22, duration / target))
-              subprocess.run(["ffmpeg","-y","-v","error","-i",raw,"-af",f"atempo={tempo:.5f},apad,atrim=duration=3.0","-ar","48000","-ac","2",out],check=True)
-              print(f"Beat {i+1:02d}: source={duration:.2f}s tempo={tempo:.2f}")
+              if duration > 2.96:
+                  raise RuntimeError(f"Voice beat {i+1} is too long ({duration:.2f}s); shorten narration instead of speeding it up.")
+              subprocess.run(["ffmpeg","-y","-v","error","-i",raw,"-af","apad,atrim=duration=3.0","-ar","48000","-ac","2",out],check=True)
+              print(f"Beat {i+1:02d}: source={duration:.2f}s; padded naturally to 3.0s (no speed-up)")
           tts.voices.close()
           files = [f"public/audio/beats/{i:02d}.wav" for i in range(len(beats))]
           with open("concat.txt","w") as f:
               for p in files: f.write("file '"+p+"'\n")
           subprocess.run(["ffmpeg","-y","-v","error","-f","concat","-safe","0","-i","concat.txt","-af","apad,atrim=duration=60","-ar","48000","-ac","2","public/audio/voiceover.wav"],check=True)
-          print("Voiceover assembled: 20 synchronized 3-second narration beats.")
+          print("Voiceover assembled: 20 calm, narration-matched 3-second beats; no accelerated speech.")
           PY
           python make_voice.py
           ffmpeg -y -f lavfi -i "aevalsrc=0.035*sin(2*PI*55*t)+0.021*sin(2*PI*82.41*t)+0.014*sin(2*PI*110*t)+0.006*sin(2*PI*164.82*t):s=44100:d=60" -f lavfi -i "anoisesrc=color=pink:amplitude=0.003:duration=60:sample_rate=44100" -filter_complex "[0:a]volume='0.70+0.12*sin(2*PI*0.06*t)':eval=frame,lowpass=f=700[a];[1:a]lowpass=f=900,volume=0.35[b];[a][b]amix=inputs=2:duration=longest,afade=t=in:d=2,afade=t=out:st=55:d=5,alimiter=limit=0.8[m]" -map "[m]" -ac 2 -ar 44100 public/audio/music.wav
