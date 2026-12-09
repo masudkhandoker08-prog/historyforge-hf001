@@ -8,12 +8,12 @@ const MAGENTA = '#e16bff';
 const BG = '#040b17';
 const clamp = {extrapolateLeft:'clamp' as const, extrapolateRight:'clamp' as const};
 const captions = [
- {from:0,to:225,text:'You use electricity every single day.\\nBut what is actually flowing through a wire?'},
+ {from:0,to:225,text:'You use electricity every single day.\\nBut have you ever wondered what is flowing through a wire?'},
  {from:225,to:480,text:'Most people imagine tiny particles racing\\nfrom a power station to your home.\\nBut that is not how it works.'},
- {from:480,to:870,text:'Billions of electrons are already inside the wire.\\nA voltage creates an electric field\\nthat makes them drift.'},
- {from:870,to:1260,text:'The electrons themselves usually drift slowly.\\nYet energy can travel through the electromagnetic\\nfield around the circuit very quickly.'},
- {from:1260,to:1590,text:'Energy is transferred through electromagnetic\\nfields surrounding the circuit.'},
- {from:1590,to:1800,text:'It is not one electron racing to your phone.\\nIt is a coordinated transfer of energy.\\nFollow HistoryForge for more science.'},
+ {from:480,to:735,text:'Inside a metal wire, billions of electrons\\nare already there. Voltage makes them drift.'},
+ {from:735,to:1110,text:'Electrons usually drift slowly. Yet energy travels\\nthrough electromagnetic fields around the circuit\\nat a substantial fraction of light speed.'},
+ {from:1110,to:1395,text:'Think of a coordinated signal spreading\\nthrough the circuit—not one electron\\nracing from the power station to your phone.'},
+ {from:1395,to:1800,text:'Electricity is more than fast-moving electrons.\\nIt is a coordinated transfer of energy.\\nFollow HistoryForge for more science.'},
 ];
 const Line:React.FC<{d:string;w?:number;op?:number;dash?:string}> = ({d,w=5,op=1,dash}) => <path d={d} fill="none" stroke={C} strokeWidth={w} opacity={op} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={dash}/>;
 const Arrow:React.FC<{x:number;y:number;dx:number;dy:number;op?:number}> = ({x,y,dx,dy,op=1}) => <g opacity={op}><path d={'M'+x+' '+y+' l'+dx+' '+dy} stroke={P} strokeWidth="5" fill="none" strokeLinecap="round"/><path d={'M'+(x+dx-12)+' '+(y+dy-3)+' l12 3 -3 -12'} stroke={P} strokeWidth="5" fill="none" strokeLinecap="round" strokeLinejoin="round"/></g>;
