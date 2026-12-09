@@ -1,0 +1,54 @@
+name: Light Has No Time - Full 60s Render
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - light-has-no-time-automation
+
+permissions:
+  contents: read
+
+jobs:
+  render-full:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install render dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libcairo2-dev libpango1.0-dev pkg-config
+          python -m pip install --upgrade pip
+          pip install "manim==0.19.0" "edge-tts==7.2.0"
+      - name: Generate narration
+        run: |
+          mkdir -p out/full public/audio
+          edge-tts --voice en-US-GuyNeural --rate="+0%" --text "$(cat scripts/light_has_no_time_narration.txt)" --write-media out/full/narration.mp3
+      - name: Generate original ambient score
+        run: |
+          python scripts/generate_music.py
+          ffmpeg -y -i public/audio/ambient_music.wav -af "apad,atrim=0:60,afade=t=in:st=0:d=2,afade=t=out:st=56:d=4,volume=0.24" out/full/music.wav
+      - name: Render 60-second animation
+        run: |
+          manim -qh --resolution 1080,1920 --fps 30 --media_dir out/manim scripts/manim/light_has_no_time_60.py LightHasNoTime60
+          find out/manim -type f -name '*.mp4' -exec cp {} out/full/visuals.mp4 \;
+          test -s out/full/visuals.mp4
+      - name: Mix voiceover and music
+        run: |
+          ffmpeg -y -i out/full/visuals.mp4 -i out/full/narration.mp3 -i out/full/music.wav \
+            -filter_complex "[1:a]aresample=48000,apad,atrim=0:60,volume=1.0[vo];[2:a]aresample=48000,volume=0.22[music];[vo][music]amix=inputs=2:duration=longest:dropout_transition=2,alimiter=limit=0.95,afade=t=out:st=58:d=2[a]" \
+            -map 0:v:0 -map "[a]" -t 60 -c:v copy -c:a aac -b:a 192k -movflags +faststart out/full/HistoryForge_Light_Has_No_Time_60s.mp4
+          ffprobe -v error -show_entries format=duration:stream=width,height,r_frame_rate -of json out/full/HistoryForge_Light_Has_No_Time_60s.mp4
+      - name: Upload finished video
+        uses: actions/upload-artifact@v4
+        with:
+          name: historyforge-light-has-no-time-full-60s
+          path: out/full/HistoryForge_Light_Has_No_Time_60s.mp4
+          if-no-files-found: error
+          retention-days: 7
