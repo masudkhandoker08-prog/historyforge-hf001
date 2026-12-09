@@ -55,7 +55,7 @@ jobs:
             "Electrons seem to race through wires.",
             "But the real picture is different.",
             "Metal contains free electrons.",
-            "Without voltage, charges move randomly.",
+            "Without voltage, electrons wander.",
             "Their motion points in every direction.",
             "A voltage creates an electric field.",
             "That field nudges charges into drift.",
@@ -85,7 +85,7 @@ jobs:
           tts.voices.close()
           files = [f"public/audio/beats/{i:02d}.wav" for i in range(len(beats))]
           with open("concat.txt","w") as f:
-              for p in files: f.write("file '"+p+"'\n")
+              for p in files: f.write("file '"+p+"'\\n")
           subprocess.run(["ffmpeg","-y","-v","error","-f","concat","-safe","0","-i","concat.txt","-af","apad,atrim=duration=60","-ar","48000","-ac","2","public/audio/voiceover.wav"],check=True)
           print("Voiceover assembled: 20 calm, narration-matched 3-second beats; no accelerated speech.")
           PY
