@@ -67,7 +67,7 @@ jobs:
             "Wires guide energy.",
             "The bulb gives off light and heat.",
             "It is more than electron motion.",
-            "Charges drift; fields carry energy."
+            "Fields carry energy."
           ]
           tts = Kokoro("kokoro-v1.0.onnx", "voices-v1.0.bin")
           os.makedirs("public/audio/beats", exist_ok=True)
