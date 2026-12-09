@@ -1,0 +1,44 @@
+name: Light Has No Time - 10s Manim Benchmark
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render-benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout feature branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libcairo2-dev libpango1.0-dev pkg-config
+      - name: Install Manim Community Edition
+        run: |
+          python -m pip install --upgrade pip
+          pip install "manim==0.19.0"
+      - name: Render vertical 10-second benchmark
+        run: |
+          mkdir -p out/benchmark
+          manim -qh --resolution 1080,1920 --fps 30 \
+            --media_dir out/manim \
+            scripts/manim/light_has_no_time_benchmark.py \
+            LightHasNoTimeBenchmark
+          find out/manim -type f -name '*.mp4' -exec cp {} out/benchmark/LightHasNoTime_Manim_Benchmark_10s.mp4 \;
+          test -s out/benchmark/LightHasNoTime_Manim_Benchmark_10s.mp4
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 out/benchmark/LightHasNoTime_Manim_Benchmark_10s.mp4
+      - name: Upload benchmark video
+        uses: actions/upload-artifact@v4
+        with:
+          name: light-has-no-time-manim-benchmark-10s
+          path: out/benchmark/LightHasNoTime_Manim_Benchmark_10s.mp4
+          if-no-files-found: error
+          retention-days: 7
