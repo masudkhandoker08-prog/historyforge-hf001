@@ -62,12 +62,14 @@ jobs:
 
           Follow HistoryForge for more mind-blowing science and physics."""
           tts = Kokoro("kokoro-v1.0.onnx", "voices-v1.0.bin")
-          audio, rate = tts.create(text, voice="am_michael", speed=1.08, lang="en-us")
-          sf.write("public/audio/voiceover.wav", audio, rate, subtype="PCM_16")
+          audio, rate = tts.create(text, voice="am_michael", speed=1.04, lang="en-us")
+          sf.write("public/audio/voiceover_raw.wav", audio, rate, subtype="PCM_16")
           tts.voices.close()
-          print(f"Voiceover generated: {len(audio)/rate:.2f}s at {rate} Hz")
+          print(f"Raw voiceover generated: {len(audio)/rate:.2f}s at {rate} Hz")
           PY
           python make_voice.py
+          ffmpeg -y -i public/audio/voiceover_raw.wav -af "loudnorm=I=-15:TP=-1.5:LRA=7,apad=pad_dur=60,atrim=duration=60" -ar 48000 -ac 2 public/audio/voiceover.wav
+          ffmpeg -i public/audio/voiceover.wav -af volumedetect -f null - 2>&1 | tail -n 8
       - name: Create a continuous cinematic ambient-futuristic score and subtle SFX
         run: |
           ffmpeg -y -f lavfi -i "aevalsrc=0.045*sin(2*PI*55*t)+0.026*sin(2*PI*82.41*t)+0.018*sin(2*PI*110*t)+0.008*sin(2*PI*164.82*t):s=44100:d=60" -f lavfi -i "anoisesrc=color=pink:amplitude=0.006:duration=60:sample_rate=44100" -filter_complex "[0:a]volume='0.72+0.18*sin(2*PI*0.075*t)':eval=frame,lowpass=f=900[a];[1:a]lowpass=f=1300,volume=0.6[b];[a][b]amix=inputs=2:duration=longest,afade=t=in:d=2,afade=t=out:st=55:d=5,alimiter=limit=0.85[m]" -map "[m]" -ac 2 -ar 44100 public/audio/music.wav
