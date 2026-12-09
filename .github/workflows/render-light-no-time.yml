@@ -1,0 +1,35 @@
+name: Render Light Has No Time - Original 120s
+on:
+  push:
+    branches:
+      - light-no-time-original-120s
+    paths:
+      - ".github/workflows/render-light-no-time.yml"
+      - "src/LightNoTime120.tsx"
+      - "src/Root.tsx"
+      - "package.json"
+      - "package-lock.json"
+      - "remotion.config.ts"
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Render silent 120-second film
+        run: npx remotion render src/index.ts LightNoTime120 out/HistoryForge_Light_No_Time_Original_120s.mp4 --codec=h264 --crf=18 --concurrency=2
+      - name: Verify render metadata
+        run: ffprobe -v error -show_entries format=duration:stream=width,height,r_frame_rate -of json out/HistoryForge_Light_No_Time_Original_120s.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HistoryForge-Light-No-Time-Original-120s
+          path: out/HistoryForge_Light_No_Time_Original_120s.mp4
+          if-no-files-found: error
+          retention-days: 7
