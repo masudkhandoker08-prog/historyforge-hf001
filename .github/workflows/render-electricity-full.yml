@@ -48,7 +48,7 @@ jobs:
           import os, subprocess, soundfile as sf
           from kokoro_onnx import Kokoro
           beats = [
-            "Electricity powers almost everything.",
+            "Electricity powers our world.",
             "But what moves inside a wire?",
             "Picture a tower carrying high voltage.",
             "Power lines connect cities to homes.",
