@@ -1,4 +1,4 @@
-name: Render Light Has No Time - Original 120s (retry)
+name: Render Light Has No Time - Original 120s (verified retry)
 on:
   push:
     branches:
@@ -24,6 +24,8 @@ jobs:
       - run: npm install
       - name: Render silent 120-second film
         run: npx remotion render src/index.ts LightNoTime120 out/HistoryForge_Light_No_Time_Original_120s.mp4 --codec=h264 --crf=18 --concurrency=2
+      - name: Install FFmpeg for metadata verification
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - name: Verify render metadata
         run: ffprobe -v error -show_entries format=duration:stream=width,height,r_frame_rate -of json out/HistoryForge_Light_No_Time_Original_120s.mp4
       - uses: actions/upload-artifact@v4
