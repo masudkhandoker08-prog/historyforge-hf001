@@ -165,7 +165,7 @@ const SceneArt:React.FC<{s:number;f:number}> = ({s,f}) => {
    <path d="M460 850 V710 H600" stroke={CYAN} strokeWidth="4" fill="none"/>
    <path d="M600 710 Q680 630 760 710 Q840 790 760 870 Q680 950 600 870 Z" fill="none" stroke={GOLD} strokeWidth="7"/>
    <path d="M630 890 V980 M730 890 V980 M650 980 H710" stroke={GOLD} strokeWidth="6"/>
-   <g transform={'scale('+(1+0.06*Math.sin(f/8))+')'} transform-origin="700px 790px"><Ring x={700} y={790} r={145} color={GOLD} opacity={.6}/></g>
+   <g transform={'translate(700 790) scale('+(1+0.06*Math.sin(f/8))+') translate(-700 -790)'}><Ring x={700} y={790} r={145} color={GOLD} opacity={.6}/></g>
    <Tag x={540} y={1150} color={GOLD} size={24}>THE DEVICE USES THE TRANSFERRED ENERGY</Tag>
   </g>;
   default: return <g>
@@ -196,9 +196,7 @@ export const ElectricityFullVideo:React.FC = () => {
    <text x="540" y="150" textAnchor="middle" fill={MUTED} fontSize="25" fontWeight="700" letterSpacing="8">HISTORYFORGE  /  PHYSICS</text>
    <text x="540" y="245" textAnchor="middle" fill={ICE} fontSize="39" fontWeight="700" letterSpacing="3" opacity={enter*exit}>{title}</text>
    <g opacity={enter*exit} transform={'translate(0 '+((1-enter)*28)+')'}><SceneArt s={scene} f={local}/></g>
-   <path d="M90 1510 H990" stroke={MUTED} strokeWidth="1.5" opacity=".25"/>
-   <text x="540" y="1580" textAnchor="middle" fill={MUTED} fontSize="21" letterSpacing="4">SCIENCE • MADE CLEAR</text>
-  </svg>
+   </svg>
   <Audio src={staticFile('audio/voiceover.wav')} volume={1}/>
   <Audio src={staticFile('audio/music.wav')} volume={0.15}/>
  </AbsoluteFill>;
