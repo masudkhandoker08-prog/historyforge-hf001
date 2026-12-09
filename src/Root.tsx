@@ -5,9 +5,12 @@ import {HistoryForgeMotionGraphics} from './HistoryForgeMotionGraphics';
 import {HistoryForgeFullScreen} from './HistoryForgeFullScreen';
 import {SunVanished2D} from './SunVanished2D';
 import {SunVanishedBlueprint} from './SunVanishedBlueprint';
+import {LightNoTime120} from './LightNoTime120';
 
 export const RemotionRoot: React.FC = () => {
   return (
+    <>
+      <Composition id="LightNoTime120" component={LightNoTime120} durationInFrames={3600} fps={30} width={1080} height={1920} />
     <>
       <Composition
         id="SunVanishedBlueprint"
