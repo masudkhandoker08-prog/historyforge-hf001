@@ -77,16 +77,16 @@ jobs:
               out = f"public/audio/beats/{i:02d}.wav"
               sf.write(raw, audio, rate, subtype="PCM_16")
               duration = len(audio) / rate
-              target = 2.92
+              target = 3.0
               tempo = max(0.82, min(1.22, duration / target))
-              subprocess.run(["ffmpeg","-y","-v","error","-i",raw,"-af",f"atempo={tempo:.5f},apad,atrim=duration=2.92","-ar","48000","-ac","2",out],check=True)
+              subprocess.run(["ffmpeg","-y","-v","error","-i",raw,"-af",f"atempo={tempo:.5f},apad,atrim=duration=3.0","-ar","48000","-ac","2",out],check=True)
               print(f"Beat {i+1:02d}: source={duration:.2f}s tempo={tempo:.2f}")
           tts.voices.close()
           files = [f"public/audio/beats/{i:02d}.wav" for i in range(len(beats))]
           with open("concat.txt","w") as f:
               for p in files: f.write("file '"+p+"'\n")
           subprocess.run(["ffmpeg","-y","-v","error","-f","concat","-safe","0","-i","concat.txt","-af","apad,atrim=duration=60","-ar","48000","-ac","2","public/audio/voiceover.wav"],check=True)
-          print("Voiceover assembled: 20 synchronized 2.92-second narration beats.")
+          print("Voiceover assembled: 20 synchronized 3-second narration beats.")
           PY
           python make_voice.py
           ffmpeg -y -f lavfi -i "aevalsrc=0.035*sin(2*PI*55*t)+0.021*sin(2*PI*82.41*t)+0.014*sin(2*PI*110*t)+0.006*sin(2*PI*164.82*t):s=44100:d=60" -f lavfi -i "anoisesrc=color=pink:amplitude=0.003:duration=60:sample_rate=44100" -filter_complex "[0:a]volume='0.70+0.12*sin(2*PI*0.06*t)':eval=frame,lowpass=f=700[a];[1:a]lowpass=f=900,volume=0.35[b];[a][b]amix=inputs=2:duration=longest,afade=t=in:d=2,afade=t=out:st=55:d=5,alimiter=limit=0.8[m]" -map "[m]" -ac 2 -ar 44100 public/audio/music.wav
