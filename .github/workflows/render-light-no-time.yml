@@ -21,8 +21,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
-      - run: npm ci
+      - run: npm install
       - name: Render silent 120-second film
         run: npx remotion render src/index.ts LightNoTime120 out/HistoryForge_Light_No_Time_Original_120s.mp4 --codec=h264 --crf=18 --concurrency=2
       - name: Verify render metadata
