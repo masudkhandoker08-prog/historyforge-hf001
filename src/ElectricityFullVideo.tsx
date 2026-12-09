@@ -187,10 +187,10 @@ export const ElectricityFullVideo:React.FC = () => {
  const zoom=s===0?interpolate(frame,[0,80],[.88,1],clamp):interpolate(f,[0,12,78,90],[.98,1.02,1.02,1],clamp);
  return <AbsoluteFill style={{backgroundColor:BG,fontFamily:'Arial,Helvetica,sans-serif'}}>
   <svg viewBox="0 0 1080 1920" width="100%" height="100%" style={{position:'absolute',inset:0}}>
-   <defs><radialGradient id="bg"><stop offset="0%" stopColor="#0b2946"/><stop offset="100%" stopColor={BG}/></radialGradient><filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+   <defs><radialGradient id="bg"><stop offset="0%" stopColor="#0b2946"/><stop offset="100%" stopColor={BG}/></radialGradient></defs>
    <rect width="1080" height="1920" fill="url(#bg)"/>
    <g opacity=".08" stroke={C} strokeWidth="1">{Array.from({length:18},(_,i)=><path key={i} d={'M'+(i*64)+' 0 V1920'}/>)}{Array.from({length:32},(_,i)=><path key={i} d={'M0 '+(i*64)+' H1080'}/>)}</g>
-   <g filter="url(#glow)" transform={'translate(540 930) scale('+zoom+') translate(-540 -930)'}><Art s={s} f={f}/></g>
+   <g transform={'translate(540 930) scale('+zoom+') translate(-540 -930)'}><Art s={s} f={f}/></g>
    <text x="540" y="135" textAnchor="middle" fill={P} fontSize="32" fontWeight="700" letterSpacing="8">HISTORYFORGE • SCIENCE</text>
    <text x="540" y="225" textAnchor="middle" fill={P} fontSize="38" fontWeight="700" letterSpacing="3">{title}</text>
    <rect x="70" y="1510" width="940" height="290" rx="28" fill="#020914" opacity=".96" stroke={C} strokeWidth="2"/>
