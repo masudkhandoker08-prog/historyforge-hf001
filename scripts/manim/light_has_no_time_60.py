@@ -68,7 +68,7 @@ class LightHasNoTime60(Scene):
         self.play(FadeIn(clock_group), run_time=1.2)
         self.play(Rotate(hand1, angle=-TAU*1.5, about_point=ORIGIN), Rotate(hand2, angle=-TAU*2.2, about_point=ORIGIN), run_time=3.4, rate_func=linear)
         self.play(clock_group.animate.set_opacity(.22).scale(.8), run_time=1.0)
-        zero = MathTex(r"\Delta\tau = 0", color="#B8F5FF").scale(1.3)
+        zero = Text("Δτ = 0", color="#B8F5FF").scale(1.3)
         zero.set_stroke("#087DFF", width=3, opacity=.35)
         self.play(FadeIn(zero, shift=UP*.2), run_time=1.0)
         self.play(FadeOut(clock_group), FadeOut(zero), run_time=1.0)
