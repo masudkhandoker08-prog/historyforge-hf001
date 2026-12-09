@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - electricity-scene01-lineart
+      - electricity-full-rebuild-v1
     paths:
       - "src/ElectricityFullVideo.tsx"
       - "src/Root.tsx"
