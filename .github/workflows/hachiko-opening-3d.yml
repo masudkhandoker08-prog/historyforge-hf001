@@ -16,11 +16,13 @@ jobs:
       - name: Install Blender
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender libegl1 libgl1
+          sudo apt-get install -y blender ffmpeg libegl1 libgl1
       - name: Render real Blender 3D scene
         run: |
           blender --version
+          mkdir -p /tmp/hachiko_frames
           blender --background --factory-startup --python scripts/build_hachiko_opening.py
+          ffmpeg -y -framerate 30 -i /tmp/hachiko_frames/frame_%04d.png -c:v libx264 -pix_fmt yuv420p -movflags +faststart /tmp/hachiko_opening.mp4
           test -s /tmp/hachiko_opening.mp4
           test -s /tmp/hachiko_preview.png
           test -s /tmp/hachiko_opening.blend
