@@ -23,17 +23,17 @@ jobs:
           sudo apt-get install -y blender libegl1 libgl1
       - name: Verify Blender
         run: blender --version
-      - name: Build full 3D father and son models and render preview
+      - name: Build 3D father-son models and render animated motion test
         run: |
           blender --background --factory-startup --python scripts/build_last_phone_call_characters.py
-          test -s /tmp/historyforge_father_son_preview.png
-          test -s /tmp/historyforge_father_son_characters.blend
-      - name: Upload Blender scene and rendered preview
+          test -s /tmp/historyforge_last_phone_call_motion_test.mp4
+          test -s /tmp/historyforge_last_phone_call_motion_test.blend
+      - name: Upload editable Blender scene and 3D motion-test video
         uses: actions/upload-artifact@v4
         with:
           name: HistoryForge-The-Last-Phone-Call-3D-Characters
           path: |
-            /tmp/historyforge_father_son_preview.png
-            /tmp/historyforge_father_son_characters.blend
+            /tmp/historyforge_last_phone_call_motion_test.mp4
+            /tmp/historyforge_last_phone_call_motion_test.blend
           if-no-files-found: error
           retention-days: 7
