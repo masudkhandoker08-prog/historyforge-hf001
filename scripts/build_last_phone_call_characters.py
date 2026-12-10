@@ -2,8 +2,8 @@ import bpy, math, random
 from mathutils import Vector
 # HistoryForge: reference-led full 3D CGI character design validation.
 bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
-s=bpy.context.scene; s.render.engine="BLENDER_EEVEE"; s.eevee.taa_render_samples=64
-s.render.resolution_x=720; s.render.resolution_y=1280; s.render.resolution_percentage=100
+s=bpy.context.scene; s.render.engine="BLENDER_EEVEE"; s.eevee.taa_render_samples=96
+s.render.resolution_x=900; s.render.resolution_y=1600; s.render.resolution_percentage=100
 s.render.image_settings.file_format="PNG"; s.world.color=(.008,.014,.032); s.view_settings.view_transform="AgX"
 def mat(n,c,r=.5,metal=0):
  m=bpy.data.materials.new(n); m.diffuse_color=(*c,1); m.use_nodes=True
@@ -39,18 +39,25 @@ def character(tag,x,k,cloth,child=False):
   box(tag+" sneaker",P((xx,-.15,.12)),(.32*k,.47*k,.18*k),shoe,.07*k); box(tag+" sole",P((xx,-.16,.045)),(.33*k,.48*k,.06*k),sole,.02*k)
  uv(tag+" torso",P((0,0,1.83)),(.49*k,.31*k,.66*k),cloth)
  uv(tag+" shoulders",P((0,0,2.18)),(.56*k,.30*k,.25*k),cloth)
+ if child: box(tag+" hoodie chest panel",P((0,-.294,2.04)),(.55*k,.025*k,.42*k),red,.10*k)
+ else: box(tag+" shirt chest panel",P((0,-.294,2.03)),(.58*k,.025*k,.48*k),blue,.10*k)
  uv(tag+" neck",P((0,0,2.43)),(.18*k,.17*k,.2*k),skin)
+ for a in (-1,1):
+  uv(tag+" ear",P((a*.51,-.015,hz-.02)),(.105*k,.105*k,.16*k),skin)
+  uv(tag+" inner ear",P((a*.565,-.095,hz-.02)),(.045*k,.025*k,.085*k),hi)
  if child:
   uv(tag+" hood",P((0,.18,2.65)),(.49*k,.25*k,.47*k),red2)
   uv(tag+" hood rim",P((0,-.25,2.61)),(.4*k,.06*k,.31*k),red)
   box(tag+" hoodie pocket",P((0,-.3,1.63)),(.47*k,.05*k,.25*k),red2,.07*k)
+  for a in (-1,1): rod(tag+" pocket seam",P((a*.22,-.333,1.56)),P((a*.22,-.333,1.70)),.009*k,red)
   for a in (-1,1):rod(tag+" drawstring",P((a*.07,-.32,2.27)),P((a*.08,-.32,1.98)),.012*k,sole)
  else:
   box(tag+" shirt placket",P((0,-.30,1.9)),(.045*k,.025*k,.64*k),blue2,.01)
+  for z in (1.72,1.94,2.16): uv(tag+" shirt button",P((0,-.322,z)),(.025*k,.012*k,.025*k),sole)
   for a in (-1,1):uv(tag+" collar",P((a*.1,-.29,2.35)),(.13*k,.045*k,.1*k),blue2)
  for a in (-1,1):
   sh=P((a*.43,0,2.2)); el=P((a*.6,-.07,1.82)); wr=P((a*.57,-.16,1.48))
-  uv(tag+" sleeve",sh,(.2*k,.22*k,.22*k),cloth); rod(tag+" upper arm",sh,el,.14*k,cloth); rod(tag+" forearm",el,wr,.105*k,cloth); uv(tag+" hand",P((a*.57,-.17,1.39)),(.13*k,.12*k,.16*k),skin)
+  uv(tag+" sleeve",sh,(.22*k,.23*k,.25*k),cloth); rod(tag+" upper arm",sh,el,.145*k,cloth); uv(tag+" elbow",el,(.14*k,.13*k,.14*k),cloth); rod(tag+" forearm",el,wr,.11*k,cloth); uv(tag+" wrist",wr,(.105*k,.10*k,.11*k),skin); uv(tag+" hand",P((a*.57,-.17,1.39)),(.13*k,.12*k,.16*k),skin)
  # large head, cheeks, expressive eyes
  uv(tag+" head",P((0,-.02,hz)),((.52 if child else .55)*k,.43*k,.55*k),skin)
  for a in (-1,1):
@@ -63,6 +70,7 @@ def character(tag,x,k,cloth,child=False):
   uv(tag+" eye glint",P((ex-.008,-.533,hz+.105)),(.018*k,.008*k,.022*k),white)
   rod(tag+" eyebrow",P((ex-.1,-.45,hz+.27)),P((ex+.09,-.45,hz+.30)),.03*k,hair)
  uv(tag+" nose",P((0,-.49,hz-.1)),(.08*k,.08*k,.1*k),hi)
+ uv(tag+" lower lip",P((0,-.475,hz-.285)),(.09*k,.025*k,.025*k),hi)
  # smile curve
  c=bpy.data.curves.new(tag+" smile","CURVE"); c.dimensions="3D"; c.bevel_depth=.013*k; c.bevel_resolution=4; sp=c.splines.new("BEZIER"); sp.bezier_points.add(2)
  for bp,co in zip(sp.bezier_points,[P((-.12,-.47,hz-.26)),P((0,-.49,hz-.29)),P((.12,-.47,hz-.26))]):bp.co=co;bp.handle_left_type="AUTO";bp.handle_right_type="AUTO"
