@@ -6,7 +6,8 @@
     "start": "remotion studio src/index.ts",
     "render": "remotion render src/index.ts HistoryForgeHF001 out/HistoryForge_HF001_Final.mp4",
     "render:motion": "remotion render src/index.ts HistoryForgeHF001MotionGraphics out/HistoryForge_HF001_MotionGraphics_Edition.mp4",
-    "render:fullscreen": "remotion render src/index.ts HistoryForgeHF001FullScreen out/HistoryForge_HF001_FullScreen_Edition.mp4"
+    "render:fullscreen": "remotion render src/index.ts HistoryForgeHF001FullScreen out/HistoryForge_HF001_FullScreen_Edition.mp4",
+    "render:phonecall": "remotion render src/index.ts TheLastPhoneCall out/The_Last_Phone_Call.mp4"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.0",
