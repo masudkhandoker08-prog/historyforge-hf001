@@ -113,5 +113,37 @@ def area(n,loc,target,power,color,size):
 area("Warm key",(-4.5,-5.5,7),(0,0,2),1450,(1,.69,.48),5); area("Cool moon fill",(-2,1,5),(0,0,2),1100,(.28,.48,1),4); area("Soft front fill",(4,-4,4),(0,0,2),650,(.75,.84,1),4); area("Warm rim",(3,2,5),(0,0,2),900,(1,.43,.2),3)
 bpy.ops.object.light_add(type="POINT",location=(-4.1,.15,1.55)); bpy.context.object.data.energy=95; bpy.context.object.data.color=(1,.48,.18); bpy.context.object.data.shadow_soft_size=.7
 bpy.ops.object.camera_add(location=(4.1,-11.4,4.25)); cam=bpy.context.object; aim(cam,(0,.25,2.25)); cam.data.lens=54; s.camera=cam
-s.render.filepath="/tmp/historyforge_father_son_preview.png"; bpy.ops.wm.save_as_mainfile(filepath="/tmp/historyforge_father_son_characters.blend"); bpy.ops.render.render(write_still=True)
-print("HISTORYFORGE_REFERENCE_LED_CGI_PREVIEW_OK")
+
+# --- First motion test: parent each character's geometry to an animated root.
+# This is a motion proof, not yet the final story animation.
+father_root=bpy.data.objects.new("FATHER_ANIMATION_ROOT",None); bpy.context.collection.objects.link(father_root)
+son_root=bpy.data.objects.new("SON_ANIMATION_ROOT",None); bpy.context.collection.objects.link(son_root)
+for obj in list(bpy.context.scene.objects):
+ if obj.name.startswith("FATHER") and obj != father_root:
+  mw=obj.matrix_world.copy(); obj.parent=father_root; obj.matrix_world=mw
+ elif obj.name.startswith("SON") and obj != son_root:
+  mw=obj.matrix_world.copy(); obj.parent=son_root; obj.matrix_world=mw
+s.render.fps=30; s.frame_start=1; s.frame_end=150
+s.render.resolution_x=540; s.render.resolution_y=960; s.eevee.taa_render_samples=32
+# restrained breathing, head/body sway and a gentle emotional lean toward one another
+for frame,fb,fr,sb,sr in [
+ (1,0.0,0.0,0.0,0.0),(38,.018,.012,.012,-.01),
+ (75,0.0,0.0,.025,-.025),(112,-.012,-.01,.01,-.012),(150,0.0,0.0,0.0,0.0)]:
+ s.frame_set(frame)
+ father_root.location.z=fb; father_root.rotation_euler[1]=fr
+ son_root.location.z=sb; son_root.rotation_euler[1]=sr
+ father_root.keyframe_insert(data_path="location",frame=frame); father_root.keyframe_insert(data_path="rotation_euler",frame=frame)
+ son_root.keyframe_insert(data_path="location",frame=frame); son_root.keyframe_insert(data_path="rotation_euler",frame=frame)
+for obj in (father_root,son_root):
+ if obj.animation_data and obj.animation_data.action:
+  for fc in obj.animation_data.action.fcurves:
+   for kp in fc.keyframe_points: kp.interpolation="BEZIER"
+# Save the editable animated Blender scene and render a short MP4 motion test.
+s.render.image_settings.file_format="PNG"
+s.render.filepath="/tmp/historyforge_father_son_motion_"
+s.render.image_settings.color_mode="RGBA"
+s.render.ffmpeg.format="MPEG4"; s.render.ffmpeg.codec="H264"; s.render.ffmpeg.constant_rate_factor="MEDIUM"; s.render.ffmpeg.ffmpeg_preset="GOOD"
+s.render.filepath="/tmp/historyforge_last_phone_call_motion_test.mp4"
+bpy.ops.wm.save_as_mainfile(filepath="/tmp/historyforge_last_phone_call_motion_test.blend")
+bpy.ops.render.render(animation=True)
+print("HISTORYFORGE_3D_MOTION_TEST_OK")
