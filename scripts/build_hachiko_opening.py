@@ -124,12 +124,9 @@ bpy.ops.object.camera_add(location=(3.6,-8.8,3.2)); cam=bpy.context.object; aim(
 # Slow camera push-in during dog approach
 for fr,loc in [(1,(3.6,-8.8,3.2)),(180,(2.9,-7.7,2.8))]:
  s.frame_set(fr); cam.location=loc; cam.keyframe_insert(data_path="location",frame=fr)
-s.render.filepath="/tmp/hachiko_opening.mp4"
-s.render.image_settings.file_format="FFMPEG"
-s.render.ffmpeg.format="MPEG4"; s.render.ffmpeg.codec="H264"; s.render.ffmpeg.constant_rate_factor="MEDIUM"; s.render.ffmpeg.ffmpeg_preset="GOOD"
 s.render.image_settings.color_mode="RGB"
 bpy.ops.wm.save_as_mainfile(filepath="/tmp/hachiko_opening.blend")
-# Render a representative frame as proof thumbnail, then full 6-second animation.
+# Render a representative frame and a PNG image sequence; encode MP4 in CI with FFmpeg.
 s.frame_set(60); s.render.image_settings.file_format="PNG"; s.render.filepath="/tmp/hachiko_preview.png"; bpy.ops.render.render(write_still=True)
-s.render.image_settings.file_format="FFMPEG"; s.render.filepath="/tmp/hachiko_opening.mp4"; bpy.ops.render.render(animation=True)
-print("HACHIKO_OPENING_3D_RENDER_OK")
+s.render.filepath="/tmp/hachiko_frames/frame_"; bpy.ops.render.render(animation=True)
+print("HACHIKO_OPENING_3D_FRAMES_OK")
