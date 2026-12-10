@@ -1,0 +1,43 @@
+name: Blender 3D Pipeline Smoke Test
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/blender_3d_smoke_test.py"
+      - ".github/workflows/blender-3d-smoke-test.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  blender-smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender
+
+      - name: Verify Blender installation
+        run: blender --version
+
+      - name: Build and render a real 3D scene
+        run: |
+          blender --background --factory-startup --python scripts/blender_3d_smoke_test.py
+          test -s /tmp/historyforge_3d_smoke.png
+          test -s /tmp/historyforge_3d_smoke.blend
+
+      - name: Upload 3D proof-of-pipeline
+        uses: actions/upload-artifact@v4
+        with:
+          name: HistoryForge-Blender-3D-Smoke-Test
+          path: |
+            /tmp/historyforge_3d_smoke.png
+            /tmp/historyforge_3d_smoke.blend
+          if-no-files-found: error
+          retention-days: 7
