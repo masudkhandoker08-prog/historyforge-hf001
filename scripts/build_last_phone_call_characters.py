@@ -2,8 +2,8 @@ import bpy, math, random
 from mathutils import Vector
 # HistoryForge: reference-led full 3D CGI character design validation.
 bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
-s=bpy.context.scene; s.render.engine="BLENDER_EEVEE"; s.eevee.taa_render_samples=96
-s.render.resolution_x=900; s.render.resolution_y=1600; s.render.resolution_percentage=100
+s=bpy.context.scene; s.render.engine="BLENDER_EEVEE"; s.eevee.taa_render_samples=8
+s.render.resolution_x=270; s.render.resolution_y=480; s.render.resolution_percentage=100
 s.render.image_settings.file_format="PNG"; s.world.color=(.008,.014,.032); s.view_settings.view_transform="AgX"
 def mat(n,c,r=.5,metal=0):
  m=bpy.data.materials.new(n); m.diffuse_color=(*c,1); m.use_nodes=True
@@ -123,12 +123,12 @@ for obj in list(bpy.context.scene.objects):
   mw=obj.matrix_world.copy(); obj.parent=father_root; obj.matrix_world=mw
  elif obj.name.startswith("SON") and obj != son_root:
   mw=obj.matrix_world.copy(); obj.parent=son_root; obj.matrix_world=mw
-s.render.fps=30; s.frame_start=1; s.frame_end=150
-s.render.resolution_x=540; s.render.resolution_y=960; s.eevee.taa_render_samples=32
+s.render.fps=30; s.frame_start=1; s.frame_end=30
+s.render.resolution_x=270; s.render.resolution_y=480; s.eevee.taa_render_samples=8
 # restrained breathing, head/body sway and a gentle emotional lean toward one another
 for frame,fb,fr,sb,sr in [
- (1,0.0,0.0,0.0,0.0),(38,.018,.012,.012,-.01),
- (75,0.0,0.0,.025,-.025),(112,-.012,-.01,.01,-.012),(150,0.0,0.0,0.0,0.0)]:
+ (1,0.0,0.0,0.0,0.0),(8,.018,.012,.012,-.01),
+ (15,0.0,0.0,.025,-.025),(23,-.012,-.01,.01,-.012),(30,0.0,0.0,0.0,0.0)]:
  s.frame_set(frame)
  father_root.location.z=fb; father_root.rotation_euler[1]=fr
  son_root.location.z=sb; son_root.rotation_euler[1]=sr
