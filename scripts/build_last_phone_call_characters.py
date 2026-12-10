@@ -61,10 +61,10 @@ def character(tag,x,k,cloth,child=False):
  # large head, cheeks, expressive eyes
  uv(tag+" head",P((0,-.02,hz)),((.52 if child else .55)*k,.43*k,.55*k),skin)
  for a in (-1,1):
-  uv(tag+" cheek",P((a*.29,-.34,hz-.17)),(.18*k,.12*k,.15*k),hi)
+  uv(tag+" cheek",P((a*.29,-.335,hz-.16)),(.135*k,.075*k,.105*k),hi)
   ex=a*.19
-  uv(tag+" eye socket",P((ex,-.40,hz+.075)),(.145*k,.06*k,.17*k),hi)
-  uv(tag+" eye white",P((ex,-.45,hz+.075)),(.115*k,.05*k,.135*k),white)
+  uv(tag+" eye socket",P((ex,-.40,hz+.075)),(.125*k,.045*k,.145*k),hi)
+  uv(tag+" eye white",P((ex,-.45,hz+.075)),(.105*k,.04*k,.12*k),white)
   uv(tag+" iris",P((ex+.01,-.495,hz+.065)),(.06*k,.027*k,.078*k),iris)
   uv(tag+" pupil",P((ex+.015,-.516,hz+.065)),(.032*k,.015*k,.05*k),pupil)
   uv(tag+" eye glint",P((ex-.008,-.533,hz+.105)),(.018*k,.008*k,.022*k),white)
@@ -77,9 +77,9 @@ def character(tag,x,k,cloth,child=False):
  o=bpy.data.objects.new(tag+" smile",c); bpy.context.collection.objects.link(o); o.data.materials.append(hair)
  # sculpted hair cap and distinct locks
  uv(tag+" hair cap",P((0,.005,hz+.38)),(.55*k,.44*k,.27*k),hair)
- for i in range(12):
+ for i in range(9):
   random.seed(i+(20 if child else 40)); xx=random.uniform(-.42,.42); yy=random.uniform(-.2,.2)
-  t=uv(tag+" hair lock",P((xx,yy,hz+.49+random.uniform(-.02,.08))),(random.uniform(.1,.17)*k,.13*k,random.uniform(.1,.16)*k),hair if i%3 else hair2); t.rotation_euler[1]=random.uniform(-.5,.5)
+  t=uv(tag+" hair lock",P((xx,yy,hz+.49+random.uniform(-.02,.08))),(random.uniform(.085,.13)*k,.105*k,random.uniform(.075,.12)*k),hair if i%3 else hair2); t.rotation_euler[1]=random.uniform(-.5,.5)
  if not child:
   # chunky rectangular glasses frames + lenses and bridge
   for a in (-1,1):
@@ -112,6 +112,6 @@ def area(n,loc,target,power,color,size):
  bpy.ops.object.light_add(type="AREA",location=loc); o=bpy.context.object; o.name=n; o.data.energy=power; o.data.color=color; o.data.shape="DISK"; o.data.size=size; aim(o,target)
 area("Warm key",(-4.5,-5.5,7),(0,0,2),1450,(1,.69,.48),5); area("Cool moon fill",(-2,1,5),(0,0,2),1100,(.28,.48,1),4); area("Soft front fill",(4,-4,4),(0,0,2),650,(.75,.84,1),4); area("Warm rim",(3,2,5),(0,0,2),900,(1,.43,.2),3)
 bpy.ops.object.light_add(type="POINT",location=(-4.1,.15,1.55)); bpy.context.object.data.energy=95; bpy.context.object.data.color=(1,.48,.18); bpy.context.object.data.shadow_soft_size=.7
-bpy.ops.object.camera_add(location=(5.2,-13.8,5.1)); cam=bpy.context.object; aim(cam,(0,.25,2.05)); cam.data.lens=52; s.camera=cam
+bpy.ops.object.camera_add(location=(4.1,-11.4,4.25)); cam=bpy.context.object; aim(cam,(0,.25,2.25)); cam.data.lens=54; s.camera=cam
 s.render.filepath="/tmp/historyforge_father_son_preview.png"; bpy.ops.wm.save_as_mainfile(filepath="/tmp/historyforge_father_son_characters.blend"); bpy.ops.render.render(write_still=True)
 print("HISTORYFORGE_REFERENCE_LED_CGI_PREVIEW_OK")
