@@ -1,117 +1,109 @@
-import bpy, math
+import bpy, math, random
 from mathutils import Vector
-
-# HistoryForge: procedural full-3D father/son character design validation.
-# This stage creates consistent 3D character assets and a cinematic preview.
+# HistoryForge: reference-led full 3D CGI character design validation.
 bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
-scene=bpy.context.scene
-scene.render.engine="BLENDER_EEVEE"
-scene.render.resolution_x=720; scene.render.resolution_y=1280; scene.render.resolution_percentage=100
-scene.render.image_settings.file_format="PNG"
-scene.render.film_transparent=False
-scene.world.color=(0.012,0.018,0.035)
-
-def mat(name, color, rough=.55, metallic=0):
-    m=bpy.data.materials.new(name); m.diffuse_color=(*color,1); m.use_nodes=True
-    p=m.node_tree.nodes.get("Principled BSDF"); p.inputs["Base Color"].default_value=(*color,1)
-    p.inputs["Roughness"].default_value=rough; p.inputs["Metallic"].default_value=metallic
-    return m
-skin=mat("Skin | warm natural",(.62,.34,.23))
-skin_light=mat("Skin highlights",(.78,.49,.35))
-hair=mat("Hair | deep brown",(.035,.022,.018))
-white=mat("Eye whites",(.92,.9,.82),.28)
-iris=mat("Iris | dark brown",(.12,.055,.025),.25)
-black=mat("Pupils",(.008,.006,.005),.18)
-blue=mat("Father | blue shirt",(.035,.16,.42))
-red=mat("Son | red hoodie",(.62,.045,.065))
-pants=mat("Dark trousers",(.055,.075,.12))
-shoe=mat("Shoes",(.018,.022,.03))
-floor=mat("Studio floor",(.018,.028,.052),.8)
-gold=mat("Warm accent",(.95,.42,.14),.3,.1)
-
-def uv(name, loc, scale, material, seg=32):
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=seg, ring_count=24, location=loc)
-    o=bpy.context.object; o.name=name; o.scale=scale; o.data.materials.append(material)
-    bpy.ops.object.shade_smooth(); return o
-def cube(name, loc, scale, material, bevel=.12):
-    bpy.ops.mesh.primitive_cube_add(size=1, location=loc); o=bpy.context.object
-    o.name=name; o.dimensions=scale; bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
-    o.data.materials.append(material)
-    if bevel:
-        b=o.modifiers.new("Rounded tailored edges","BEVEL"); b.width=bevel; b.segments=4
-        o.modifiers.new("Weighted corner normals","WEIGHTED_NORMAL")
-    return o
-def limb(name, a, b, radius, material):
-    mid=(Vector(a)+Vector(b))/2; d=Vector(b)-Vector(a)
-    bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=radius, depth=d.length, location=mid)
-    o=bpy.context.object; o.name=name; o.rotation_euler=d.to_track_quat("Z","Y").to_euler()
-    o.data.materials.append(material); bpy.ops.object.shade_smooth()
-    bevel=o.modifiers.new("Soft limb edges","BEVEL"); bevel.width=.07; bevel.segments=3
-    return o
-
-def make_character(prefix, x, height, shirt, is_child=False):
-    s=height/3.25
-    def P(v): return (x+v[0]*s, v[1]*s, v[2]*s)
-    # Torso, neck and head
-    uv(prefix+" | torso",P((0,0,1.78)),(.48*s,.30*s,.68*s),shirt)
-    uv(prefix+" | neck",P((0,-.005,2.42)),(.17*s,.17*s,.20*s),skin)
-    uv(prefix+" | head",P((0,-.015,2.83)),(.39*s,.34*s,.47*s),skin)
-    # Hair cap and swept fringe
-    uv(prefix+" | hair cap",P((0,.005,3.12)),(.405*s,.35*s,.25*s),hair)
-    uv(prefix+" | fringe",P((-.12,-.285,3.08)),(.25*s,.075*s,.12*s),hair)
-    # Ears
-    for side in (-1,1): uv(prefix+" | ear",P((side*.39,-.005,2.83)),(.085*s,.09*s,.13*s),skin)
-    # Eyes, pupils, eyebrows, nose and smile line on front (-Y)
-    for side in (-1,1):
-        uv(prefix+" | eye white",P((side*.145,-.323,2.91)),(.09*s,.045*s,.105*s),white)
-        uv(prefix+" | iris",P((side*.145,-.365,2.91)),(.043*s,.023*s,.057*s),iris)
-        uv(prefix+" | pupil",P((side*.145,-.384,2.91)),(.022*s,.014*s,.032*s),black)
-        brow=limb(prefix+" | eyebrow",P((side*.07,-.34,3.045)),P((side*.22,-.33,3.055)),.025*s,hair)
-    uv(prefix+" | nose",P((0,-.365,2.79)),(.065*s,.075*s,.09*s),skin_light)
-    # Mouth as a curved tube
-    cu=bpy.data.curves.new(prefix+" | mouth curve","CURVE"); cu.dimensions="3D"; cu.bevel_depth=.012*s; cu.bevel_resolution=4
-    sp=cu.splines.new("BEZIER"); sp.bezier_points.add(2)
-    for bp,co in zip(sp.bezier_points,[P((-.095,-.345,2.68)),P((0,-.37,2.655)),P((.095,-.345,2.68))]):
-        bp.co=co; bp.handle_left_type="AUTO"; bp.handle_right_type="AUTO"
-    mo=bpy.data.objects.new(prefix+" | mouth",cu); bpy.context.collection.objects.link(mo); mo.data.materials.append(hair)
-    # Arms and hands
-    for side in (-1,1):
-        shoulder=P((side*.43,0,2.18)); elbow=P((side*.62,-.015,1.72)); wrist=P((side*.67,-.06,1.35))
-        limb(prefix+" | upper arm",shoulder,elbow,.13*s,shirt)
-        uv(prefix+" | elbow",elbow,(.13*s,.13*s,.13*s),shirt)
-        limb(prefix+" | forearm",elbow,wrist,.105*s,shirt)
-        uv(prefix+" | hand",P((side*.68,-.07,1.27)),(.12*s,.12*s,.16*s),skin)
-    # Legs and shoes
-    for side in (-1,1):
-        hip=P((side*.22,.015,1.25)); ankle=P((side*.23,.02,.22))
-        limb(prefix+" | trouser leg",hip,ankle,.16*s,pants)
-        uv(prefix+" | shoe",P((side*.23,-.14,.12)),(.19*s,.34*s,.12*s),shoe)
-    # Hood volume / drawstrings for child
-    if is_child:
-        uv(prefix+" | hood",P((0,.22,2.78)),(.43*s,.20*s,.40*s),red)
-        for side in (-1,1):
-            limb(prefix+" | hoodie cord",P((side*.07,-.305,2.23)),P((side*.07,-.31,1.98)),.012*s,white)
-    # Neckline collar accent
-    uv(prefix+" | collar",P((0,-.285,2.30)),(.20*s,.035*s,.09*s),shirt)
-    return
-
-# Ground and studio backdrop
-bpy.ops.mesh.primitive_plane_add(size=200, location=(0,0,0))
-bpy.context.object.name="Studio ground"; bpy.context.object.data.materials.append(floor)
-make_character("FATHER",-.72,3.35,blue,False)
-make_character("SON",.72,2.35,red,True)
-
-def aim(obj, point): obj.rotation_euler=(Vector(point)-obj.location).to_track_quat("-Z","Y").to_euler()
-bpy.ops.object.light_add(type="AREA",location=(-4,-5,7)); key=bpy.context.object
-key.data.energy=1200; key.data.shape="DISK"; key.data.size=5; key.data.color=(1,.72,.52); aim(key,(0,0,1.7))
-bpy.ops.object.light_add(type="AREA",location=(4,1,5)); rim=bpy.context.object
-rim.data.energy=950; rim.data.size=4; rim.data.color=(.28,.48,1); aim(rim,(0,0,1.8))
-bpy.ops.object.light_add(type="AREA",location=(0,-4,2.2)); fill=bpy.context.object
-fill.data.energy=220; fill.data.size=3; fill.data.color=(1,.85,.72); aim(fill,(0,0,2))
-bpy.ops.object.camera_add(location=(4.6,-10.8,4.0)); cam=bpy.context.object
-aim(cam,(0,0,1.75)); cam.data.lens=55; scene.camera=cam
-scene.view_settings.view_transform="AgX"
-scene.render.filepath="/tmp/historyforge_father_son_preview.png"
-bpy.ops.wm.save_as_mainfile(filepath="/tmp/historyforge_father_son_characters.blend")
-bpy.ops.render.render(write_still=True)
-print("HISTORYFORGE_FATHER_SON_CHARACTER_PREVIEW_OK")
+s=bpy.context.scene; s.render.engine="BLENDER_EEVEE"; s.eevee.taa_render_samples=64
+s.render.resolution_x=720; s.render.resolution_y=1280; s.render.resolution_percentage=100
+s.render.image_settings.file_format="PNG"; s.world.color=(.008,.014,.032); s.view_settings.view_transform="AgX"
+def mat(n,c,r=.5,metal=0):
+ m=bpy.data.materials.new(n); m.diffuse_color=(*c,1); m.use_nodes=True
+ p=m.node_tree.nodes.get("Principled BSDF"); p.inputs["Base Color"].default_value=(*c,1); p.inputs["Roughness"].default_value=r; p.inputs["Metallic"].default_value=metal; return m
+skin=mat("Warm peach skin",(.72,.43,.31)); hi=mat("Skin highlights",(.9,.64,.49))
+hair=mat("Espresso hair",(.035,.02,.016),.34); hair2=mat("Hair strands",(.12,.065,.04))
+white=mat("Eye ivory",(.97,.94,.86),.22); iris=mat("Brown iris",(.22,.09,.035),.22); pupil=mat("Pupils",(.005,.004,.004),.1)
+black=mat("Glasses black",(.008,.01,.016),.2,.1); blue=mat("Father blue shirt",(.035,.19,.52))
+blue2=mat("Shirt seams",(.13,.36,.7)); red=mat("Son red hoodie",(.68,.035,.065)); red2=mat("Hoodie shadow",(.3,.018,.035))
+pants=mat("Charcoal trousers",(.035,.045,.07)); shoe=mat("Sneakers",(.025,.03,.045)); sole=mat("Sneaker soles",(.85,.86,.83))
+wall=mat("Night teal wall",(.018,.045,.075)); wood=mat("Walnut wood",(.16,.075,.04)); book=mat("Books",(.09,.2,.34))
+window=mat("Night window",(.01,.03,.08)); rug=mat("Muted blue rug",(.035,.09,.14)); paper=mat("Letter paper",(.92,.86,.69)); gold=mat("Lamp glow",(1,.5,.16))
+def uv(n,p,sc,m):
+ bpy.ops.mesh.primitive_uv_sphere_add(segments=40,ring_count=28,location=p); o=bpy.context.object; o.name=n; o.scale=sc; o.data.materials.append(m)
+ for f in o.data.polygons:f.use_smooth=True
+ return o
+def box(n,p,d,m,b=.08):
+ bpy.ops.mesh.primitive_cube_add(size=1,location=p); o=bpy.context.object; o.name=n; o.dimensions=d; bpy.ops.object.transform_apply(location=False,rotation=False,scale=True); o.data.materials.append(m)
+ if b: q=o.modifiers.new("Soft rounded edges","BEVEL"); q.width=b; q.segments=5; o.modifiers.new("Weighted normals","WEIGHTED_NORMAL")
+ return o
+def rod(n,a,b,r,m):
+ a,b=Vector(a),Vector(b); d=b-a; bpy.ops.mesh.primitive_cylinder_add(vertices=32,radius=r,depth=d.length,location=(a+b)/2); o=bpy.context.object; o.name=n; o.rotation_euler=d.to_track_quat("Z","Y").to_euler(); o.data.materials.append(m)
+ for f in o.data.polygons:f.use_smooth=True
+ q=o.modifiers.new("Rounded ends","BEVEL"); q.width=min(r*.4,.04); q.segments=3; return o
+def aim(o,p): o.rotation_euler=(Vector(p)-o.location).to_track_quat("-Z","Y").to_euler()
+def character(tag,x,k,cloth,child=False):
+ def P(v):return (x+v[0]*k,v[1]*k,v[2]*k)
+ hz=2.68 if child else 2.82
+ # legs, shoes and torso
+ for side in (-1,1):
+  xx=side*.22
+  rod(tag+" thigh",P((xx,0,1.25)),P((xx,-.01,.68)),.15*k,pants); rod(tag+" shin",P((xx,-.01,.68)),P((xx,-.01,.2)),.125*k,pants)
+  box(tag+" sneaker",P((xx,-.15,.12)),(.32*k,.47*k,.18*k),shoe,.07*k); box(tag+" sole",P((xx,-.16,.045)),(.33*k,.48*k,.06*k),sole,.02*k)
+ uv(tag+" torso",P((0,0,1.83)),(.49*k,.31*k,.66*k),cloth)
+ uv(tag+" shoulders",P((0,0,2.18)),(.56*k,.30*k,.25*k),cloth)
+ uv(tag+" neck",P((0,0,2.43)),(.18*k,.17*k,.2*k),skin)
+ if child:
+  uv(tag+" hood",P((0,.18,2.65)),(.49*k,.25*k,.47*k),red2)
+  uv(tag+" hood rim",P((0,-.25,2.61)),(.4*k,.06*k,.31*k),red)
+  box(tag+" hoodie pocket",P((0,-.3,1.63)),(.47*k,.05*k,.25*k),red2,.07*k)
+  for a in (-1,1):rod(tag+" drawstring",P((a*.07,-.32,2.27)),P((a*.08,-.32,1.98)),.012*k,sole)
+ else:
+  box(tag+" shirt placket",P((0,-.30,1.9)),(.045*k,.025*k,.64*k),blue2,.01)
+  for a in (-1,1):uv(tag+" collar",P((a*.1,-.29,2.35)),(.13*k,.045*k,.1*k),blue2)
+ for a in (-1,1):
+  sh=P((a*.43,0,2.2)); el=P((a*.6,-.07,1.82)); wr=P((a*.57,-.16,1.48))
+  uv(tag+" sleeve",sh,(.2*k,.22*k,.22*k),cloth); rod(tag+" upper arm",sh,el,.14*k,cloth); rod(tag+" forearm",el,wr,.105*k,cloth); uv(tag+" hand",P((a*.57,-.17,1.39)),(.13*k,.12*k,.16*k),skin)
+ # large head, cheeks, expressive eyes
+ uv(tag+" head",P((0,-.02,hz)),((.52 if child else .55)*k,.43*k,.55*k),skin)
+ for a in (-1,1):
+  uv(tag+" cheek",P((a*.29,-.34,hz-.17)),(.18*k,.12*k,.15*k),hi)
+  ex=a*.19
+  uv(tag+" eye socket",P((ex,-.40,hz+.075)),(.145*k,.06*k,.17*k),hi)
+  uv(tag+" eye white",P((ex,-.45,hz+.075)),(.115*k,.05*k,.135*k),white)
+  uv(tag+" iris",P((ex+.01,-.495,hz+.065)),(.06*k,.027*k,.078*k),iris)
+  uv(tag+" pupil",P((ex+.015,-.516,hz+.065)),(.032*k,.015*k,.05*k),pupil)
+  uv(tag+" eye glint",P((ex-.008,-.533,hz+.105)),(.018*k,.008*k,.022*k),white)
+  rod(tag+" eyebrow",P((ex-.1,-.45,hz+.27)),P((ex+.09,-.45,hz+.30)),.03*k,hair)
+ uv(tag+" nose",P((0,-.49,hz-.1)),(.08*k,.08*k,.1*k),hi)
+ # smile curve
+ c=bpy.data.curves.new(tag+" smile","CURVE"); c.dimensions="3D"; c.bevel_depth=.013*k; c.bevel_resolution=4; sp=c.splines.new("BEZIER"); sp.bezier_points.add(2)
+ for bp,co in zip(sp.bezier_points,[P((-.12,-.47,hz-.26)),P((0,-.49,hz-.29)),P((.12,-.47,hz-.26))]):bp.co=co;bp.handle_left_type="AUTO";bp.handle_right_type="AUTO"
+ o=bpy.data.objects.new(tag+" smile",c); bpy.context.collection.objects.link(o); o.data.materials.append(hair)
+ # sculpted hair cap and distinct locks
+ uv(tag+" hair cap",P((0,.005,hz+.38)),(.55*k,.44*k,.27*k),hair)
+ for i in range(12):
+  random.seed(i+(20 if child else 40)); xx=random.uniform(-.42,.42); yy=random.uniform(-.2,.2)
+  t=uv(tag+" hair lock",P((xx,yy,hz+.49+random.uniform(-.02,.08))),(random.uniform(.1,.17)*k,.13*k,random.uniform(.1,.16)*k),hair if i%3 else hair2); t.rotation_euler[1]=random.uniform(-.5,.5)
+ if not child:
+  # chunky rectangular glasses frames + lenses and bridge
+  for a in (-1,1):
+   xx=a*.19; box(tag+" glasses frame",P((xx,-.51,hz+.08)),(.31*k,.055*k,.26*k),black,.045*k)
+   box(tag+" glasses lens",P((xx,-.545,hz+.08)),(.235*k,.018*k,.19*k),white,.03*k)
+   uv(tag+" visible eye",P((xx,-.56,hz+.075)),(.09*k,.02*k,.115*k),white)
+   uv(tag+" visible iris",P((xx+.01,-.58,hz+.065)),(.045*k,.012*k,.06*k),iris)
+   uv(tag+" visible pupil",P((xx+.014,-.594,hz+.065)),(.023*k,.008*k,.04*k),pupil)
+  box(tag+" glasses bridge",P((0,-.565,hz+.08)),(.1*k,.035*k,.045*k),black,.015*k)
+# cozy room with night window, bookshelf, books, lamp, plant, poster
+box("Back wall",(0,2,4),(12,.25,8),wall,.04); box("Floor",(0,0,-.12),(12,8,.24),wood,.04)
+box("Window frame",(-2.8,1.82,3.45),(2.7,.12,2.2),wood,.07); box("Night glass",(-2.8,1.74,3.45),(2.48,.05,1.98),window,.02)
+for xx in (-3.6,-2.8,-2.0):box("Window mullion",(xx,1.68,3.45),(.035,.06,1.95),blue2,.01)
+box("Window bar",(-2.8,1.67,3.45),(2.45,.06,.035),blue2,.01)
+box("Bookshelf",(2.95,1.55,2),(2.1,.48,3.8),wood,.06)
+for z in (.55,1.45,2.35,3.25):
+ box("Shelf",(2.95,1.22,z),(2,.55,.1),wood,.02)
+ for j in range(6):box("Book",(2.2+j*.29,1.17,z+.27),(.2,.25,.48+(j%3)*.08),book if j%2 else red2,.015)
+box("Rocket poster frame",(.2,1.78,3.35),(1.15,.1,1.25),wood,.03); box("Rocket poster",(.2,1.71,3.35),(1.02,.035,1.12),book,.02)
+uv("Poster moon",(.45,1.66,3.65),(.12,.025,.12),gold)
+rod("Rocket body",(.05,1.64,3.1),(.05,1.64,3.48),.07,sole); uv("Rocket tip",(.05,1.64,3.51),(.07,.04,.09),red)
+box("Side table",(-4.1,.55,.55),(1.25,.85,.14),wood,.05); uv("Lamp base",(-4.1,.48,.68),(.22,.2,.07),black); rod("Lamp stem",(-4.1,.48,.7),(-4.1,.48,1.35),.035,black); uv("Lamp shade",(-4.1,.48,1.42),(.32,.28,.22),gold)
+box("Plant pot",(4.35,.8,.48),(.48,.48,.55),red2,.07)
+leaf=mat("Leaf green",(.08,.24,.15),.8)
+for i in range(7):
+ a=i*math.tau/7; p=(4.35+math.cos(a)*.34,.8,1.25+math.sin(a)*.12); rod("Plant stem",(4.35,.8,.7),p,.025,leaf); uv("Plant leaf",p,(.1,.18,.23),leaf)
+box("Area rug",(0,-.3,.015),(5.4,3.2,.04),rug,.18); box("Unsent letter",(0,-1.25,.12),(.72,.55,.025),paper,.015)
+character("FATHER",-.78,1.12,blue,False); character("SON",.85,.86,red,True)
+def area(n,loc,target,power,color,size):
+ bpy.ops.object.light_add(type="AREA",location=loc); o=bpy.context.object; o.name=n; o.data.energy=power; o.data.color=color; o.data.shape="DISK"; o.data.size=size; aim(o,target)
+area("Warm key",(-4.5,-5.5,7),(0,0,2),1450,(1,.69,.48),5); area("Cool moon fill",(-2,1,5),(0,0,2),1100,(.28,.48,1),4); area("Soft front fill",(4,-4,4),(0,0,2),650,(.75,.84,1),4); area("Warm rim",(3,2,5),(0,0,2),900,(1,.43,.2),3)
+bpy.ops.object.light_add(type="POINT",location=(-4.1,.15,1.55)); bpy.context.object.data.energy=95; bpy.context.object.data.color=(1,.48,.18); bpy.context.object.data.shadow_soft_size=.7
+bpy.ops.object.camera_add(location=(5.2,-13.8,5.1)); cam=bpy.context.object; aim(cam,(0,.25,2.05)); cam.data.lens=52; s.camera=cam
+s.render.filepath="/tmp/historyforge_father_son_preview.png"; bpy.ops.wm.save_as_mainfile(filepath="/tmp/historyforge_father_son_characters.blend"); bpy.ops.render.render(write_still=True)
+print("HISTORYFORGE_REFERENCE_LED_CGI_PREVIEW_OK")
