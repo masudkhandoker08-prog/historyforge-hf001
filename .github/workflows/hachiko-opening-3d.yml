@@ -1,0 +1,36 @@
+name: Render Hachiko 3D Opening Test
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/build_hachiko_opening.py"
+      - ".github/workflows/hachiko-opening-3d.yml"
+permissions:
+  contents: read
+jobs:
+  render-hachiko:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender libegl1 libgl1
+      - name: Render real Blender 3D scene
+        run: |
+          blender --version
+          blender --background --factory-startup --python scripts/build_hachiko_opening.py
+          test -s /tmp/hachiko_opening.mp4
+          test -s /tmp/hachiko_preview.png
+          test -s /tmp/hachiko_opening.blend
+      - name: Upload editable scene, preview and animation
+        uses: actions/upload-artifact@v4
+        with:
+          name: Hachiko-3D-Opening-Animation-Test
+          path: |
+            /tmp/hachiko_opening.mp4
+            /tmp/hachiko_preview.png
+            /tmp/hachiko_opening.blend
+          if-no-files-found: error
+          retention-days: 7
