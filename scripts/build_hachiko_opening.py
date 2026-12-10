@@ -5,8 +5,9 @@ from mathutils import Vector
 bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
 s=bpy.context.scene
 s.render.engine="BLENDER_EEVEE"
-s.render.resolution_x=540; s.render.resolution_y=960; s.render.resolution_percentage=100
-s.render.fps=30; s.frame_start=1; s.frame_end=180
+s.render.resolution_x=270; s.render.resolution_y=480; s.render.resolution_percentage=100
+s.eevee.taa_render_samples=8
+s.render.fps=15; s.frame_start=1; s.frame_end=60
 s.render.image_settings.file_format="PNG"
 s.render.image_settings.color_mode="RGBA"
 s.view_settings.view_transform="AgX"
@@ -127,6 +128,6 @@ for fr,loc in [(1,(3.6,-8.8,3.2)),(180,(2.9,-7.7,2.8))]:
 s.render.image_settings.color_mode="RGB"
 bpy.ops.wm.save_as_mainfile(filepath="/tmp/hachiko_opening.blend")
 # Render a representative frame and a PNG image sequence; encode MP4 in CI with FFmpeg.
-s.frame_set(60); s.render.image_settings.file_format="PNG"; s.render.filepath="/tmp/hachiko_preview.png"; bpy.ops.render.render(write_still=True)
+s.frame_set(20); s.render.image_settings.file_format="PNG"; s.render.filepath="/tmp/hachiko_preview.png"; bpy.ops.render.render(write_still=True)
 s.render.filepath="/tmp/hachiko_frames/frame_"; bpy.ops.render.render(animation=True)
 print("HACHIKO_OPENING_3D_FRAMES_OK")
