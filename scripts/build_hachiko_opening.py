@@ -113,11 +113,8 @@ for upper,lower,paw,x,y,front,side in legs:
 # Gentle tail motion
 for fr,angle in [(1,-.1),(25,.22),(50,-.15),(75,.18),(100,0),(180,0)]:
  s.frame_set(fr); tail.rotation_euler[1]=angle; tail.keyframe_insert(data_path="rotation_euler",frame=fr)
-# Smooth interpolation
-for ob in [root,head,tail]+[v for leg in legs for v in leg[:2]]:
- if ob.animation_data and ob.animation_data.action:
-  for fc in ob.animation_data.action.fcurves:
-   for kp in fc.keyframe_points: kp.interpolation="BEZIER"
+# Blender 5.x uses layered Actions; keyframes default to Bezier interpolation.
+# Avoid legacy Action.fcurves access for compatibility across Blender versions.
 # Cinematic dawn lighting
 def aim(o,p): o.rotation_euler=(Vector(p)-o.location).to_track_quat("-Z","Y").to_euler()
 bpy.ops.object.light_add(type="AREA",location=(-4,-5,7)); keylight=bpy.context.object; keylight.data.energy=1500; keylight.data.shape="DISK"; keylight.data.size=5; keylight.data.color=(1,.62,.38); aim(keylight,(0,0,1))
