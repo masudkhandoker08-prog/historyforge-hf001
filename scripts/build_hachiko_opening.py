@@ -4,7 +4,7 @@ from mathutils import Vector
 # Real Blender meshes, materials, lights, camera and keyframed movement.
 bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
 s=bpy.context.scene
-s.render.engine="BLENDER_EEVEE_NEXT" if hasattr(bpy.app, "version") and bpy.app.version >= (4,2,0) else "BLENDER_EEVEE"
+s.render.engine="BLENDER_EEVEE"
 s.render.resolution_x=540; s.render.resolution_y=960; s.render.resolution_percentage=100
 s.render.fps=30; s.frame_start=1; s.frame_end=180
 s.render.image_settings.file_format="PNG"
