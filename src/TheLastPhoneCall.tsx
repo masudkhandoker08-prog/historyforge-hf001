@@ -5,25 +5,25 @@ const C = {ink:'#101827', cream:'#FFF0D8', blue:'#78C9F2', gold:'#F4BD70', muted
 const clamp = {extrapolateLeft:'clamp' as const, extrapolateRight:'clamp' as const};
 
 const Character: React.FC<{x:number;y:number;scale?:number;father?:boolean;pose?:'stand'|'sit'|'sad';phone?:boolean}> = ({x,y,scale=1,father=false,pose='stand',phone=false}) => {
-  const shirt = father ? '#416B91' : '#D58B55';
-  const hair = father ? '#3B302D' : '#6C4936';
-  return <g transform={`translate(${x} ${y}) scale(${scale})`} strokeLinejoin="round">
-    <ellipse cx="0" cy="248" rx="92" ry="22" fill="#050A12" opacity=".42"/>
+  const line = father ? '#A9D8F2' : '#F1C48D';
+  const accent = father ? '#5CB8E8' : '#F2A45D';
+  return <g transform={`translate(${x} ${y}) scale(${scale})`} strokeLinecap="round" strokeLinejoin="round">
+    <ellipse cx="0" cy="248" rx="70" ry="15" fill="#050A12" opacity=".35"/>
+    {/* Simple, readable stickman: round blank head and expressive line-art body */}
+    <circle cx="0" cy="30" r="43" fill="#F4C9A2" stroke={line} strokeWidth="9"/>
+    <path d={father ? "M-38 5 Q-28 -30 8 -18 Q34 -17 40 7" : "M-38 8 Q-30 -27 5 -20 Q34 -18 40 8"} fill="none" stroke={accent} strokeWidth="10" strokeLinecap="round"/>
     {pose==='sit' ? <>
-      <path d="M-48 102 Q-75 165 -54 205 L75 205 Q88 150 45 98Z" fill="#1B2B40" stroke="#0A1422" strokeWidth="14"/>
-      <path d="M-40 194 L-55 245 M52 194 L70 245" stroke="#26384E" strokeWidth="25" strokeLinecap="round"/>
+      <path d="M0 76 L0 160" stroke={line} strokeWidth="15"/>
+      <path d="M0 98 L-54 143 L-76 187 M0 98 L53 142 L77 185" fill="none" stroke={line} strokeWidth="13"/>
+      <path d="M0 160 L-48 194 L-75 235 M0 160 L50 194 L78 235" fill="none" stroke={line} strokeWidth="15"/>
     </> : <>
-      <path d="M-32 90 Q-82 118 -62 196 L-34 204 L0 143 L34 204 L64 194 Q82 120 32 90Z" fill={shirt} stroke="#17263A" strokeWidth="15"/>
-      <path d="M-26 184 L-38 244 M27 184 L40 244" stroke="#25344A" strokeWidth="25" strokeLinecap="round"/>
-      <path d="M-52 250 L-18 250 M25 250 L58 250" stroke="#111C2B" strokeWidth="22" strokeLinecap="round"/>
+      <path d="M0 76 L0 174" stroke={line} strokeWidth="17"/>
+      <path d="M0 99 L-48 145 L-62 188 M0 99 L47 142 L62 183" fill="none" stroke={line} strokeWidth="14"/>
+      <path d="M0 174 L-35 224 L-43 247 M0 174 L36 224 L44 247" fill="none" stroke={line} strokeWidth="16"/>
+      <path d="M-56 252 H-28 M29 252 H58" stroke={accent} strokeWidth="13"/>
     </>}
-    <path d="M-28 88 L-42 132 L-15 145 L0 112 L18 145 L44 132 L28 88" fill={shirt} stroke="#17263A" strokeWidth="10"/>
-    <ellipse cx="0" cy="38" rx="53" ry="62" fill="#F4C9A2" stroke="#A86F53" strokeWidth="8"/>
-    <ellipse cx="-17" cy="45" rx="5" ry="7" fill="#263044"/><ellipse cx="18" cy="45" rx="5" ry="7" fill="#263044"/>
-    <path d="M-14 70 Q0 80 15 69" fill="none" stroke="#9A5B4D" strokeWidth="5" strokeLinecap="round"/>
-    <path d={father ? "M-51 27 Q-53 -31 -5 -31 Q42 -43 53 15 Q28 -3 10 -9 Q-14 16 -51 27Z" : "M-53 25 Q-63 -38 -7 -32 Q39 -39 53 14 Q28 0 7 -13 Q-15 13 -53 25Z"} fill={hair}/>
-    <path d="M-43 17 Q-17 -16 12 -18" fill="none" stroke="#FFFFFF" strokeWidth="7" opacity=".14" strokeLinecap="round"/>
-    {phone && <g transform="translate(70 125) rotate(-12)">
+    {father && <path d="M-10 88 L0 115 L10 88" fill="none" stroke={accent} strokeWidth="7"/>}
+    {phone && <g transform="translate(72 139) rotate(-12)">
       <rect x="-12" y="-40" width="30" height="58" rx="7" fill="#0C1726" stroke="#8ED8FF" strokeWidth="5"/>
       <rect x="-7" y="-33" width="20" height="43" rx="3" fill="#6CC9F1"/>
       <circle cx="3" cy="13" r="2.5" fill="#DDF7FF"/>
