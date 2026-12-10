@@ -1,4 +1,5 @@
 import asyncio
+import os
 import edge_tts
 
 TEXT = """Every night, a little boy called his dad.
@@ -19,6 +20,7 @@ Some calls can wait. Some moments cannot.
 Call the people you love... before they stop calling."""
 
 async def main():
+    os.makedirs('public', exist_ok=True)
     communicate = edge_tts.Communicate(TEXT, "en-US-GuyNeural", rate="-4%", volume="+0%")
     await communicate.save("public/last-phone-call-voiceover.mp3")
 
