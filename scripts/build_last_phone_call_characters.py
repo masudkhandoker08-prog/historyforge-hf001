@@ -147,11 +147,8 @@ for obj in (father_root,son_root):
 # Save the editable animated Blender scene and render a short MP4 motion test.
 s.render.image_settings.file_format="PNG"
 s.render.filepath="/tmp/historyforge_father_son_motion_"
+s.render.image_settings.file_format="PNG"
 s.render.image_settings.color_mode="RGBA"
-s.render.ffmpeg.format="MPEG4"; s.render.ffmpeg.codec="H264"; s.render.ffmpeg.constant_rate_factor="MEDIUM"; s.render.ffmpeg.ffmpeg_preset="GOOD"
-s.render.filepath="/tmp/historyforge_last_phone_call_motion_test.mp4"
-s.render.image_settings.file_format="FFMPEG"
-s.render.image_settings.color_mode="RGB"
 bpy.ops.wm.save_as_mainfile(filepath="/tmp/historyforge_last_phone_call_motion_test.blend")
 bpy.ops.render.render(animation=True)
 print("HISTORYFORGE_3D_MOTION_TEST_OK")
