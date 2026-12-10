@@ -134,10 +134,16 @@ for frame,fb,fr,sb,sr in [
  son_root.location.z=sb; son_root.rotation_euler[1]=sr
  father_root.keyframe_insert(data_path="location",frame=frame); father_root.keyframe_insert(data_path="rotation_euler",frame=frame)
  son_root.keyframe_insert(data_path="location",frame=frame); son_root.keyframe_insert(data_path="rotation_euler",frame=frame)
+# Blender 4/5 compatible interpolation: access legacy F-curves when available.
 for obj in (father_root,son_root):
  if obj.animation_data and obj.animation_data.action:
-  for fc in obj.animation_data.action.fcurves:
-   for kp in fc.keyframe_points: kp.interpolation="BEZIER"
+  action=obj.animation_data.action
+  if hasattr(action,"fcurves"):
+   for fc in action.fcurves:
+    for kp in fc.keyframe_points: kp.interpolation="BEZIER"
+  else:
+   # Blender 5 layered actions already interpolate inserted keyframes smoothly by default.
+   pass
 # Save the editable animated Blender scene and render a short MP4 motion test.
 s.render.image_settings.file_format="PNG"
 s.render.filepath="/tmp/historyforge_father_son_motion_"
