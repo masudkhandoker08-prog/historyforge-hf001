@@ -20,12 +20,13 @@ jobs:
       - name: Install Blender runtime
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender libegl1 libgl1
+          sudo apt-get install -y blender ffmpeg libegl1 libgl1
       - name: Verify Blender
         run: blender --version
       - name: Build 3D father-son models and render animated motion test
         run: |
           blender --background --factory-startup --python scripts/build_last_phone_call_characters.py
+          ffmpeg -y -framerate 30 -i /tmp/historyforge_father_son_motion_%04d.png -c:v libx264 -pix_fmt yuv420p -movflags +faststart /tmp/historyforge_last_phone_call_motion_test.mp4
           test -s /tmp/historyforge_last_phone_call_motion_test.mp4
           test -s /tmp/historyforge_last_phone_call_motion_test.blend
       - name: Upload editable Blender scene and 3D motion-test video
