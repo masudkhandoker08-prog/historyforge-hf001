@@ -27,7 +27,7 @@ jobs:
         with:
           node-version: 20
       - name: Install dependencies
-        run: npm ci
+        run: npm install --no-audit --no-fund
       - name: Render vertical 2D animation
         run: npm run render:phonecall -- --codec=h264 --crf=18 --concurrency=2
       - name: Upload MP4
