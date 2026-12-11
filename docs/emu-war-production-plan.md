@@ -41,4 +41,4 @@ Before final export, download each asset, confirm its current license/attributio
 
 ## Automation trigger
 
-- Voiceover import workflow has been enabled for automatic execution when this plan is updated.
+- Voiceover import workflow has been enabled for automatic execution when this plan is updated. Download command corrected after the first run failed on the obsolete gdown --id option.
