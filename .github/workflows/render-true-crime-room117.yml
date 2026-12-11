@@ -55,7 +55,7 @@ jobs:
             echo "Fetching Pexels stock photo $id"
             curl --fail --location --retry 3 --retry-all-errors --max-time 180 \
               --user-agent "Mozilla/5.0 (compatible; HistoryForgeVideo/1.0)" \
-              "https://www.pexels.com/download/photo/$id/" --output "public/stock/$name"
+              "https://images.pexels.com/photos/$id/pexels-photo-$id.jpeg?auto=compress&cs=tinysrgb&w=1920" --output "public/stock/$name"
             test -s "public/stock/$name"
             test "$(stat -c%s "public/stock/$name")" -gt 50000
             ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=s=x:p=0 "public/stock/$name"
