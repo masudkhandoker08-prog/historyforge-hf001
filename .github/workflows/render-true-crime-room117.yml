@@ -1,0 +1,86 @@
+name: Render True Crime Room 117
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/TrueCrimeRoom117.tsx"
+      - "src/trueCrimeWords.ts"
+      - "src/Root.tsx"
+      - ".github/workflows/render-true-crime-room117.yml"
+      - "public/audio/true-crime-voiceover.wav"
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies and media tools
+        run: |
+          npm install
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg python3-pip
+      - name: Download free Pexels stock footage
+        run: |
+          set -euo pipefail
+          mkdir -p public/stock public/audio
+          fetch_clip() {
+            id="$1"; name="$2"
+            echo "Fetching Pexels stock clip $id"
+            curl --fail --location --retry 3 --retry-all-errors --max-time 240 \
+              --user-agent "Mozilla/5.0 (compatible; HistoryForgeVideo/1.0)" \
+              "https://www.pexels.com/download/video/$id/" --output "public/stock/$name"
+            test -s "public/stock/$name"
+            ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "public/stock/$name"
+          }
+          fetch_clip 15201618 hotel-corridor.mp4
+          fetch_clip 10482446 forensic-night.mp4
+          fetch_clip 10482315 police-investigation.mp4
+          fetch_clip 10482310 crime-evidence.mp4
+          fetch_clip 10482308 police-evidence-close.mp4
+          fetch_clip 10480746 suburban-night.mp4
+          fetch_clip 10480734 night-reporter.mp4
+      - name: Verify voiceover and generate word-level timestamps
+        run: |
+          python -m pip install --user faster-whisper
+          python - <<'PY'
+          import wave, json
+          with wave.open("public/audio/true-crime-voiceover.wav", "rb") as w:
+              duration = w.getnframes() / w.getframerate()
+          print(f"Voiceover duration: {duration:.2f}s")
+          assert abs(duration - 74.62) < 0.15, duration
+          from faster_whisper import WhisperModel
+          model = WhisperModel("tiny.en", device="cpu", compute_type="int8")
+          segments, info = model.transcribe("public/audio/true-crime-voiceover.wav", word_timestamps=True, vad_filter=False)
+          words = []
+          for segment in segments:
+              for word in segment.words or []:
+                  token = word.word.strip()
+                  if token:
+                      words.append({"text": token, "start": round(max(0, word.start), 3), "end": round(min(duration, word.end), 3)})
+          assert len(words) > 100, f"Too few words transcribed: {len(words)}"
+          with open("src/trueCrimeWords.ts", "w", encoding="utf-8") as f:
+              f.write("export const words = " + json.dumps(words, ensure_ascii=False) + " as const;\\n")
+          print(f"Generated {len(words)} timed words; last word ends at {words[-1]['end']:.2f}s")
+          PY
+      - name: Create subtle original ambient score
+        run: |
+          ffmpeg -y -f lavfi -i "sine=frequency=55:sample_rate=48000:duration=74.62" -f lavfi -i "sine=frequency=82.4:sample_rate=48000:duration=74.62" \
+            -filter_complex "[0:a]lowpass=f=110,volume=0.11[a];[1:a]lowpass=f=140,volume=0.055[b];[a][b]amix=inputs=2,afade=t=in:st=0:d=3,afade=t=out:st=70:d=4,volume=0.55" \
+            -c:a pcm_s16le public/audio/true-crime-ambient.wav
+      - name: Render vertical documentary
+        run: npx remotion render src/index.ts TrueCrimeRoom117 out/Room_117_The_Six_Murders.mp4 --codec=h264 --crf=19 --concurrency=2
+      - name: Upload finished MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: Room-117-True-Crime-Short-Final
+          path: out/Room_117_The_Six_Murders.mp4
+          if-no-files-found: error
+          retention-days: 7
