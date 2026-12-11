@@ -50,6 +50,21 @@ jobs:
           fetch_clip 10482308 police-evidence-close.mp4
           fetch_clip 10480746 suburban-night.mp4
           fetch_clip 10480734 night-reporter.mp4
+          fetch_photo() {
+            id="$1"; name="$2"
+            echo "Fetching Pexels stock photo $id"
+            curl --fail --location --retry 3 --retry-all-errors --max-time 180 \
+              --user-agent "Mozilla/5.0 (compatible; HistoryForgeVideo/1.0)" \
+              "https://www.pexels.com/download/photo/$id/" --output "public/stock/$name"
+            test -s "public/stock/$name"
+            test "$(stat -c%s "public/stock/$name")" -gt 50000
+            ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=s=x:p=0 "public/stock/$name"
+          }
+          fetch_photo 3082719 motel-sign.jpg
+          fetch_photo 10481299 crime-scene-night.jpg
+          fetch_photo 17993799 motel-corridor-still.jpg
+          fetch_photo 10481302 forensic-evidence-still.jpg
+          fetch_photo 8960417 gray-sedan-still.jpg
       - name: Verify voiceover and generate word-level timestamps
         run: |
           python -m pip install --upgrade pip
