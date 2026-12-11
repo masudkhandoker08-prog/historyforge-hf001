@@ -7,10 +7,19 @@ import {SunVanished2D} from './SunVanished2D';
 import {SunVanishedBlueprint} from './SunVanishedBlueprint';
 import {TheLastPhoneCall} from './TheLastPhoneCall';
 import {EmuWar} from './EmuWar';
+import {TrueCrimeRoom117} from './TrueCrimeRoom117';
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="TrueCrimeRoom117"
+        component={TrueCrimeRoom117}
+        durationInFrames={2239}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
       <Composition
         id="EmuWar"
         component={EmuWar}
