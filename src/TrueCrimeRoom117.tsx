@@ -1,27 +1,45 @@
 import React from 'react';
-import {AbsoluteFill, Audio, OffthreadVideo, Sequence, staticFile, useCurrentFrame, interpolate, spring, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, OffthreadVideo, Img, Sequence, staticFile, useCurrentFrame, interpolate, spring, useVideoConfig} from 'remotion';
 import {words} from './trueCrimeWords';
 
-const scenes = [
-  {from:0,duration:210,file:'hotel-corridor.mp4',tag:'ROOM 117'},
-  {from:210,duration:300,file:'suburban-night.mp4',tag:'NEWNAN, GEORGIA • 2020'},
-  {from:510,duration:300,file:'crime-evidence.mp4',tag:'THE INVESTIGATION'},
-  {from:810,duration:270,file:'police-investigation.mp4',tag:'A SECOND LOCATION'},
-  {from:1080,duration:330,file:'hotel-corridor.mp4',tag:'ROOM 117'},
-  {from:1410,duration:300,file:'forensic-night.mp4',tag:'SIX VICTIMS'},
-  {from:1710,duration:300,file:'night-reporter.mp4',tag:'FOLLOWING THE EVIDENCE'},
-  {from:2010,duration:229,file:'police-evidence-close.mp4',tag:'THE CASE • 2023'},
-] as const;
+type SceneDef = {
+  from:number;
+  duration:number;
+  file:string;
+  kind:'video'|'image';
+  tag:string;
+};
 
-const Scene: React.FC<{scene:typeof scenes[number]}> = ({scene}) => {
+const scenes:SceneDef[] = [
+  {from:0,duration:210,file:'hotel-corridor.mp4',kind:'video',tag:'ROOM 117'},
+  {from:210,duration:210,file:'motel-sign.jpg',kind:'image',tag:'NEWNAN, GEORGIA • 2020'},
+  {from:420,duration:240,file:'suburban-night.mp4',kind:'video',tag:'A QUIET CITY'},
+  {from:660,duration:240,file:'crime-scene-night.jpg',kind:'image',tag:'THE FIRST CRIME SCENE'},
+  {from:900,duration:210,file:'police-investigation.mp4',kind:'video',tag:'THE INVESTIGATION'},
+  {from:1110,duration:240,file:'motel-corridor-still.jpg',kind:'image',tag:'ROOM 117'},
+  {from:1350,duration:240,file:'forensic-night.mp4',kind:'video',tag:'SIX VICTIMS'},
+  {from:1590,duration:270,file:'forensic-evidence-still.jpg',kind:'image',tag:'FOLLOWING THE EVIDENCE'},
+  {from:1860,duration:180,file:'night-reporter.mp4',kind:'video',tag:'A CRUCIAL LEAD'},
+  {from:2040,duration:199,file:'gray-sedan-still.jpg',kind:'image',tag:'THE CASE • 2023'},
+];
+
+const SceneMedia:React.FC<{scene:SceneDef; background?:boolean}> = ({scene,background=false}) => {
+  const src=staticFile((scene.kind==='video'?'stock/':'stock/')+scene.file);
+  const style:React.CSSProperties = background
+    ? {width:'100%',height:'100%',objectFit:'cover',objectPosition:'center',filter:'blur(30px) brightness(.38)',transform:'scale(1.16)'}
+    : {width:'100%',height:'100%',objectFit:'contain',objectPosition:'center'};
+  if(scene.kind==='image') return <Img src={src} style={style}/>;
+  return <OffthreadVideo src={src} muted volume={0} style={style}/>;
+};
+
+const Scene: React.FC<{scene:SceneDef}> = ({scene}) => {
   const frame=useCurrentFrame();
-  const fade=interpolate(frame,[0,14,scene.duration-14,scene.duration],[0,1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
-  const zoom=interpolate(frame,[0,scene.duration],[1,1.08]);
-  return <AbsoluteFill style={{backgroundColor:'#080b10',opacity:fade}}>
-    <OffthreadVideo src={staticFile('stock/'+scene.file)} muted startFrom={0}
-      style={{width:'100%',height:'100%',objectFit:'cover',transform:'scale('+zoom+')'}} />
-    <AbsoluteFill style={{background:'linear-gradient(180deg,rgba(3,7,12,.62),transparent 28%,transparent 68%,rgba(3,7,12,.56))'}}/>
-    <div style={{position:'absolute',top:118,left:54,right:54,textAlign:'center',fontFamily:'Arial,sans-serif',color:'#fff',fontWeight:800,fontSize:30,letterSpacing:4,textShadow:'0 2px 12px rgba(0,0,0,.55)'}}>{scene.tag}</div>
+  const fade=interpolate(frame,[0,12,scene.duration-12,scene.duration],[0,1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
+  return <AbsoluteFill style={{backgroundColor:'#080b10',opacity:fade,overflow:'hidden'}}>
+    <AbsoluteFill><SceneMedia scene={scene} background/></AbsoluteFill>
+    <AbsoluteFill><SceneMedia scene={scene}/></AbsoluteFill>
+    <AbsoluteFill style={{background:'linear-gradient(180deg,rgba(3,7,12,.58),transparent 26%,transparent 70%,rgba(3,7,12,.48))'}}/>
+    <div style={{position:'absolute',top:118,left:54,right:54,textAlign:'center',fontFamily:'Arial,sans-serif',color:'#fff',fontWeight:800,fontSize:28,letterSpacing:3.5,textShadow:'0 2px 12px rgba(0,0,0,.55)'}}>{scene.tag}</div>
   </AbsoluteFill>;
 };
 
