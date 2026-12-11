@@ -86,14 +86,23 @@ jobs:
                       words.append({"text": token, "start": round(max(0, word.start), 3), "end": round(min(duration, word.end), 3)})
           assert len(words) > 100, f"Too few words transcribed: {len(words)}"
           with open("src/trueCrimeWords.ts", "w", encoding="utf-8") as f:
-              f.write("export const words = " + json.dumps(words, ensure_ascii=False) + " as const;\n")
+              f.write("export const words = " + json.dumps(words, ensure_ascii=False) + " as const;\\n")
           print(f"Generated {len(words)} timed words; last word ends at {words[-1]['end']:.2f}s")
           PY
-      - name: Create subtle original ambient score
+      - name: Create original cinematic score and restrained SFX
         run: |
-          ffmpeg -y -f lavfi -i "sine=frequency=55:sample_rate=48000:duration=74.62" -f lavfi -i "sine=frequency=82.4:sample_rate=48000:duration=74.62" \
-            -filter_complex "[0:a]lowpass=f=110,volume=0.11[a];[1:a]lowpass=f=140,volume=0.055[b];[a][b]amix=inputs=2,afade=t=in:st=0:d=3,afade=t=out:st=70:d=4,volume=0.55" \
+          set -euo pipefail
+          ffmpeg -y -f lavfi -i "aevalsrc=0.090*sin(2*PI*55*t)+0.050*sin(2*PI*82.41*t)+0.042*sin(2*PI*110*t)+0.026*sin(2*PI*164.81*t)+0.018*sin(2*PI*220*t):s=48000:d=74.62" \
+            -af "lowpass=f=520,tremolo=f=0.075:d=0.22,aecho=0.8:0.55:70|130:0.22|0.12,afade=t=in:st=0:d=3,afade=t=out:st=69:d=5,volume=1.35" \
             -c:a pcm_s16le public/audio/true-crime-ambient.wav
+          ffmpeg -y \
+            -f lavfi -i "sine=frequency=58:sample_rate=48000:duration=74.62" \
+            -f lavfi -i "sine=frequency=880:sample_rate=48000:duration=74.62" \
+            -f lavfi -i "anoisesrc=color=pink:sample_rate=48000:duration=74.62" \
+            -filter_complex "[0:a]lowpass=f=130,volume='if(between(t,33.5,34.35),0.38*exp(-5*(t-33.5)),if(between(t,58.2,59.1),0.30*exp(-4*(t-58.2)),0))'[low];[1:a]lowpass=f=2200,volume='if(between(t,7.4,8.4),0.10*exp(-2*(t-7.4)),if(between(t,48.5,49.4),0.12*exp(-2*(t-48.5)),if(between(t,61.0,61.8),0.16*exp(-3*(t-61.0)),0)))'[high];[2:a]highpass=f=450,lowpass=f=2400,volume='if(between(t,27.5,28.6),0.075*exp(-1.6*(t-27.5)),if(between(t,48.0,49.0),0.06*exp(-2*(t-48.0)),0))'[noise];[low][high][noise]amix=inputs=3:normalize=0,afade=t=in:st=0:d=0.2,afade=t=out:st=73.8:d=0.8" \
+            -c:a pcm_s16le public/audio/true-crime-sfx.wav
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 public/audio/true-crime-ambient.wav
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 public/audio/true-crime-sfx.wav
       - name: Render vertical documentary
         run: npx remotion render src/index.ts TrueCrimeRoom117 out/Room_117_The_Six_Murders.mp4 --codec=h264 --crf=19 --concurrency=2
       - name: Upload finished MP4
