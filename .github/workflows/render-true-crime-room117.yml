@@ -22,11 +22,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
       - name: Install dependencies and media tools
         run: |
           npm install
           sudo apt-get update
-          sudo apt-get install -y ffmpeg python3-pip
+          sudo apt-get install -y ffmpeg
       - name: Download free Pexels stock footage
         run: |
           set -euo pipefail
@@ -49,7 +52,8 @@ jobs:
           fetch_clip 10480734 night-reporter.mp4
       - name: Verify voiceover and generate word-level timestamps
         run: |
-          python -m pip install --user faster-whisper
+          python -m pip install --upgrade pip
+          python -m pip install "av==14.4.0" "faster-whisper==1.2.1"
           python - <<'PY'
           import wave, json
           with wave.open("public/audio/true-crime-voiceover.wav", "rb") as w:
