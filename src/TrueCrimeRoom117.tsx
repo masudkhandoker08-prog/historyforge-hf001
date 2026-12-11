@@ -37,6 +37,7 @@ const Scene:React.FC<{scene:SceneDef}> = ({scene}) => {
 
 const WordCaption:React.FC=()=>{
   const frame=useCurrentFrame(); const {fps}=useVideoConfig(); const t=frame/fps;
+  if(frame<210) return null; // Keep word captions clear of the map zoom labels.
   const active=words.find((w)=>t>=w.start&&t<w.end);
   if(!active) return null;
   const local=(t-active.start)*fps;
