@@ -92,8 +92,10 @@ jobs:
       - name: Create original cinematic score and restrained SFX
         run: |
           set -euo pipefail
-          ffmpeg -y -f lavfi -i "aevalsrc=0.090*sin(2*PI*55*t)+0.050*sin(2*PI*82.41*t)+0.042*sin(2*PI*110*t)+0.026*sin(2*PI*164.81*t)+0.018*sin(2*PI*220*t):s=48000:d=74.62" \
-            -af "lowpass=f=520,tremolo=f=0.12:d=0.22,aecho=0.8:0.55:70|130:0.22|0.12,afade=t=in:st=0:d=3,afade=t=out:st=69:d=5,volume=1.35" \
+          # Original melodic suspense underscore: evolving minor-key pads, soft piano-like pulses,
+          # and intentional silent gaps so the narration and key reveals remain clear.
+          ffmpeg -y -f lavfi -i "aevalsrc='(if(between(t,0,13)+between(t,18,29)+between(t,34,45)+between(t,49,58)+between(t,61,74),1,0))*(0.060*sin(2*PI*if(lt(mod(t,20),8),73.42,if(lt(mod(t,20),14),65.41,if(lt(mod(t,20),18),58.27,73.42)))*t)+0.035*sin(2*PI*if(lt(mod(t,20),8),110,if(lt(mod(t,20),14),98,if(lt(mod(t,20),18),87.31,110)))*t)+0.025*sin(2*PI*if(lt(mod(t,20),8),146.83,if(lt(mod(t,20),14),130.81,if(lt(mod(t,20),18),116.54,146.83)))*t)+0.018*sin(2*PI*if(lt(mod(t,20),8),174.61,if(lt(mod(t,20),14),155.56,if(lt(mod(t,20),18),138.59,174.61)))*t)+0.018*sin(2*PI*220*t)*pow(max(0,sin(2*PI*0.25*t)),8)):s=48000:d=74.62" \
+            -af "lowpass=f=900,tremolo=f=0.08:d=0.10,aecho=0.8:0.28:90|170:0.18|0.08,afade=t=in:st=0:d=2,afade=t=out:st=70:d=4,volume=1.8" \
             -c:a pcm_s16le public/audio/true-crime-ambient.wav
           ffmpeg -y \
             -f lavfi -i "sine=frequency=58:sample_rate=48000:duration=74.62" \
