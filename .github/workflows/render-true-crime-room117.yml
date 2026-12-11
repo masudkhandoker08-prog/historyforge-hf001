@@ -93,7 +93,7 @@ jobs:
         run: |
           set -euo pipefail
           ffmpeg -y -f lavfi -i "aevalsrc=0.090*sin(2*PI*55*t)+0.050*sin(2*PI*82.41*t)+0.042*sin(2*PI*110*t)+0.026*sin(2*PI*164.81*t)+0.018*sin(2*PI*220*t):s=48000:d=74.62" \
-            -af "lowpass=f=520,tremolo=f=0.075:d=0.22,aecho=0.8:0.55:70|130:0.22|0.12,afade=t=in:st=0:d=3,afade=t=out:st=69:d=5,volume=1.35" \
+            -af "lowpass=f=520,tremolo=f=0.12:d=0.22,aecho=0.8:0.55:70|130:0.22|0.12,afade=t=in:st=0:d=3,afade=t=out:st=69:d=5,volume=1.35" \
             -c:a pcm_s16le public/audio/true-crime-ambient.wav
           ffmpeg -y \
             -f lavfi -i "sine=frequency=58:sample_rate=48000:duration=74.62" \
