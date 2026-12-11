@@ -24,7 +24,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install gdown
           mkdir -p public/audio
-          gdown --id 1xiulTxrD53JPiBzRHhGYo5LYu15L_A-y -O public/audio/emu-war-voiceover.wav
+          gdown "https://drive.google.com/uc?id=1xiulTxrD53JPiBzRHhGYo5LYu15L_A-y" -O public/audio/emu-war-voiceover.wav
           test -s public/audio/emu-war-voiceover.wav
           python - <<'PY'
           import wave
