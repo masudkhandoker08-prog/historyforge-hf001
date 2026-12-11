@@ -24,10 +24,10 @@ const scenes:SceneDef[] = [
 ];
 
 const SceneMedia:React.FC<{scene:SceneDef; background?:boolean}> = ({scene,background=false}) => {
-  const src='/stock/'+scene.file;
+  const src=staticFile('stock/'+scene.file);
   const style:React.CSSProperties = background
-    ? {width:'100%',height:'100%',objectFit:'cover',objectPosition:'center',filter:'blur(30px) brightness(.38)',transform:'scale(1.16)'}
-    : {width:'100%',height:'100%',objectFit:'contain',objectPosition:'center'};
+    ? {width:'100%',height:'100%',objectFit:'cover',objectPosition:'center',filter:'blur(30px) brightness(.38)',transform:'scale(1.08)'}
+    : {width:'100%',height:'100%',objectFit:'contain',objectPosition:'center',maxWidth:'100%',maxHeight:'100%'};
   if(scene.kind==='image') return <Img src={src} style={style}/>;
   return <OffthreadVideo src={src} muted volume={0} style={style}/>;
 };
