@@ -1,6 +1,10 @@
 name: Render Emu War Documentary
 
 on:
+  workflow_run:
+    workflows: ["Import Emu War Voiceover"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
   push:
     branches: [main]
@@ -24,7 +28,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
       - name: Install dependencies
         run: npm install
       - name: Verify narration
