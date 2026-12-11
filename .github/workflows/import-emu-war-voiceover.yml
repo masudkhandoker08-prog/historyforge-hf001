@@ -1,0 +1,44 @@
+name: Import Emu War Voiceover
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-voiceover:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Download voiceover from Google Drive
+        run: |
+          python -m pip install --upgrade pip
+          pip install gdown
+          mkdir -p public/audio
+          gdown --id 1xiulTxrD53JPiBzRHhGYo5LYu15L_A-y -O public/audio/emu-war-voiceover.wav
+          test -s public/audio/emu-war-voiceover.wav
+          python - <<'PY'
+          import wave
+          p = "public/audio/emu-war-voiceover.wav"
+          with wave.open(p, "rb") as w:
+              duration = w.getnframes() / w.getframerate()
+              print(f"Verified WAV duration: {duration:.2f}s")
+              assert abs(duration - 90.02) < 0.1, f"Unexpected duration: {duration}"
+          PY
+
+      - name: Commit voiceover to repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/audio/emu-war-voiceover.wav
+          if git diff --cached --quiet; then
+            echo "Voiceover already exists and is unchanged."
+          else
+            git commit -m "Add Emu War documentary voiceover"
+            git push origin HEAD:main
+          fi
