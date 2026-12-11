@@ -6,10 +6,19 @@ import {HistoryForgeFullScreen} from './HistoryForgeFullScreen';
 import {SunVanished2D} from './SunVanished2D';
 import {SunVanishedBlueprint} from './SunVanishedBlueprint';
 import {TheLastPhoneCall} from './TheLastPhoneCall';
+import {EmuWar} from './EmuWar';
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="EmuWar"
+        component={EmuWar}
+        durationInFrames={2701}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
       <Composition
         id="TheLastPhoneCall"
         component={TheLastPhoneCall}
