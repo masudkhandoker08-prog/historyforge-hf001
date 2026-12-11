@@ -42,3 +42,10 @@ Before final export, download each asset, confirm its current license/attributio
 ## Automation trigger
 
 - Voiceover import workflow has been enabled for automatic execution when this plan is updated. Download command corrected after the first run failed on the obsolete gdown --id option.
+
+
+## Render pipeline
+
+- Dedicated Emu War Remotion composition and render workflow added.
+- The render workflow starts automatically after the voiceover-import workflow completes successfully.
+- Output target: `out/Emu_War_1932.mp4` (1080x1920, H.264, 30 fps).
