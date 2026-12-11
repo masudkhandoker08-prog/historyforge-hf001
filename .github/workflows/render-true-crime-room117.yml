@@ -90,8 +90,7 @@ jobs:
                       words.append({"text": token, "start": round(max(0, word.start), 3), "end": round(min(duration, word.end), 3)})
           assert len(words) > 100, f"Too few words transcribed: {len(words)}"
           with open("src/trueCrimeWords.ts", "w", encoding="utf-8") as f:
-              f.write("export const words = " + json.dumps(words, ensure_ascii=False) + " as const;
-")
+              f.write("export const words = " + json.dumps(words, ensure_ascii=False) + " as const;\\n")
           print(f"Generated {len(words)} timed words; last word ends at {words[-1]['end']:.2f}s")
           PY
       - name: Create original cinematic score and restrained SFX
