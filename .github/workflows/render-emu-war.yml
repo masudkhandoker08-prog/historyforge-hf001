@@ -20,7 +20,7 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -30,6 +30,30 @@ jobs:
           node-version: 20
       - name: Install dependencies
         run: npm install
+      - name: Download free Pexels stock footage
+        run: |
+          set -euo pipefail
+          mkdir -p public/stock
+          fetch_clip() {
+            clip_id="$1"
+            filename="$2"
+            echo "Downloading Pexels clip $clip_id -> $filename"
+            curl --fail --location --retry 3 --retry-all-errors --max-time 240 \
+              --user-agent "Mozilla/5.0 (compatible; HistoryForgeVideo/1.0)" \
+              "https://www.pexels.com/download/video/$clip_id/" \
+              --output "public/stock/$filename"
+            test -s "public/stock/$filename"
+            ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "public/stock/$filename"
+          }
+          fetch_clip 8827406 emu-close.mp4
+          fetch_clip 30820446 outback.mp4
+          fetch_clip 5155586 wheat-aerial.mp4
+          fetch_clip 9467038 soldier-drill.mp4
+          fetch_clip 8605246 machine-gun.mp4
+          fetch_clip 37742556 emu-walking.mp4
+          fetch_clip 17502682 military-vehicle.mp4
+          fetch_clip 4995429 wheat-field.mp4
+          fetch_clip 3842258 emu-final.mp4
       - name: Verify narration
         run: |
           python - <<'PY'
@@ -39,14 +63,12 @@ jobs:
               print(f"Voiceover: {d:.2f}s")
               assert abs(d - 90.02) < .1
           PY
-      - name: Render 1080x1920 documentary
-        run: npx remotion render src/index.ts EmuWar out/Emu_War_1932.mp4 --codec=h264 --crf=19 --concurrency=2
+      - name: Render 1080x1920 stock-footage documentary
+        run: npx remotion render src/index.ts EmuWar out/Emu_War_1932_Stock_Footage.mp4 --codec=h264 --crf=19 --concurrency=2
       - name: Upload finished MP4
         uses: actions/upload-artifact@v4
         with:
-          name: Emu-War-1932-Final
-          path: out/Emu_War_1932.mp4
+          name: Emu-War-1932-Stock-Footage-Final
+          path: out/Emu_War_1932_Stock_Footage.mp4
           if-no-files-found: error
           retention-days: 7
-
-# Re-triggered after confirming narration import and removing npm cache dependency.
