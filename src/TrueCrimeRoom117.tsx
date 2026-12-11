@@ -24,7 +24,7 @@ const scenes:SceneDef[] = [
 ];
 
 const SceneMedia:React.FC<{scene:SceneDef; background?:boolean}> = ({scene,background=false}) => {
-  const src=staticFile((scene.kind==='video'?'stock/':'stock/')+scene.file);
+  const src='/stock/'+scene.file;
   const style:React.CSSProperties = background
     ? {width:'100%',height:'100%',objectFit:'cover',objectPosition:'center',filter:'blur(30px) brightness(.38)',transform:'scale(1.16)'}
     : {width:'100%',height:'100%',objectFit:'contain',objectPosition:'center'};
