@@ -2,6 +2,10 @@ name: Import Emu War Voiceover
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/emu-war-production-plan.md'
 
 permissions:
   contents: write
