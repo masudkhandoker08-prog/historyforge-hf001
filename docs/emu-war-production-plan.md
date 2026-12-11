@@ -37,3 +37,8 @@ Before final export, download each asset, confirm its current license/attributio
 - Existing render workflow is for an older HF001 project and expects 14 files from a pre-existing Google Drive folder; it is not yet configured for this Emu War film.
 - Audio duration previously measured at 90.02 seconds.
 - No MP4 has been rendered yet. This document is the production blueprint, not a finished video.
+
+
+## Automation trigger
+
+- Voiceover import workflow has been enabled for automatic execution when this plan is updated.
