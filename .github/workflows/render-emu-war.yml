@@ -1,0 +1,47 @@
+name: Render Emu War Documentary
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "src/EmuWar.tsx"
+      - "src/Root.tsx"
+      - ".github/workflows/render-emu-war.yml"
+      - "public/audio/emu-war-voiceover.wav"
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install dependencies
+        run: npm install
+      - name: Verify narration
+        run: |
+          python - <<'PY'
+          import wave
+          with wave.open("public/audio/emu-war-voiceover.wav", "rb") as w:
+              d = w.getnframes() / w.getframerate()
+              print(f"Voiceover: {d:.2f}s")
+              assert abs(d - 90.02) < .1
+          PY
+      - name: Render 1080x1920 documentary
+        run: npx remotion render src/index.ts EmuWar out/Emu_War_1932.mp4 --codec=h264 --crf=19 --concurrency=2
+      - name: Upload finished MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: Emu-War-1932-Final
+          path: out/Emu_War_1932.mp4
+          if-no-files-found: error
+          retention-days: 7
