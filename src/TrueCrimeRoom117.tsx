@@ -54,48 +54,30 @@ const Panel:React.FC<{children:React.ReactNode;accent?:string}> = ({children,acc
 
 const MapZoomIntro:React.FC=()=>{
   const frame=useCurrentFrame();
-  const globe=interpolate(frame,[0,62,78],[1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
-  const usa=interpolate(frame,[55,78,132,150],[0,1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
-  const georgia=interpolate(frame,[128,150,202,210],[0,1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
-  const zoom=interpolate(frame,[0,65,140,209],[1,1.12,1.55,1.7],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
-  const pulse=0.5+0.5*Math.sin(frame/5);
-  return <AbsoluteFill style={{background:'radial-gradient(ellipse at 50% 44%,#142b43 0%,#07111d 55%,#03070d 100%)',overflow:'hidden',fontFamily:'Arial,sans-serif'}}>
-    <svg width="100%" height="100%" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <pattern id="mapgrid" width="54" height="54" patternUnits="userSpaceOnUse"><path d="M54 0H0V54" fill="none" stroke="#5d87a8" strokeOpacity=".18" strokeWidth="1"/></pattern>
-        <radialGradient id="glow"><stop offset="0" stopColor="#4b9ad1" stopOpacity=".28"/><stop offset="1" stopColor="#4b9ad1" stopOpacity="0"/></radialGradient>
-      </defs>
-      <rect width="1080" height="1920" fill="url(#mapgrid)"/>
-      <circle cx="540" cy="860" r="500" fill="url(#glow)"/>
-      <g opacity={globe} transform={`translate(540 850) scale(${zoom}) translate(-540 -850)`}>
-        <circle cx="540" cy="850" r="365" fill="#0b2135" stroke="#74bce9" strokeWidth="5"/>
-        <ellipse cx="540" cy="850" rx="170" ry="365" fill="none" stroke="#4e8bb8" strokeOpacity=".55" strokeWidth="2"/>
-        <ellipse cx="540" cy="850" rx="300" ry="365" fill="none" stroke="#4e8bb8" strokeOpacity=".45" strokeWidth="2"/>
-        <path d="M190 790l55-105 90-45 75 27 38 75-32 52-67 17-45 75-76 18-38-48z M470 520l90-68 102 20 69 66-32 68-86 21-35 83-70-14-38-68z M615 900l85 5 80 72-32 100-85 55-50-88z" fill="#234b68" stroke="#83c5ed" strokeWidth="3"/>
-        <path d="M180 850H900M540 485V1215" stroke="#7eb8dc" strokeOpacity=".28" strokeDasharray="8 12" strokeWidth="2"/>
-      </g>
-      <g opacity={usa} transform={`translate(540 850) scale(${1.0+(frame/210)*.85}) translate(-540 -850)`}>
-        <path d="M170 690 L250 650 310 660 350 625 410 640 455 620 510 650 565 630 620 655 680 650 730 680 790 670 845 700 900 710 930 755 910 790 875 805 850 850 805 865 780 910 735 900 710 935 675 920 645 890 610 900 580 875 550 890 520 860 485 870 460 835 420 845 390 815 355 820 330 790 290 805 260 770 225 770 205 735z" fill="#173e59" stroke="#8ecbf0" strokeWidth="5" strokeLinejoin="round"/>
-        <path d="M225 735l650 0M300 665l-20 130M400 640l-5 200M500 650l-5 210M600 655l-5 235M700 660l-10 245M800 685l-20 210" stroke="#6ba4ca" strokeOpacity=".42" strokeWidth="2" fill="none"/>
-        <path d="M790 810l42 5 16 50-20 42-38-6-16-42z" fill="#e0b85f" stroke="#ffe4a1" strokeWidth="4"/>
-        <circle cx="810" cy="850" r="12" fill="#fff2bd"/>
-      </g>
-      <g opacity={georgia} transform={`translate(540 850) scale(${1.2+(frame-140)/70*1.5}) translate(-540 -850)`}>
-        <path d="M460 660 L610 660 625 805 595 875 555 920 505 900 480 850 470 770z" fill="#d6a94f" stroke="#ffe1a0" strokeWidth="6" strokeLinejoin="round"/>
-        <circle cx="535" cy="810" r="12" fill="#fff" stroke="#f0c66b" strokeWidth="8"/>
-        <circle cx="535" cy="810" r={30+12*pulse} fill="none" stroke="#f0c66b" strokeOpacity=".75" strokeWidth="4"/>
-      </g>
-    </svg>
-    <div style={{position:'absolute',top:130,left:48,right:48,textAlign:'center',color:'#a9cce4',fontSize:22,fontWeight:800,letterSpacing:7}}>CASE LOCATION • NOVEMBER 2020</div>
-    <div style={{position:'absolute',left:0,right:0,top:570,textAlign:'center',opacity:globe,color:'#fff',fontSize:48,fontWeight:900,letterSpacing:6}}>NORTH AMERICA</div>
-    <div style={{position:'absolute',left:0,right:0,top:570,textAlign:'center',opacity:usa,color:'#fff',fontSize:54,fontWeight:900,letterSpacing:6}}>UNITED STATES</div>
-    <div style={{position:'absolute',left:0,right:0,top:570,textAlign:'center',opacity:georgia,color:'#fff',fontSize:58,fontWeight:900,letterSpacing:5}}>GEORGIA</div>
-    <div style={{position:'absolute',left:60,right:60,bottom:310,textAlign:'center',opacity:georgia,color:'#f2c96f',fontSize:58,fontWeight:900,letterSpacing:5,textShadow:'0 0 22px rgba(242,201,111,.35)'}}>NEWNAN</div>
-    <div style={{position:'absolute',left:70,right:70,bottom:245,textAlign:'center',opacity:georgia,color:'#d7e5ef',fontSize:22,letterSpacing:4}}>GEORGIA, USA</div>
-    <div style={{position:'absolute',left:70,right:70,bottom:145,height:2,background:'linear-gradient(90deg,transparent,#7ab6dc,transparent)',opacity:.55}}/>
+  const levels=[2,4,6,8,11,14];
+  const segment=210/levels.length;
+  return <AbsoluteFill style={{background:'#e7e5df',overflow:'hidden',fontFamily:'Arial,sans-serif'}}>
+    {levels.map((z,i)=>{
+      const opacity=interpolate(frame,[i*segment-5,i*segment+7,(i+1)*segment-7,(i+1)*segment+5],[0,1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
+      const scale=interpolate(frame,[i*segment,(i+1)*segment],[1.08,1.0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
+      return <AbsoluteFill key={z} style={{opacity,transform:'scale('+scale+')'}}>
+        <Img src={staticFile('mapzoom/map-z'+z+'.jpg')} style={{width:'100%',height:'100%',objectFit:'cover'}}/>
+      </AbsoluteFill>;
+    })}
+    <AbsoluteFill style={{background:'linear-gradient(180deg,rgba(5,12,20,.48),transparent 24%,transparent 72%,rgba(5,12,20,.55))'}}/>
+    <div style={{position:'absolute',top:125,left:35,right:35,textAlign:'center',color:'#fff',fontSize:22,fontWeight:800,letterSpacing:5,textShadow:'0 2px 12px #101820'}}>CASE LOCATION • NOVEMBER 2020</div>
+    {[
+      {at:0,label:'NORTH AMERICA'},
+      {at:35,label:'UNITED STATES'},
+      {at:70,label:'GEORGIA'},
+      {at:105,label:'NEWNAN, GEORGIA'},
+    ].map(({at,label},i)=>{
+      const opacity=interpolate(frame,[at,at+9,at+27,at+37],[0,1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
+      return <div key={label} style={{position:'absolute',left:35,right:35,top:570,textAlign:'center',opacity,color:'#fff',fontSize:i===3?42:48,fontWeight:900,letterSpacing:3,textShadow:'0 2px 14px #101820'}}>{label}</div>;
+    })}
+    <div style={{position:'absolute',left:38,right:38,bottom:135,textAlign:'center',color:'#fff',fontSize:19,fontWeight:700,letterSpacing:2,textShadow:'0 2px 10px #101820'}}>MAP DATA © OPENSTREETMAP CONTRIBUTORS • CARTO</div>
   </AbsoluteFill>;
 };
-
 const GeorgiaMap:React.FC=()=>(
   <Panel>
     <div style={{fontSize:23,letterSpacing:5,color:'#234f82',fontWeight:800}}>LOCATION</div>
