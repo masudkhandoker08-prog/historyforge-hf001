@@ -11,9 +11,9 @@ const scenes:SceneDef[] = [
   {from:900,duration:210,file:'police-investigation.mp4',kind:'video',tag:'THE INVESTIGATION'},
   {from:1110,duration:240,file:'motel-corridor-still.jpg',kind:'image',tag:'ROOM 117'},
   {from:1350,duration:240,file:'forensic-night.mp4',kind:'video',tag:'SIX VICTIMS'},
-  {from:1590,duration:270,file:'forensic-evidence-still.jpg',kind:'image',tag:'FOLLOWING THE EVIDENCE'},
+  {from:1590,duration:270,file:'forensic-night.mp4',kind:'video',tag:'FOLLOWING THE EVIDENCE'},
   {from:1860,duration:180,file:'night-reporter.mp4',kind:'video',tag:'A CRUCIAL LEAD'},
-  {from:2040,duration:199,file:'gray-sedan-still.jpg',kind:'image',tag:'THE CASE • 2023'},
+  {from:2040,duration:199,file:'police-investigation.mp4',kind:'video',tag:'THE CASE • 2023'},
 ];
 
 const SceneMedia:React.FC<{scene:SceneDef;background?:boolean}> = ({scene,background=false}) => {
@@ -46,7 +46,7 @@ const WordCaption:React.FC=()=>{
 };
 
 const Panel:React.FC<{children:React.ReactNode;accent?:string}> = ({children,accent='#d9b66d'}) => (
-  <div style={{position:'absolute',left:42,right:42,top:112,height:720,border:'2px solid rgba(39,66,101,.55)',backgroundColor:'#f2f0e8',backgroundImage:'linear-gradient(rgba(80,125,175,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(80,125,175,.13) 1px,transparent 1px)',backgroundSize:'26px 26px',borderRadius:4,padding:26,boxSizing:'border-box',display:'flex',flexDirection:'column',justifyContent:'center',color:'#26384f',fontFamily:'Arial,sans-serif',boxShadow:'0 8px 24px rgba(0,0,0,.22)'}}>
+  <div style={{position:'absolute',left:78,right:78,top:270,height:560,border:'2px solid rgba(39,66,101,.55)',backgroundColor:'#f2f0e8',backgroundImage:'linear-gradient(rgba(80,125,175,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(80,125,175,.13) 1px,transparent 1px)',backgroundSize:'26px 26px',borderRadius:4,padding:26,boxSizing:'border-box',display:'flex',flexDirection:'column',justifyContent:'center',color:'#26384f',fontFamily:'Arial,sans-serif',boxShadow:'0 8px 24px rgba(0,0,0,.22)'}}>
     <div style={{height:4,width:72,background:accent,marginBottom:22}}/>{children}
   </div>
 );
@@ -55,7 +55,7 @@ const GeorgiaMap:React.FC=()=>(
     <div style={{fontSize:23,letterSpacing:5,color:'#234f82',fontWeight:800}}>LOCATION</div>
     <div style={{fontSize:62,fontWeight:900,marginTop:18}}>GEORGIA</div>
     <div style={{fontSize:34,color:'#2d4057',marginTop:8}}>UNITED STATES</div>
-    <div style={{height:2,background:'rgba(255,255,255,.18)',margin:'28px 0',position:'relative'}}>
+    <div style={{height:2,background:'rgba(39,66,101,.22)',margin:'28px 0',position:'relative'}}>
       <div style={{position:'absolute',left:'58%',top:-9,width:20,height:20,borderRadius:20,background:'#d9b66d',boxShadow:'0 0 22px #d9b66d'}}/>
     </div>
     <div style={{fontSize:42,fontWeight:800}}>NEWNAN</div>
@@ -67,7 +67,7 @@ const Memorial:React.FC=()=>(
   <Panel accent="#d5dce5">
     <div style={{fontSize:22,letterSpacing:5,color:'#234f82',fontWeight:800,textAlign:'center'}}>REMEMBERING THE VICTIMS</div>
     <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:14,marginTop:28}}>
-      {Array.from({length:6},(_,i)=><div key={i} style={{height:150,border:'1px solid rgba(255,255,255,.24)',background:'linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.025))',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:8}}>
+      {Array.from({length:6},(_,i)=><div key={i} style={{height:150,border:'1px solid rgba(255,255,255,.24)',background:'rgba(255,255,255,.34)',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:8}}>
         <svg width="54" height="68" viewBox="0 0 54 68"><circle cx="27" cy="16" r="12" fill="#aab4c0"/><path d="M7 64 C8 39 16 32 27 32 C38 32 46 39 47 64Z" fill="#687586"/></svg>
         <div style={{fontSize:15,letterSpacing:3,color:'#263d5b'}}>VICTIM {String(i+1).padStart(2,'0')}</div>
       </div>)}
@@ -81,7 +81,7 @@ const EvidenceBoard:React.FC=()=>(
     <div style={{fontSize:22,letterSpacing:5,color:'#234f82',fontWeight:800}}>THE INVESTIGATION</div>
     <div style={{display:'grid',gridTemplateColumns:'1fr 30px 1fr',alignItems:'center',gap:12,marginTop:30}}>
       {['SURVEILLANCE','WITNESS ACCOUNTS','FORENSIC EVIDENCE','GRAY FORD CROWN VICTORIA'].map((label,i)=><React.Fragment key={label}>
-        <div style={{border:'1px solid rgba(220,230,240,.24)',padding:'20px 12px',minHeight:82,display:'flex',alignItems:'center',justifyContent:'center',textAlign:'center',fontSize:19,fontWeight:800,letterSpacing:1,color:i===3?'#f0cc82':'#e7ebf0'}}>{label}</div>
+        <div style={{border:'1px solid rgba(39,66,101,.28)',padding:'20px 12px',minHeight:82,display:'flex',alignItems:'center',justifyContent:'center',textAlign:'center',fontSize:19,fontWeight:800,letterSpacing:1,color:i===3?'#a36b24':'#263d5b'}}>{label}</div>
         <div style={{height:2,background:'#b98d4c',opacity:.85}}/>
       </React.Fragment>)}
     </div>
