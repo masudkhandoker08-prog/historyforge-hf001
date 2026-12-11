@@ -106,3 +106,5 @@ export const EmuWar:React.FC=()=>{
   <AbsoluteFill style={{pointerEvents:'none',background:'linear-gradient(180deg,rgba(0,0,0,.3),transparent 30%,transparent 70%,rgba(0,0,0,.35))'}}/>
  </AbsoluteFill>;
 };
+
+// Render pipeline trigger: dedicated Emu War composition.
