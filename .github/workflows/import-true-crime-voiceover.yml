@@ -1,0 +1,56 @@
+name: Import True Crime Voiceover from Google Drive
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/import-true-crime-voiceover.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  import-voiceover:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Download voiceover from Google Drive
+        env:
+          FILE_ID: 1SSLFse90-cBmSLvRoveTEZiaj6IcGBOJ
+        run: |
+          python -m pip install --upgrade pip
+          pip install gdown
+          mkdir -p public/audio
+          gdown "https://drive.google.com/uc?id=$FILE_ID" -O /tmp/true-crime-voiceover
+          test -s /tmp/true-crime-voiceover
+          file /tmp/true-crime-voiceover
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 /tmp/true-crime-voiceover
+          EXT=$(file --extension -b /tmp/true-crime-voiceover | cut -d/ -f1 | cut -d, -f1)
+          case "$EXT" in
+            wav) OUT="public/audio/true-crime-voiceover.wav" ;;
+            mp3) OUT="public/audio/true-crime-voiceover.mp3" ;;
+            m4a|mp4) OUT="public/audio/true-crime-voiceover.m4a" ;;
+            ogg|oga) OUT="public/audio/true-crime-voiceover.ogg" ;;
+            *) OUT="public/audio/true-crime-voiceover.bin" ;;
+          esac
+          mv /tmp/true-crime-voiceover "$OUT"
+          echo "VOICEOVER_PATH=$OUT" >> "$GITHUB_ENV"
+          echo "Downloaded voiceover to $OUT"
+
+      - name: Verify voiceover duration
+        run: |
+          DURATION=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$VOICEOVER_PATH")
+          python -c "d=float('$DURATION'); print(f'Voiceover duration: {d:.2f}s'); assert 70 <= d <= 80, f'Expected about 74 seconds, got {d:.2f}s'"
+
+      - name: Commit voiceover to repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$VOICEOVER_PATH"
+          git commit -m "Add True Crime voiceover from Google Drive" || echo "No changes to commit"
+          git push origin HEAD:main
