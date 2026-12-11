@@ -7,7 +7,8 @@ on:
       - "src/TrueCrimeRoom117.tsx"
       - "src/trueCrimeWords.ts"
       - "src/Root.tsx"
-      - ".github/workflows/render-true-crime-room117.yml"\n      - "scripts/create_room117_map_zoom.py"
+      - ".github/workflows/render-true-crime-room117.yml"
+      - "scripts/create_room117_map_zoom.py"
       - "public/audio/true-crime-voiceover.wav"
 
 permissions:
@@ -29,8 +30,11 @@ jobs:
         run: |
           npm install
           sudo apt-get update
-          sudo apt-get install -y ffmpeg\n          python -m pip install --upgrade pillow requests
-      - name: Build real digital map zoom plates\n        run: python scripts/create_room117_map_zoom.py\n      - name: Download free Pexels stock footage
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade pillow requests
+      - name: Build real digital map zoom plates
+        run: python scripts/create_room117_map_zoom.py
+      - name: Download free Pexels stock footage
         run: |
           set -euo pipefail
           mkdir -p public/stock public/audio
@@ -86,7 +90,8 @@ jobs:
                       words.append({"text": token, "start": round(max(0, word.start), 3), "end": round(min(duration, word.end), 3)})
           assert len(words) > 100, f"Too few words transcribed: {len(words)}"
           with open("src/trueCrimeWords.ts", "w", encoding="utf-8") as f:
-              f.write("export const words = " + json.dumps(words, ensure_ascii=False) + " as const;\n")
+              f.write("export const words = " + json.dumps(words, ensure_ascii=False) + " as const;
+")
           print(f"Generated {len(words)} timed words; last word ends at {words[-1]['end']:.2f}s")
           PY
       - name: Create original cinematic score and restrained SFX
