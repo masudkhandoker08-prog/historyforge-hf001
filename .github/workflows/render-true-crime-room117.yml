@@ -7,7 +7,7 @@ on:
       - "src/TrueCrimeRoom117.tsx"
       - "src/trueCrimeWords.ts"
       - "src/Root.tsx"
-      - ".github/workflows/render-true-crime-room117.yml"
+      - ".github/workflows/render-true-crime-room117.yml"\n      - "scripts/create_room117_map_zoom.py"
       - "public/audio/true-crime-voiceover.wav"
 
 permissions:
@@ -29,8 +29,8 @@ jobs:
         run: |
           npm install
           sudo apt-get update
-          sudo apt-get install -y ffmpeg
-      - name: Download free Pexels stock footage
+          sudo apt-get install -y ffmpeg\n          python -m pip install --upgrade pillow requests
+      - name: Build real digital map zoom plates\n        run: python scripts/create_room117_map_zoom.py\n      - name: Download free Pexels stock footage
         run: |
           set -euo pipefail
           mkdir -p public/stock public/audio
