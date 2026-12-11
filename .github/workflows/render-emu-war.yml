@@ -48,3 +48,5 @@ jobs:
           path: out/Emu_War_1932.mp4
           if-no-files-found: error
           retention-days: 7
+
+# Re-triggered after confirming narration import and removing npm cache dependency.
