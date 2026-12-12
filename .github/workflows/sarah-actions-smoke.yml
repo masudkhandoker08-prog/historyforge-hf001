@@ -1,0 +1,21 @@
+name: Actions Smoke Test
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/sarah-actions-smoke.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm GitHub Actions can create a job
+        run: |
+          echo "GitHub Actions job started successfully."
+          echo "This is a diagnostic only; it does not render the video."
