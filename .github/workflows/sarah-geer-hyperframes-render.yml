@@ -1,0 +1,133 @@
+name: Sarah Geer HyperFrames Render (Fallback)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/sarah-geer-hyperframes-render.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    name: Build Sarah Geer documentary
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout Sarah Geer production branch
+        uses: actions/checkout@v4
+        with:
+          ref: sarah-geer-hyperframes
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Install HyperFrames
+        working-directory: projects/sarah-geer
+        run: npm install --no-audit --no-fund
+
+      - name: Verify master voiceover
+        working-directory: projects/sarah-geer
+        run: |
+          set -euo pipefail
+          test -s assets/audio/sarah-geer-voiceover.wav
+          DURATION=$(ffprobe -v error -show_entries format=duration -of csv=p=0 assets/audio/sarah-geer-voiceover.wav)
+          python -c "d=float('$DURATION'); print(f'Master VO: {d:.2f}s'); assert abs(d-73.05) <= 0.35"
+
+      - name: Download stock footage and verified stills
+        working-directory: projects/sarah-geer
+        run: |
+          set -euo pipefail
+          mkdir -p assets/footage assets/stills assets/audio
+          fetch_video() {
+            id="$1"; name="$2"
+            curl --fail --location --retry 3 --retry-all-errors --max-time 240 --user-agent "Mozilla/5.0 (compatible: HistoryForge/1.0)" "https://www.pexels.com/download/video/$id/" --output "assets/footage/$name"
+            test -s "assets/footage/$name"
+            ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=s=x:p=0 "assets/footage/$name"
+          }
+          fetch_video 33845058 town-dusk.mp4
+          fetch_video 33845056 town-night.mp4
+          fetch_video 10482446 forensic-scene.mp4
+          fetch_video 10482450 forensic-close.mp4
+          fetch_video 6533032 cigarette.mp4
+          curl --fail --location --retry 3 --max-time 180 "https://i.abcnewsfe.com/a/65186a79-2148-44be-85a6-eb641d92819f/sarah-greer-ht-jt-260219_1771522747537_hpEmbed_1x1.jpg?w=992" --output assets/stills/sarah-geer.jpg
+          curl --fail --location --retry 3 --max-time 180 "https://i.abcnewsfe.com/a/9fed9c8c-b19f-4e4f-b17a-4766bbe8c3da/james-unick-ht-jt-260219_1771521323712_hpMain.jpg?w=992" --output assets/stills/unick-arrest.jpg
+          test "$(stat -c%s assets/stills/sarah-geer.jpg)" -gt 20000
+          test "$(stat -c%s assets/stills/unick-arrest.jpg)" -gt 20000
+          file assets/stills/*.jpg
+
+      - name: Create original ambient score
+        working-directory: projects/sarah-geer
+        run: |
+          ffmpeg -y -f lavfi -i "sine=frequency=55:sample_rate=48000:duration=73.05" -f lavfi -i "sine=frequency=82.41:sample_rate=48000:duration=73.05" -f lavfi -i "sine=frequency=110:sample_rate=48000:duration=73.05" -filter_complex "[0:a]lowpass=f=130,volume=0.030[a];[1:a]lowpass=f=240,volume=0.018[b];[2:a]lowpass=f=420,volume=0.008[c];[a][b][c]amix=inputs=3:normalize=0,aecho=0.8:0.12:110|210:0.08|0.04,afade=t=in:st=0:d=2,afade=t=out:st=68:d=5,alimiter=limit=0.25" -c:a pcm_s16le assets/audio/score.wav
+
+      - name: Install transcription dependency
+        run: python -m pip install --upgrade pip && python -m pip install --only-binary=:all: "av==12.3.0" "faster-whisper==1.2.1"
+
+      - name: Build word captions and scene timing
+        run: python scripts/build_sarah_geer_hyperframes.py
+
+      - name: HyperFrames doctor
+        working-directory: projects/sarah-geer
+        run: npx hyperframes doctor --json
+
+      - name: Validate HyperFrames composition
+        working-directory: projects/sarah-geer
+        run: npx hyperframes check --json
+
+      - name: Capture review sheets
+        working-directory: projects/sarah-geer
+        run: npx hyperframes snapshot --review
+
+      - name: Render final 9:16 documentary
+        working-directory: projects/sarah-geer
+        run: |
+          mkdir -p ../../out
+          npx hyperframes render -c index.html -o ../../out/Sarah_Geer_Cold_Case.mp4
+
+      - name: Verify final MP4
+        run: |
+          set -euo pipefail
+          FILE="out/Sarah_Geer_Cold_Case.mp4"
+          test -s "$FILE"
+          python - <<'PY'
+          import json, subprocess
+          p = "out/Sarah_Geer_Cold_Case.mp4"
+          data = json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json",p], text=True))
+          video = next(s for s in data["streams"] if s["codec_type"] == "video")
+          audio = next(s for s in data["streams"] if s["codec_type"] == "audio")
+          duration = float(data["format"]["duration"])
+          fps = eval(video["r_frame_rate"])
+          print(f"Video: {video['width']}x{video['height']} @ {fps:.2f} fps; duration {duration:.2f}s")
+          assert video["width"] == 1080 and video["height"] == 1920
+          assert abs(fps - 30) < 0.01
+          assert abs(duration - 73.05) <= 0.5
+          assert audio["codec_name"] in ("aac", "mp3", "pcm_s16le")
+          PY
+
+      - name: Upload final video and QA materials
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sarah-Geer-HyperFrames-Final
+          path: |
+            out/Sarah_Geer_Cold_Case.mp4
+            projects/sarah-geer/generated/transcript.txt
+            projects/sarah-geer/generated/scene-timings.json
+            projects/sarah-geer/generated/word-timings.json
+            projects/sarah-geer/REVIEW.md
+          if-no-files-found: warn
+          retention-days: 14
