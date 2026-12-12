@@ -149,7 +149,7 @@ def main():
         <div class="paper-back"></div>
         <div class="paper-sheet">
           <div class="paper-kicker">HISTORYFORGE · VERIFIED CASE ARCHIVE</div>
-          <div class="paper-photo-frame"><img class="paper-photo" src="{src}" alt="Verified case photograph"></div>
+          <div class="paper-photo-frame"><div class="paper-photo" role="img" aria-label="Verified case photograph" style="background-image:url('{src}')"></div></div>
           <div class="paper-headline">{html.escape(label)}</div>
           <div class="paper-detail">{html.escape(detail)}</div>
           <div class="paper-stamp">{stamp}</div>
@@ -158,17 +158,22 @@ def main():
       </div>
     </div>"""
         else:
+            label_id = f"label-{slug}"
             markup = f"""
-    <div id="{safe_id}" class="clip scene-media footage-scene" data-start="{start:.3f}" data-duration="{span:.3f}" data-track-index="0">
-      <video class="footage-video" src="{src}" muted playsinline preload="auto"></video>
-      <div class="footage-shade"></div>
-      <div class="footage-paper-label"><strong>{html.escape(label)}</strong><small>ILLUSTRATIVE B-ROLL · NOT ORIGINAL CASE FOOTAGE</small></div>
-    </div>"""
+    <video id="{safe_id}" class="clip scene-media footage-video" data-start="{start:.3f}" data-duration="{span:.3f}" data-track-index="0" src="{src}" muted playsinline preload="auto"></video>
+    <div id="{label_id}" class="clip footage-paper-label" data-start="{start:.3f}" data-duration="{span:.3f}" data-track-index="9"><strong>{html.escape(label)}</strong><small>ILLUSTRATIVE B-ROLL · NOT ORIGINAL CASE FOOTAGE</small></div>"""
         scene_html.append(markup)
         if kind == "video":
             tween_js.append(
                 f'    tl.fromTo("#{safe_id}", {{ opacity: 0, scale: 1.10, x: -18 }}, '
                 f'{{ opacity: 1, scale: 1.025, x: 0, duration: 0.82, ease: "power2.out" }}, {start:.3f});'
+            )
+            tween_js.append(
+                f'    tl.fromTo("#label-{slug}", {{ opacity: 0, y: 26, rotation: -2 }}, '
+                f'{{ opacity: 1, y: 0, rotation: -1, duration: 0.48, ease: "power2.out" }}, {start + 0.18:.3f});'
+            )
+            tween_js.append(
+                f'    tl.to("#label-{slug}", {{ opacity: 0, duration: 0.24 }}, {max(start, end - 0.24):.3f});'
             )
         else:
             tween_js.append(
