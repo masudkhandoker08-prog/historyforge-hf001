@@ -77,15 +77,15 @@ def main():
     starts[-1] = min(starts[-1], duration - 5.0)
 
     scenes = [
-        ("town-dusk", "video", "assets/footage/town-dusk.mp4", "CLOVERDALE · 1982"),
-        ("sarah-portrait", "image", "assets/stills/sarah-geer.jpg", "SARAH GEER"),
-        ("town-night", "video", "assets/footage/town-night.mp4", "THE CASE WENT COLD"),
-        ("forensic-scene", "video", "assets/footage/forensic-scene.mp4", "THE EVIDENCE WAS PRESERVED"),
-        ("forensic-close", "video", "assets/footage/forensic-close.mp4", "A DNA PROFILE · 2003"),
-        ("family-tree", "graphic", "", "FAMILIAL DNA · FOUR BROTHERS"),
-        ("cigarette", "video", "assets/footage/cigarette.mp4", "THE CIGARETTE"),
-        ("arrest-photo", "image", "assets/stills/unick-arrest.jpg", "ARRESTED · JULY 2024"),
-        ("final-portrait", "image", "assets/stills/sarah-geer.jpg", "JUSTICE · 44 YEARS LATER"),
+        ("town-dusk", "video", "assets/footage/town-dusk.mp4", "CLOVERDALE · MAY 1982"),
+        ("sarah-portrait", "paper", "assets/stills/sarah-geer.jpg", "SARAH GEER · AGE 13"),
+        ("town-night", "video", "assets/footage/town-night.mp4", "THE LAST WALK DOWNTOWN"),
+        ("forensic-scene", "video", "assets/footage/forensic-scene.mp4", "THE CASE WENT COLD"),
+        ("forensic-close", "dna", "", "DNA PROFILE · 2003"),
+        ("family-tree", "graphic", "", "FBI FAMILIAL GENEALOGY · 2021"),
+        ("cigarette", "video", "assets/footage/cigarette.mp4", "THE DISCARDED CIGARETTE"),
+        ("arrest-photo", "paper", "assets/stills/unick-arrest.jpg", "JAMES UNICK · ARRESTED JULY 2024"),
+        ("final-portrait", "paper", "assets/stills/sarah-geer.jpg", "44 YEARS LATER · JUSTICE"),
     ]
 
     scene_html = []
@@ -98,26 +98,87 @@ def main():
         safe_id = "scene-" + slug
         if kind == "graphic":
             markup = f"""
-    <div id="{safe_id}" class="clip scene-media family-graphic" data-start="{start:.3f}" data-duration="{span:.3f}" data-track-index="0">
-      <div class="family-kicker">GENETIC GENEALOGY</div>
-      <div class="family-node">UNKNOWN DNA PROFILE</div>
-      <div class="family-connector"></div>
-      <div class="family-node">FAMILY TREE ANALYSIS</div>
-      <div class="family-connector"></div>
-      <div class="family-node family-highlight">FOUR BROTHERS</div>
-      
+    <div id="{safe_id}" class="clip scene-media paper-board family-graphic" data-start="{start:.3f}" data-duration="{span:.3f}" data-track-index="0">
+      <div class="paper-stack">
+        <div class="paper-back"></div>
+        <div class="paper-sheet genealogy-sheet">
+          <div class="paper-kicker">FBI · INVESTIGATIVE GENETIC GENEALOGY · 2021</div>
+          <div class="genealogy-title">FOUR BROTHERS</div>
+          <div class="genealogy-sub">THE 2003 DNA PROFILE NARROWED THE SEARCH</div>
+          <div class="genealogy-branch"></div>
+          <div class="genealogy-row">
+            <div class="genealogy-node">BROTHER 01<small>FAMILY TREE LEAD</small></div>
+            <div class="genealogy-node">BROTHER 02<small>FAMILY TREE LEAD</small></div>
+            <div class="genealogy-node highlight">JAMES UNICK<small>ONE OF FOUR BROTHERS</small></div>
+            <div class="genealogy-node">BROTHER 04<small>FAMILY TREE LEAD</small></div>
+          </div>
+          <div class="genealogy-note">The family-tree lead was not the final proof. A discarded cigarette later provided the confirming DNA match.</div>
+          <div class="paper-stamp">CASE RECONSTRUCTION</div>
+        </div>
+        <div class="paper-tape"></div>
+      </div>
+    </div>"""
+        elif kind == "dna":
+            markup = f"""
+    <div id="{safe_id}" class="clip scene-media paper-board" data-start="{start:.3f}" data-duration="{span:.3f}" data-track-index="0">
+      <div class="paper-stack">
+        <div class="paper-back"></div>
+        <div class="paper-sheet dna-sheet">
+          <div class="paper-kicker">CALIFORNIA DOJ · FORENSIC BREAKTHROUGH</div>
+          <div class="dna-title">DNA PROFILE</div>
+          <div class="dna-sub">DEVELOPED FROM PRESERVED EVIDENCE · 2003</div>
+          <div class="dna-helix"><div class="dna-rungs"></div></div>
+          <div class="dna-warning">EXPLAINER GRAPHIC · NOT THE ORIGINAL LAB REPORT</div>
+          <div class="paper-detail">The profile had no match in the law-enforcement databases available at the time.</div>
+          <div class="paper-stamp">CASE FILE · 2003</div>
+        </div>
+        <div class="paper-tape"></div>
+      </div>
+    </div>"""
+        elif kind == "paper":
+            detail = ("Sonoma County District Attorney's Office · verified case photograph"
+                      if slug == "sarah-portrait" else
+                      "Cloverdale Police Department · official July 23, 2024 arrest photograph"
+                      if slug == "arrest-photo" else
+                      "Sarah Geer · the case that remained unsolved for 44 years")
+            stamp = ("1982 · ARCHIVAL PHOTO" if slug == "sarah-portrait" else
+                     "2024 · OFFICIAL PHOTO" if slug == "arrest-photo" else "FEBRUARY 2026 · VERDICT")
+            markup = f"""
+    <div id="{safe_id}" class="clip scene-media paper-collage" data-start="{start:.3f}" data-duration="{span:.3f}" data-track-index="0">
+      <div class="paper-stack">
+        <div class="paper-back"></div>
+        <div class="paper-sheet">
+          <div class="paper-kicker">HISTORYFORGE · VERIFIED CASE ARCHIVE</div>
+          <div class="paper-photo-frame"><img class="paper-photo" src="{src}" alt="Verified case photograph"></div>
+          <div class="paper-headline">{html.escape(label)}</div>
+          <div class="paper-detail">{html.escape(detail)}</div>
+          <div class="paper-stamp">{stamp}</div>
+        </div>
+        <div class="paper-tape"></div>
+      </div>
     </div>"""
         else:
-            tag = "video" if kind == "video" else "img"
-            attrs = ' muted playsinline preload="auto"' if kind == "video" else ' alt="Verified case photograph"'
-            class_name = "scene-still" if kind == "image" else ""
-            markup = f'    <{tag} id="{safe_id}" class="clip scene-media {class_name}" data-start="{start:.3f}" data-duration="{span:.3f}" data-track-index="0" src="{src}"{attrs}'
-            markup += " />" if kind == "image" else f"></{tag}>"
+            markup = f"""
+    <div id="{safe_id}" class="clip scene-media footage-scene" data-start="{start:.3f}" data-duration="{span:.3f}" data-track-index="0">
+      <video class="footage-video" src="{src}" muted playsinline preload="auto"></video>
+      <div class="footage-shade"></div>
+      <div class="footage-paper-label"><strong>{html.escape(label)}</strong><small>ILLUSTRATIVE B-ROLL · NOT ORIGINAL CASE FOOTAGE</small></div>
+    </div>"""
         scene_html.append(markup)
-        tween_js.append(
-            f'    tl.fromTo("#{safe_id}", {{ opacity: 0, scale: 1.035 }}, '
-            f'{{ opacity: 1, scale: 1, duration: 0.42, ease: "power2.out" }}, {start:.3f});'
-        )
+        if kind == "video":
+            tween_js.append(
+                f'    tl.fromTo("#{safe_id}", {{ opacity: 0, scale: 1.10, x: -18 }}, '
+                f'{{ opacity: 1, scale: 1.025, x: 0, duration: 0.82, ease: "power2.out" }}, {start:.3f});'
+            )
+        else:
+            tween_js.append(
+                f'    tl.fromTo("#{safe_id}", {{ opacity: 0, y: 72, scale: 0.94, rotation: 1.8 }}, '
+                f'{{ opacity: 1, y: 0, scale: 1, rotation: 0, duration: 0.72, ease: "power3.out" }}, {start:.3f});'
+            )
+            tween_js.append(
+                f'    tl.fromTo("#{safe_id} .paper-sheet", {{ y: 28, rotation: -2.5 }}, '
+                f'{{ y: 0, rotation: -0.5, duration: 0.9, ease: "power2.out" }}, {start + 0.08:.3f});'
+            )
         if span > 0.5:
             tween_js.append(f'    tl.to("#{safe_id}", {{ opacity: 0, duration: 0.28, ease: "power1.in" }}, {max(start, end - 0.28):.3f});')
         if slug == "sarah-portrait":
@@ -147,11 +208,7 @@ def main():
     # Small editorial label identifies illustrative stock footage; it never calls it actual case footage.
     labels = []
     for i, (slug, kind, src, label) in enumerate(scenes):
-        if kind == "video":
-            start = starts[i]
-            end = starts[i + 1] if i + 1 < len(starts) else duration
-            labels.append(f'    <div id="label-{slug}" class="clip section-mark" data-start="{start:.3f}" data-duration="{max(.2,end-start):.3f}" data-track-index="8">ILLUSTRATIVE B-ROLL</div>')
-            tween_js.append(f'    tl.fromTo("#label-{slug}", {{ opacity: 0 }}, {{ opacity: 0.82, duration: 0.2 }}, {start:.3f});')
+        # Footage wrappers carry their own visible illustrative-b-roll label.
 
     # Reveal the opening and the final verdict; the word captions remain separate, with no box.
     tween_js.extend([
