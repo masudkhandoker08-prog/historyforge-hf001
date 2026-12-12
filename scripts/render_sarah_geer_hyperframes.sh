@@ -35,12 +35,12 @@ curl --fail --location --retry 3 --max-time 180 "https://i.abcnewsfe.com/a/9fed9
 test "$(stat -c%s assets/stills/sarah-geer.jpg)" -gt 20000
 test "$(stat -c%s assets/stills/unick-arrest.jpg)" -gt 20000
 
-echo "Creating restrained original ambient score..."
+echo "Creating an original cinematic investigative score (layered minor-key pads, plucked motif and soft pulse)..."
 ffmpeg -y \
-  -f lavfi -i "sine=frequency=55:sample_rate=48000:duration=73.05" \
-  -f lavfi -i "sine=frequency=82.41:sample_rate=48000:duration=73.05" \
-  -f lavfi -i "sine=frequency=110:sample_rate=48000:duration=73.05" \
-  -filter_complex "[0:a]lowpass=f=130,volume=0.18[a];[1:a]lowpass=f=240,volume=0.12[b];[2:a]lowpass=f=420,volume=0.08[c];[a][b][c]amix=inputs=3:normalize=0,volume=2.0,aecho=0.8:0.12:110|210:0.08|0.04,afade=t=in:st=0:d=2,afade=t=out:st=68:d=5,alimiter=limit=0.25" \
+  -f lavfi -i "aevalsrc=0.045*sin(2*PI*(if(lt(mod(t,48),12),73.42,if(lt(mod(t,48),24),58.27,if(lt(mod(t,48),36),87.31,65.41)))*t)+0.028*sin(2*PI*(if(lt(mod(t,48),12),110,if(lt(mod(t,48),24),87.31,if(lt(mod(t,48),36),130.81,98)))*t)+0.018*sin(2*PI*(if(lt(mod(t,48),12),146.83,if(lt(mod(t,48),24),116.54,if(lt(mod(t,48),36),174.61,130.81)))*t):s=48000:d=73.05" \
+  -f lavfi -i "aevalsrc=0.065*sin(2*PI*(if(lt(mod(t,24),6),220,if(lt(mod(t,24),12),196,if(lt(mod(t,24),18),174.61,146.83)))*t)*exp(-mod(t,6)*2.2):s=48000:d=73.05" \
+  -f lavfi -i "anoisesrc=color=pink:amplitude=0.008:sample_rate=48000:duration=73.05" \
+  -filter_complex "[0:a]lowpass=f=1100,highpass=f=48,tremolo=f=0.09:d=0.25,volume=1.5[a];[1:a]lowpass=f=1700,highpass=f=100,volume=0.85[b];[2:a]lowpass=f=500,volume=0.18[c];[a][b][c]amix=inputs=3:normalize=0,aecho=0.8:0.16:140|280:0.10|0.05,afade=t=in:st=0:d=2,afade=t=out:st=68:d=5,alimiter=limit=0.72" \
   -c:a pcm_s16le assets/audio/score.wav
 
 cd "$ROOT"
