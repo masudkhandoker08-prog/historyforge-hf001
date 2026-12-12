@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build real CARTO/OpenStreetMap raster map plates centered on Newnan, Georgia."""
+"""Build real Esri World Street Map raster map plates centered on Newnan, Georgia."""
 import math, time
 from io import BytesIO
 from pathlib import Path
@@ -30,7 +30,7 @@ for z in ZOOMS:
             continue
         for col, tx in enumerate(range(ix - 2, ix + 2)):
             tx_wrapped = tx % (2 ** z)
-            url = f"https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{tx_wrapped}/{ty}.png"
+            url = f"https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{ty}/{tx_wrapped}"
             response = session.get(url, timeout=35)
             response.raise_for_status()
             tile = Image.open(BytesIO(response.content)).convert("RGB")
