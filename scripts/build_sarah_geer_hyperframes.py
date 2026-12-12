@@ -110,7 +110,9 @@ def main():
         else:
             tag = "video" if kind == "video" else "img"
             attrs = ' muted playsinline preload="auto"' if kind == "video" else ' alt="Verified case photograph"'
-            markup = f'    <{tag} id="{safe_id}" class="clip scene-media {"scene-still" if kind == "image" else ""}" data-start="{start:.3f}" data-duration="{span:.3f}" data-track-index="0" src="{src}"{attrs}></{tag}>'
+            class_name = "scene-still" if kind == "image" else ""
+            markup = f'    <{tag} id="{safe_id}" class="clip scene-media {class_name}" data-start="{start:.3f}" data-duration="{span:.3f}" data-track-index="0" src="{src}"{attrs}'
+            markup += " />" if kind == "image" else f"></{tag}>"
         scene_html.append(markup)
         tween_js.append(
             f'    tl.fromTo("#{safe_id}", {{ opacity: 0, scale: 1.035 }}, '
@@ -160,13 +162,16 @@ def main():
     ])
     for c in credits:
         m = re.search(r'id="([^"]+)"', c)
-        if m:
-            tween_js.append(f'    tl.fromTo("#{m.group(1)}", {{ opacity: 0 }}, {{ opacity: 0.9, duration: 0.25 }}, {float(re.search(r"data-start=\"([0-9.]+)\"", c).group(1)):.3f});')
+        start_match = re.search(r'data-start="([0-9.]+)"', c)
+        if m and start_match:
+            credit_start = float(start_match.group(1))
+            tween_js.append(f'    tl.fromTo("#{m.group(1)}", {{ opacity: 0 }}, {{ opacity: 0.9, duration: 0.25 }}, {credit_start:.3f});')
 
     html_doc = INDEX.read_text(encoding="utf-8")
     replacements = {
         "<!-- SCENE_CLIPS -->": "\n".join(scene_html + credits + labels),
         "<!-- CAPTION_CLIPS -->": "\n".join(caption_html),
+        "<!-- PHOTO_CREDITS -->": "",
         "<!-- TIMELINE_TWEENS -->": "\n".join(tween_js + caption_tweens),
     }
     for marker, value in replacements.items():
