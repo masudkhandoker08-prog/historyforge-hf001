@@ -1,4 +1,5 @@
 name: Sarah Geer HyperFrames Render
+# QA rerun after correcting overlap and score-level findings
 
 on:
   push:
