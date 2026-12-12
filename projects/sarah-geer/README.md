@@ -36,6 +36,10 @@ npx hyperframes preview
 npx hyperframes render -c index.html -o Sarah_Geer_Cold_Case.mp4
 ```
 
+## CI status
+
+The default-branch GitHub Actions workflow validates this production branch and runs the HyperFrames render when the exact master WAV is added.
+
 ## Quality gates
 
 1. Voiceover file exists, is a valid WAV and is approximately 73.05 seconds.
