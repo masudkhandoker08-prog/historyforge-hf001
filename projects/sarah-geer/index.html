@@ -12,7 +12,13 @@
     .scene-media { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; opacity: 0; }
     .scene-still { object-position: center 34%; }
     .grade { position: absolute; inset: 0; z-index: 20; pointer-events: none; background: linear-gradient(180deg, rgba(5,8,13,.28) 0%, rgba(5,8,13,0) 26%, rgba(5,8,13,.06) 64%, rgba(5,8,13,.42) 100%); }
-    .grain { position: absolute; inset: 0; z-index: 21; pointer-events: none; opacity: .055; background-image: url("assets/texture/grain.png"); background-size: 320px 320px; mix-blend-mode: soft-light; }
+    .grain { position: absolute; inset: 0; z-index: 21; pointer-events: none; opacity: .045; background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.10) 0px, rgba(255,255,255,.10) 1px, transparent 1px, transparent 3px); mix-blend-mode: soft-light; }
+    .family-graphic { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: radial-gradient(ellipse at 50% 42%, #26384a 0%, #101924 58%, #080c12 100%); padding: 180px 100px; }
+    .family-kicker { font-size: 26px; letter-spacing: 6px; color: #d8b978; font-weight: 800; margin-bottom: 42px; }
+    .family-node { width: 720px; padding: 28px 20px; border: 2px solid rgba(222,190,124,.65); color: #f5f2eb; text-align: center; font-size: 35px; font-weight: 800; letter-spacing: 2px; background: rgba(8,12,18,.48); }
+    .family-highlight { color: #e0bd77; border-color: #e0bd77; }
+    .family-connector { width: 2px; height: 46px; background: #d8b978; }
+    .family-footnote { margin-top: 38px; font-size: 16px; letter-spacing: 2px; color: rgba(245,242,235,.7); }
     .title-block { position: absolute; z-index: 30; left: 90px; right: 90px; top: 430px; opacity: 0; text-align: center; }
     .eyebrow { font-size: 24px; letter-spacing: 7px; font-weight: 700; color: #d8b978; text-transform: uppercase; margin-bottom: 30px; }
     .headline { font-size: 76px; line-height: .98; letter-spacing: -2px; font-weight: 900; text-transform: uppercase; text-wrap: balance; }
@@ -45,8 +51,7 @@
     <!-- CAPTION_CLIPS -->
     <div class="grade"></div>
     <div class="grain"></div>
-    <div id="sarah-credit" class="clip photo-credit" data-start="7.5" data-duration="10" data-track-index="7">PHOTO: SONOMA COUNTY DISTRICT ATTORNEY'S OFFICE VIA ABC NEWS</div>
-    <div id="arrest-credit" class="clip photo-credit" data-start="58" data-duration="9" data-track-index="7">JULY 2024 ARREST PHOTO · CLOVERDALE POLICE DEPARTMENT VIA ABC NEWS</div>
+    <!-- PHOTO_CREDITS -->
     <audio id="narration" class="clip" data-start="0" data-duration="73.05" data-track-index="30" data-volume="1" src="assets/audio/sarah-geer-voiceover.wav"></audio>
     <audio id="score" class="clip" data-start="0" data-duration="73.05" data-track-index="31" data-volume="0.18" src="assets/audio/score.wav"></audio>
   </div>
