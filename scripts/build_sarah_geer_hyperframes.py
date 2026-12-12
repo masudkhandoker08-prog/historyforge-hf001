@@ -105,7 +105,7 @@ def main():
       <div class="family-node">FAMILY TREE ANALYSIS</div>
       <div class="family-connector"></div>
       <div class="family-node family-highlight">FOUR BROTHERS</div>
-      <div class="family-footnote">EDITORIAL EXPLANATION · NOT AN FBI DOCUMENT</div>
+      
     </div>"""
         else:
             tag = "video" if kind == "video" else "img"
