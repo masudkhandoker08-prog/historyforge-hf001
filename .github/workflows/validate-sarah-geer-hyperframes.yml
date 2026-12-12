@@ -1,0 +1,50 @@
+name: Validate Sarah Geer HyperFrames Project
+
+on:
+  push:
+    branches: [sarah-geer-hyperframes]
+    paths:
+      - "projects/sarah-geer/**"
+      - "scripts/build_sarah_geer_hyperframes.py"
+      - ".github/workflows/validate-sarah-geer-hyperframes.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-project:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: sarah-geer-hyperframes
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile the scene and caption builder
+        run: python -m py_compile scripts/build_sarah_geer_hyperframes.py
+      - name: Validate project manifest and composition contract
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("projects/sarah-geer")
+          package = json.loads((root / "package.json").read_text())
+          html = (root / "index.html").read_text()
+          required = [
+              'data-composition-id="main"',
+              'data-duration="73.05"',
+              'data-width="1080"',
+              'data-height="1920"',
+              'id="narration"',
+              'id="score"',
+              '<!-- SCENE_CLIPS -->',
+              '<!-- CAPTION_CLIPS -->',
+              '<!-- PHOTO_CREDITS -->',
+              '<!-- TIMELINE_TWEENS -->',
+          ]
+          missing = [item for item in required if item not in html]
+          assert not missing, f"Missing composition contract items: {missing}"
+          assert package["dependencies"]["hyperframes"] == "latest"
+          print("Project manifest and HyperFrames composition placeholders: OK")
+          PY
