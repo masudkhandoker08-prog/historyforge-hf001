@@ -5,7 +5,8 @@ on:
   push:
     branches: [sarah-geer-hyperframes]
     paths:
-      - "projects/sarah-geer/assets/audio/sarah-geer-voiceover.wav"
+      - "projects/sarah-geer/assets/audio/Generated Audio December 12, 2026 - 9_41AM.wav"
+      - ".github/workflows/render-sarah-geer-hyperframes.yml"
 
 permissions:
   contents: read
@@ -44,7 +45,7 @@ jobs:
         working-directory: projects/sarah-geer
         run: |
           set -euo pipefail
-          AUDIO="assets/audio/sarah-geer-voiceover.wav"
+          AUDIO="assets/audio/Generated Audio December 12, 2026 - 9_41AM.wav"
           test -s "$AUDIO" || { echo "::error::Upload the exact 73.05-second voiceover to $AUDIO"; exit 1; }
           DURATION=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$AUDIO")
           python -c "d=float('$DURATION'); print(f'Master VO: {d:.2f}s'); assert abs(d-73.05) <= 0.35, f'Unexpected voiceover length: {d:.2f}s'"
