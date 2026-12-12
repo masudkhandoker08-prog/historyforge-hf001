@@ -1,4 +1,5 @@
 name: Sarah Geer HyperFrames Render
+# Re-run after correcting the B-roll label safe-zone position
 # Re-run after production composition QA fixes (2026-12-12).
 # QA rerun after correcting overlap and score-level findings
 
