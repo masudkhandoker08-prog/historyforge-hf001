@@ -1,7 +1,7 @@
 name: Sarah Geer HyperFrames Render
 # Re-run after correcting the B-roll label safe-zone position
 # Re-run after production composition QA fixes (2026-12-12).
-# Retry full documentary revision after fixing scene-builder indentation
+# Retry full documentary revision with timed native media layers
 
 on:
   push:
