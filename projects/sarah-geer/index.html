@@ -26,7 +26,7 @@
     .paper-sheet:before { content:""; position:absolute; inset:0; pointer-events:none; opacity:.20; background:repeating-linear-gradient(0deg,transparent 0 5px,rgba(70,54,31,.12) 6px,transparent 7px); }
     .paper-kicker { position:relative; border-bottom:2px solid #39342c; padding-bottom:16px; font-size:19px; font-weight:900; letter-spacing:4px; text-align:center; }
     .paper-photo-frame { position:relative; margin:34px auto 30px; width:620px; height:640px; padding:18px; background:#f7f2e7; transform:rotate(-1.2deg); box-shadow:0 12px 28px rgba(42,32,18,.22); }
-    .paper-photo { width:100%; height:100%; object-fit:cover; object-position:center 30%; filter:sepia(.12) contrast(1.03); }
+    .paper-photo { width:100%; height:100%; background-size:cover; background-position:center 30%; filter:sepia(.12) contrast(1.03); }
     .paper-headline { position:relative; margin:22px 8px 12px; font-size:54px; line-height:.98; font-weight:950; letter-spacing:-1.8px; text-align:center; text-transform:uppercase; }
     .paper-detail { position:relative; margin:0 20px; font-size:20px; line-height:1.35; font-weight:700; text-align:center; letter-spacing:.5px; }
     .paper-stamp { position:absolute; right:42px; bottom:35px; padding:10px 14px; border:3px solid #8c302b; color:#8c302b; font-size:16px; font-weight:900; letter-spacing:2px; transform:rotate(-8deg); }
@@ -34,7 +34,7 @@
     .footage-scene { background:#080c12; }
     .footage-video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
     .footage-shade { position:absolute; inset:0; background:linear-gradient(180deg,rgba(4,7,11,.12),rgba(4,7,11,.08) 42%,rgba(4,7,11,.62)); }
-    .footage-paper-label { position:absolute; left:70px; right:70px; top:245px; padding:24px 28px 20px; background:#e9e0ce; color:#26231f; clip-path:polygon(0 2%,98% 0,100% 95%,2% 100%); transform:rotate(-1deg); box-shadow:0 16px 35px rgba(0,0,0,.25); }
+    .footage-paper-label { opacity:0; position:absolute; left:70px; right:70px; top:245px; padding:24px 28px 20px; background:#e9e0ce; color:#26231f; clip-path:polygon(0 2%,98% 0,100% 95%,2% 100%); transform:rotate(-1deg); box-shadow:0 16px 35px rgba(0,0,0,.25); }
     .footage-paper-label strong { display:block; font-size:32px; letter-spacing:2px; font-weight:950; }
     .footage-paper-label small { display:block; margin-top:10px; font-size:15px; letter-spacing:3px; font-weight:900; color:#8c302b; }
     .paper-board { display:grid; place-items:center; background:radial-gradient(ellipse at 50% 42%,#283443 0%,#101720 65%,#080c12 100%); }
