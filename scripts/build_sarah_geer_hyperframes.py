@@ -205,10 +205,8 @@ def main():
             f'{{ opacity: 1, y: 0, scale: 1, duration: 0.10, ease: "power3.out" }}, {start:.3f});'
         )
 
-    # Small editorial label identifies illustrative stock footage; it never calls it actual case footage.
+    # Footage wrappers carry their own visible illustrative-b-roll label.
     labels = []
-    for i, (slug, kind, src, label) in enumerate(scenes):
-        # Footage wrappers carry their own visible illustrative-b-roll label.
 
     # Reveal the opening and the final verdict; the word captions remain separate, with no box.
     tween_js.extend([
