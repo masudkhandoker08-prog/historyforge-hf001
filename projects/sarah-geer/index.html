@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1080, initial-scale=1">
+  <title>Sarah Geer — The Cigarette That Solved a 44-Year-Old Murder</title>
+  <script src="node_modules/gsap/dist/gsap.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hidden; background: #080c12; }
+    #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #080c12; color: #f5f2eb; font-family: Inter, Arial, sans-serif; }
+    .scene-media { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; opacity: 0; }
+    .scene-still { object-position: center 34%; }
+    .grade { position: absolute; inset: 0; z-index: 20; pointer-events: none; background: linear-gradient(180deg, rgba(5,8,13,.28) 0%, rgba(5,8,13,0) 26%, rgba(5,8,13,.06) 64%, rgba(5,8,13,.42) 100%); }
+    .grain { position: absolute; inset: 0; z-index: 21; pointer-events: none; opacity: .055; background-image: url("assets/texture/grain.png"); background-size: 320px 320px; mix-blend-mode: soft-light; }
+    .title-block { position: absolute; z-index: 30; left: 90px; right: 90px; top: 430px; opacity: 0; text-align: center; }
+    .eyebrow { font-size: 24px; letter-spacing: 7px; font-weight: 700; color: #d8b978; text-transform: uppercase; margin-bottom: 30px; }
+    .headline { font-size: 76px; line-height: .98; letter-spacing: -2px; font-weight: 900; text-transform: uppercase; text-wrap: balance; }
+    .date-line { margin-top: 28px; font-size: 25px; letter-spacing: 4px; color: #e4dfd4; font-weight: 600; }
+    .word-caption { position: absolute; z-index: 40; left: 105px; right: 205px; bottom: 620px; min-height: 92px; display: flex; align-items: center; justify-content: center; text-align: center; opacity: 0; color: #f8f5ef; font-size: 66px; line-height: 1.05; font-weight: 900; letter-spacing: .2px; text-transform: uppercase; text-shadow: 0 2px 5px rgba(0,0,0,.35); }
+    .word-caption.emphasis { color: #e0bd77; }
+    .case-label { position: absolute; z-index: 31; left: 88px; right: 88px; top: 345px; text-align: center; font-size: 24px; letter-spacing: 5px; font-weight: 700; color: #e4dfd4; opacity: 0; }
+    .verdict { position: absolute; z-index: 35; left: 80px; right: 80px; top: 560px; text-align: center; opacity: 0; }
+    .verdict-kicker { font-size: 24px; letter-spacing: 7px; color: #d8b978; font-weight: 800; }
+    .verdict-main { margin-top: 28px; font-size: 100px; line-height: .95; font-weight: 900; letter-spacing: -2px; }
+    .verdict-sub { margin-top: 25px; font-size: 34px; line-height: 1.15; font-weight: 700; letter-spacing: 2px; }
+    .photo-credit { position: absolute; z-index: 32; left: 78px; right: 78px; bottom: 470px; text-align: center; font-size: 17px; letter-spacing: 1.3px; color: rgba(245,242,235,.82); opacity: 0; }
+    .section-mark { position: absolute; z-index: 32; left: 90px; top: 355px; font-size: 22px; letter-spacing: 5px; color: #e1c27f; font-weight: 800; opacity: 0; }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="73.05" data-width="1080" data-height="1920">
+    <!-- SCENE_CLIPS -->
+    <div id="opening-title" class="clip title-block" data-start="0" data-duration="5.4" data-track-index="5">
+      <div class="eyebrow">A 44-Year Cold Case</div>
+      <div class="headline">The Cigarette<br>That Solved a Murder</div>
+      <div class="date-line">CLOVERDALE, CALIFORNIA · 1982</div>
+    </div>
+    <div id="case-location" class="clip case-label" data-start="5.4" data-duration="5.0" data-track-index="5">CLOVERDALE, CALIFORNIA · MAY 23, 1982</div>
+    <div id="verdict-card" class="clip verdict" data-start="67.0" data-duration="6.05" data-track-index="6">
+      <div class="verdict-kicker">SONOMA COUNTY · 2026</div>
+      <div class="verdict-main">GUILTY</div>
+      <div class="verdict-sub">LIFE WITHOUT<br>THE POSSIBILITY OF PAROLE</div>
+    </div>
+    <!-- CAPTION_CLIPS -->
+    <div class="grade"></div>
+    <div class="grain"></div>
+    <div id="sarah-credit" class="clip photo-credit" data-start="7.5" data-duration="10" data-track-index="7">PHOTO: SONOMA COUNTY DISTRICT ATTORNEY'S OFFICE VIA ABC NEWS</div>
+    <div id="arrest-credit" class="clip photo-credit" data-start="58" data-duration="9" data-track-index="7">JULY 2024 ARREST PHOTO · CLOVERDALE POLICE DEPARTMENT VIA ABC NEWS</div>
+    <audio id="narration" class="clip" data-start="0" data-duration="73.05" data-track-index="30" data-volume="1" src="assets/audio/sarah-geer-voiceover.wav"></audio>
+    <audio id="score" class="clip" data-start="0" data-duration="73.05" data-track-index="31" data-volume="0.18" src="assets/audio/score.wav"></audio>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    <!-- TIMELINE_TWEENS -->
+    window.__timelines["main"] = tl;
+  </script>
+</body>
+</html>
