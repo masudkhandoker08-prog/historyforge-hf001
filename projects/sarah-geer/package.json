@@ -1,0 +1,16 @@
+{
+  "name": "sarah-geer-hyperframes",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Sarah Geer true-crime documentary short built with HyperFrames",
+  "scripts": {
+    "doctor": "hyperframes doctor --json",
+    "check": "hyperframes check --json",
+    "preview": "hyperframes preview",
+    "render": "hyperframes render -c index.html -o Sarah_Geer_Cold_Case.mp4"
+  },
+  "dependencies": {
+    "gsap": "^3.14.2",
+    "hyperframes": "latest"
+  }
+}
