@@ -40,7 +40,7 @@ ffmpeg -y \
   -f lavfi -i "sine=frequency=55:sample_rate=48000:duration=73.05" \
   -f lavfi -i "sine=frequency=82.41:sample_rate=48000:duration=73.05" \
   -f lavfi -i "sine=frequency=110:sample_rate=48000:duration=73.05" \
-  -filter_complex "[0:a]lowpass=f=130,volume=0.030[a];[1:a]lowpass=f=240,volume=0.018[b];[2:a]lowpass=f=420,volume=0.008[c];[a][b][c]amix=inputs=3:normalize=0,aecho=0.8:0.12:110|210:0.08|0.04,afade=t=in:st=0:d=2,afade=t=out:st=68:d=5,alimiter=limit=0.25" \
+  -filter_complex "[0:a]lowpass=f=130,volume=0.18[a];[1:a]lowpass=f=240,volume=0.12[b];[2:a]lowpass=f=420,volume=0.08[c];[a][b][c]amix=inputs=3:normalize=0,volume=2.0,aecho=0.8:0.12:110|210:0.08|0.04,afade=t=in:st=0:d=2,afade=t=out:st=68:d=5,alimiter=limit=0.25" \
   -c:a pcm_s16le assets/audio/score.wav
 
 cd "$ROOT"
