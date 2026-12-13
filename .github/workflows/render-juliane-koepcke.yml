@@ -39,7 +39,7 @@ jobs:
           from PIL import Image
           source = Image.open('public/archive/times-news-1972-01-06.png')
           width, height = source.size
-          article = source.crop((int(width * 0.33), int(height * 0.26), int(width * 0.68), int(height * 0.64)))
+          article = source.crop((int(width * 0.33), int(height * 0.20), int(width * 0.68), int(height * 0.64)))
           article.save('public/archive/times-news-article.png')
           PY
           test -s public/archive/times-news-article.png
