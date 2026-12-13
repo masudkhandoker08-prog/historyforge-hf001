@@ -47,3 +47,29 @@ Branch: juliane-koepcke-documentary
 ## Build status
 
 This file records research leads only. It does not mean image files have been downloaded, cleared for reuse, or added to the render. No final video render is complete at this stage.
+
+
+## Verified reusable Commons assets (checked 13 December 2026)
+
+7. **Approximate LANSA Flight 508 route map**
+   - File page: https://commons.wikimedia.org/wiki/File:LANSA-Flug_508.svg
+   - Licence: CC BY-SA 3.0.
+   - Author credit: Urutseg (underlying Peru map); derivative work by NNW.
+   - Use: route-map insert; attribute the author(s), link the licence, and note any edits. Share-alike obligations apply to adapted versions.
+
+8. **Aircraft door attributed to the crashed Flight 508 aircraft**
+   - File page: https://commons.wikimedia.org/wiki/File:LANSA-Flight_508-door-1.jpg
+   - Photographer/author: Schoenitzer; own work, dated 21 September 2004.
+   - Licence: CC BY-SA 3.0 (also offered under GFDL and other listed CC BY-SA versions).
+   - Use: documentary aftermath detail, with attribution and licence link. Do not imply the photographed door is still at the crash site; Commons describes it as reused in a building.
+
+9. **Second view of the aircraft door**
+   - File page: https://commons.wikimedia.org/wiki/File:LANSA-Flight_508-door-2.jpg
+   - Same photographer and licence family; verify the file page metadata at download time and credit accordingly.
+
+## Rights decision
+
+- The route SVG and aircraft-door photograph are viable for production subject to visible/end-credit attribution and compliance with CC BY-SA.
+- The post-rescue Life Magazine clipping image is not cleared for reuse. Do not include it in the edit unless permission or a clear licence is obtained.
+- The Juliane Koepcke Commons category currently lists contemporary 2019 award-ceremony photographs, not the key 1971 rescue portrait. Do not misrepresent those contemporary photos as archival crash-era imagery.
+- For the 1971 Juliane portraits and rescue image, use a rights-cleared alternative or a respectful non-photographic graphic treatment until permission is confirmed.
