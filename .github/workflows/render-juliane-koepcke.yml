@@ -27,6 +27,14 @@ jobs:
           node-version: 20
       - name: Install dependencies
         run: npm install
+      - name: Prepare original 1972 newspaper scan
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+          mkdir -p public/archive
+          curl -fL --retry 3 -A "Mozilla/5.0" "https://tfpl.sfo2.digitaloceanspaces.com/Newspapers/Times-News_TF286/PDF/1972_01_06.pdf" -o /tmp/times-news-1972-01-06.pdf
+          pdftoppm -f 1 -l 1 -r 160 -png -singlefile /tmp/times-news-1972-01-06.pdf public/archive/times-news-1972-01-06
+          test -s public/archive/times-news-1972-01-06.png
       - name: Render 57-second documentary
         run: npx remotion render src/index.ts JulianeKoepcke out/The_Girl_Who_Fell_From_The_Sky.mp4 --codec=h264 --audio-codec=aac
       - name: Upload final MP4
