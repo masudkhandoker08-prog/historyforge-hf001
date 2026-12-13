@@ -48,13 +48,17 @@ Branch: juliane-koepcke-documentary
 
 ## Real newspaper scan used in the revised edit
 
-8. **Elk City Daily News, 5 January 1972, page 5**
-   - Archive record: https://gateway.okhistory.org/ark:/67531/metadc2369866/m1/5/
-   - High-resolution page image: https://gateway.okhistory.org/ark:/67531/metadc2369866/m1/5/high_res/
-   - The page contains the contemporary UPI report headed “German Girl Tells of Plane Accident.”
-   - Use the real scanned page and camera zoom; do not recreate its headline or body text.
-   - The archive catalogue identifies the page as 5 January 1972. A printed/OCR date on the scan may be imperfect; use the archive catalogue date in the source caption.
+8. **Times-News, Twin Falls, Idaho, 6 January 1972, page 1**
+   - Public digitized PDF: https://tfpl.sfo2.digitaloceanspaces.com/Newspapers/Times-News_TF286/PDF/1972_01_06.pdf
+   - The front page contains the contemporary UPI report and the headline “Survives Kin hack to plane in jungle.”
+   - The GitHub render workflow downloads the original PDF and rasterizes page 1 locally before rendering. The edit uses this real scan, not a recreated newspaper layout.
+   - Credit in the video: Times-News, Twin Falls, Idaho, 6 January 1972. The PDF is hosted by the Twin Falls Public Library / Idaho State Historical Society.
    - Reuse rights are not explicitly stated in the retrieved page metadata. Keep source attribution visible and verify reuse terms before public release.
+
+9. **Secondary archive lead — Elk City Daily News, 5 January 1972, page 5**
+   - Archive record: https://gateway.okhistory.org/ark:/67531/metadc2369866/m1/5/
+   - The page contains the contemporary UPI report headed “German Girl Tells of Plane Accident.” The high-resolution endpoint did not load reliably in the Remotion runner, so it is not used in the current MP4.
+   - Reuse rights are not explicitly stated in the retrieved page metadata.
 
 ## Additional historical reporting / photo leads — reference only unless rights are cleared
 
