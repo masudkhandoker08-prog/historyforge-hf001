@@ -267,7 +267,7 @@ const Ending: React.FC = () => (
       PANGUANA 1971: MARIA / HANS-WILHELM KOEPCKE, CC BY-SA 3.0 • ROUTE MAP: URUTSEG / NNW, CC BY-SA 3.0 • AIRCRAFT DOOR: SCHOENITZER, CC BY-SA 3.0 • RAINFOREST: SHAO, CC BY-SA 3.0 • RIVER: VRATISLAV S, CC0 • JULIANE 2019: CANCILLERÍA DEL PERÚ, CC BY-SA 2.0 • NEWSPAPER: ELK CITY DAILY NEWS, 5 JAN 1972
     </div>
   </Fade>
-};
+);
 
 const scenes = [
   {id: 'hook', from: 0, duration: 120, Comp: Hook},
