@@ -1,86 +1,59 @@
 # Juliane Koepcke — The Girl Who Fell from the Sky
-## Production brief v1
+## Revised documentary production brief
 
-**Status:** Pre-production / research-checked  
-**Format:** 9:16, 1080x1920, 30fps  
-**Target runtime:** 60–70 seconds  
-**Visual reference:** user-provided *Under the Sea* draft (30s)  
-**Visual rule:** NO stock video footage. Build the entire film from still photographs, archival images, newspaper clippings, maps, typography, icons and motion graphics.
+**Format:** 9:16, 1080×1920, 30fps  
+**Narration / runtime:** User-provided voiceover, 57 seconds  
+**Reference:** User-provided *Under the Sea* video — use it as a presentation/editing reference, not as a template to copy.  
+**Visual rule:** No stock video footage. The story is carried by still photographs, verified archival material, real newspaper scans, and restrained camera movement.
 
-## Locked visual language from the reference
-- Deep navy / midnight-blue textured background.
-- Restrained palette: off-white, cyan and signal yellow; red only for danger/stamp accents.
-- Minimal flat map and iconography.
-- Animated route lines, glowing nodes, timeline ticks, labels and number callouts.
-- Bold condensed uppercase typography; short on-screen phrases only.
-- Smooth, deliberate camera pans/zooms and graphic transitions.
-- Image cards and newspaper clippings should feel integrated into the same graphic world, not like a slideshow.
-- No stock footage, no unnecessary 3D, no subtitle box, no visible countdown bar.
+## Corrected visual direction
 
-## Research-grounded narration draft (approx. 135 words)
+The documentary must feel like a researched documentary assembled from visual evidence — not a motion-graphics explainer.
 
-**THE GIRL WHO FELL FROM THE SKY**
+- Real still images and archival photographs are the primary visuals.
+- Use actual newspaper page scans and crop/zoom into the relevant article; do not invent headlines or create fake newspaper pages.
+- Use the route map only where it helps explain the flight path.
+- Use gentle Ken Burns-style pans and push-ins on photographs and documents.
+- Use minimal labels, dates, source captions and a few short typographic emphasis moments.
+- No animated stick-seat, cartoon storm, drawn jungle leaves, vector hut, large animated day counter, or full-screen infographic scenes.
+- No stock video, no 3D reconstruction, no fake social-media posts, no subtitle box, and no countdown bar.
+- Social-media visuals are not relevant to this 1971 story; do not invent any.
 
-Christmas Eve, 1971. Seventeen-year-old Juliane Koepcke was flying over Peru with her mother when a violent storm hit.
+## Locked 57-second story structure
 
-Then the aircraft broke apart.
+| Time | Story beat | Main visual treatment |
+|---|---|---|
+| 0–4s | Hook | 1971 Panguana research-station photograph; restrained title overlay |
+| 4–10s | Flight 508 | Real route-map image, with Lima → Pucallpa and date labels |
+| 10–16s | Storm / breakup | Real photograph of a surviving aircraft part, accurately captioned as photographed in 2004; no fabricated crash scene |
+| 16–22s | The fall | Rainforest still with one factual altitude callout; slow push-in |
+| 22–29s | Waking injured and alone | Rainforest still, restrained factual labels; no illustrated jungle animation |
+| 29–36s | Her father's advice | Real river photograph; slow pan and a short “Follow the water” title |
+| 36–43s | Eleven days | Rainforest / river stills, with one simple “11 days” emphasis; no animated countdown |
+| 43–52s | Rescue reaches the press | Actual 5 January 1972 newspaper page scan from the Elk City Daily News archive; camera moves from full page to the real headline/article |
+| 52–57s | Payoff | Clearly labelled 2019 photograph of Juliane Koepcke; concise closing line and image/source credits |
 
-Still strapped to her seat, Juliane fell nearly three kilometres toward the Amazon rainforest.
+## Asset and rights notes
 
-She woke the next morning on the forest floor. Her collarbone was broken. She had a concussion, deep cuts—and no sign of her mother.
-
-Alone, injured and without her glasses, she remembered advice from her father, a rainforest biologist: find a stream and follow it. It could lead to people.
-
-For days, she pushed through the jungle, following the water.
-
-By around the tenth day, she found a small shelter beside a river. The next morning, local men discovered her and took her to safety.
-
-After eleven days in the Amazon, Juliane Koepcke had survived.
-
-## Scene plan
-
-| Time | Story beat | Still-image / graphic treatment | Motion |
-|---|---|---|---|
-| 0–4s | Hook | Deep-blue map texture; tiny aircraft-seat icon drops toward a rainforest canopy silhouette; title: “3 KM. ONE SURVIVOR.” | Map push-in; route line snaps downward; glowing impact pulse |
-| 4–10s | Christmas Eve 1971 | Archival-style still of a 1970s passenger aircraft; date and route Lima → Pucallpa | Photo card slides in; route line draws across Peru map |
-| 10–17s | Storm / breakup | Storm-cloud still image, lightning graphic, aircraft silhouette separated into simple graphic fragments | Quick light flash; fragments move apart; no crash footage |
-| 17–24s | The fall / waking | Archival portrait of Juliane where licensed/verified; seat-row illustration and altitude marker “~3,000 METRES” | Controlled downward camera move; hard cut to forest-floor still |
-| 24–32s | Injuries / alone | Documentary stills of rainforest floor; restrained medical-style labels: “BROKEN COLLARBONE / CONCUSSION” | Labels appear one at a time; slow image push |
-| 32–41s | Father’s advice | Minimal creek-to-river map diagram; text: “FOLLOW THE WATER” | Cyan line draws from stream to river; glowing node travels along it |
-| 41–50s | Days in the jungle | Layered still images: river, wet foliage, muddy path; day markers advance without inventing exact daily events | Parallax on stills; timeline nodes illuminate |
-| 50–58s | Shelter / discovery | Still image of a simple riverside shelter; newspaper clipping treatment for the rescue report | Paper clipping unfolds; headline highlight; slow push-in |
-| 58–66s | Rescue / payoff | Verified archival rescue/hospital photograph if rights permit; otherwise use a neutral still-photo frame and map endpoint | Route reaches settlement; map zoom out; final title card |
-| 66–70s | Closing line | “SHE SURVIVED THE FALL. THEN SHE FOUGHT HER WAY OUT.” | Typography resolves; music releases |
-
-## Asset checklist
-1. Verified archival portrait(s) of Juliane Koepcke, ideally from her own archive or reputable editorial archives.
-2. Verified 1971 LANSA / Lockheed L-188 Electra aircraft photograph (avoid implying a generic aircraft image is the actual plane).
-3. Peru map with Lima and Pucallpa accurately marked.
-4. Rainforest still images (not video); use properly licensed stills and do not label generic rainforest photos as the exact crash site.
-5. Period newspaper clipping(s) from 1971–72 with date, publication and legible provenance.
-6. Verified rescue / hospital photograph if licensing permits.
-7. Custom SVG graphics: aircraft-seat icon, flight route, stream-to-river diagram, day timeline, newspaper frame, date and location labels.
+- Panguana-1971.jpg is a photograph of the Panguana biological research station, not a portrait of Juliane or the crash site. Label it accurately.
+- The LANSA Flight 508 route map is CC BY-SA 3.0; credit Urutseg / NNW.
+- The aircraft-door photograph is an artifact attributed to Flight 508, photographed by Schoenitzer in 2004. It shows the door later reused in a building; do not present it as crash-site footage.
+- Rainforest and river photographs are illustrative locations, not confirmed photographs of the exact crash site.
+- The newspaper scan is a real digitized page from the Elk City Daily News, catalogued as 5 January 1972, page 5, by the Gateway to Oklahoma History. Do not recreate or alter its headline. Verify reuse terms before public release.
+- The 2019 Juliane photograph is contemporary, not an event-era image; label its date clearly.
+- Do not use the Life Magazine rescue photograph or other rights-restricted archival portraits unless permission or a clear licence is confirmed.
 
 ## Accuracy guardrails
-- Juliane was 17, not 16.
-- The flight was LANSA Flight 508, from Lima toward Pucallpa, Peru, on 24 December 1971.
-- Describe her as remaining strapped to her seat as the aircraft broke apart; do not depict a deliberate parachute-like freefall.
-- Reports describe a fall of roughly 3 km / 10,000 feet; use “nearly 3 kilometres” rather than a falsely precise figure.
-- Her father’s advice was to follow a stream toward larger waterways and potential human settlement.
-- Sources differ in how they describe the exact trekking/rescue duration; the well-established summary is that she was found after eleven days. Avoid claiming a precise hour or exact day-count sequence in intermediate graphics.
-- Avoid saying her mother died instantly in the crash. Keep the mother’s fate out of the short narration unless separately researched and carefully explained.
-- Never fabricate newspaper headlines, social-media comments, quotations, or source documents. If a clipping is recreated for design, label it as a graphic recreation and preserve the real publication/date only when verified.
 
-## Source basis for fact-check
-- ABC News Australia, 2 Oct 2022: https://www.abc.net.au/news/2022-10-02/the-girl-who-fell-3km-into-the-amazon-and-survived/101413154
-- The Washington Post, 14 Jun 2023: https://www.washingtonpost.com/history/2023/06/14/juliane-koepcke-missing-plane-crash-colombia/
-- CNN transcript, 2 Jul 2009: https://transcripts.cnn.com/show/cnr/date/2009-07-02/segment/05
-- Juliane Koepcke’s first-person account, Reader’s Digest / Wings of Hope archive: https://archive.wingsofhope.ngo/nightmare-in-the-jungle/
+- Juliane was 17.
+- LANSA Flight 508 was travelling from Lima toward Pucallpa on 24 December 1971.
+- Describe the aircraft as breaking apart in the storm; do not stage a fictional crash sequence.
+- Use “nearly 3 kilometres” rather than a falsely precise altitude.
+- Her father's advice was to follow a stream toward larger waterways and people.
+- She was found after eleven days; avoid inventing an exact day-by-day route or precise hour.
+- Do not say her mother died instantly.
+- Keep injury wording consistent with the verified narration and sources.
 
-## Build / QA requirements
-- Each scene must use still-image assets and vector motion graphics only; no video clips or stock footage.
-- Motion must be authored scene-by-scene; avoid static slideshow pacing.
-- Preserve the reference’s dark-blue map / line / typography design language.
-- Captions, if used, should be word-by-word and integrated cleanly without a box; keep lower safe area uncluttered.
-- Music and SFX must support the narration without overpowering it.
-- Final render: 1080x1920, 30fps, H.264/AAC; verify duration, audio, scene transitions, spelling, facts and image provenance before calling it complete.
+## Final QA
+
+The final MP4 must be exactly voiceover-led, 1080×1920, 30fps, H.264/AAC. Check every image's provenance, newspaper headline accuracy, source credits, safe zones, audio balance, scene continuity, and the complete 57-second duration. Do not call it final until the rendered MP4 has been opened and reviewed.
