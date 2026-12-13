@@ -164,7 +164,7 @@ const Fall: React.FC = () => (
 // 00:22–00:29 — Documentary stills remain the main visual; no drawn jungle character or leaf animation.
 const Alone: React.FC = () => (
   <Fade>
-    <Photo src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Amazonie_jt01.png" dark={0.48} position="center" zoom={1.1}/>
+    <Photo src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Amazonie_jt01.png" dark={0.56} position="center" zoom={1.1}/>
     <Eyebrow>THE NEXT MORNING</Eyebrow>
     <Headline top={285} size={88}>SHE WOKE UP<br/>ALONE</Headline>
     <div style={{
@@ -179,7 +179,7 @@ const Alone: React.FC = () => (
         }}>{item}</div>
       ))}
     </div>
-    <SourceLine>ILLUSTRATIVE AMAZON RAINFOREST STILL • JOEL TAKV • CC BY-SA 2.5</SourceLine>
+    <SourceLine>AMAZON RAINFOREST & RIVER • AERIAL PHOTO • JOEL TAKV • CC BY-SA 2.5</SourceLine>
   </Fade>
 );
 
@@ -214,7 +214,10 @@ const Days: React.FC = () => (
 // 00:43–00:52 — The actual 1972 newspaper page replaces the fabricated clipping.
 const Newspaper: React.FC = () => {
   const f = useCurrentFrame();
-  const z = interpolate(f, [0, 80, 270], [1.0, 1.28, 1.6], clamp);
+  const pageOpacity = interpolate(f, [0, 80, 92], [1, 1, 0], clamp);
+  const articleOpacity = interpolate(f, [80, 92, 270], [0, 1, 1], clamp);
+  const pageZoom = interpolate(f, [0, 80], [1.0, 1.08], clamp);
+  const articleZoom = interpolate(f, [92, 270], [1.0, 1.04], clamp);
   return (
     <Fade>
       <AbsoluteFill style={{background: '#101b27'}}/>
@@ -226,15 +229,14 @@ const Newspaper: React.FC = () => {
       }}>
         <Img src={staticFile('archive/times-news-1972-01-06.png')} style={{
           position: 'absolute', width: '100%', height: '100%',
-          objectFit: 'contain', transform: `scale(${z})`,
-          transformOrigin: '50% 32%',
+          objectFit: 'contain', opacity: pageOpacity, transform: `scale(${pageZoom})`,
+        }}/>
+        <Img src={staticFile('archive/times-news-article.png')} style={{
+          position: 'absolute', width: '100%', height: '100%',
+          objectFit: 'contain', opacity: articleOpacity, transform: `scale(${articleZoom})`,
         }}/>
       </div>
-      <div style={{
-        position: 'absolute', bottom: 185, left: 60, right: 60, textAlign: 'center',
-        color: C.white, fontSize: 20, fontWeight: 800, letterSpacing: 2,
-      }}>“SURVIVES KIN HACK TO PLANE IN JUNGLE”</div>
-      <SourceLine>TIMES-NEWS • TWIN FALLS, IDAHO • 6 JANUARY 1972 • PAGE 1</SourceLine>
+      <SourceLine>TIMES-NEWS • TWIN FALLS, IDAHO • 6 JANUARY 1972 • PAGE 1 • UPI</SourceLine>
     </Fade>
   );
 };
