@@ -39,7 +39,7 @@ const Seat:React.FC<{y:number}> = ({y})=><svg viewBox="0 0 240 260" width="240" 
 
 const Hook:React.FC=()=>{
  const f=useCurrentFrame(); const y=interpolate(f,[0,80],[0,370],clamp);
- return <Fade><Label>AN INCREDIBLE TRUE STORY</Label><Big top={245} size={76}>THE GIRL WHO<br/>FELL FROM THE SKY</Big>
+ return <Fade><Img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Panguana-1971.jpg" style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',filter:'brightness(.38) saturate(.65)'}}/><AbsoluteFill style={{background:'linear-gradient(180deg,rgba(3,11,22,.7),rgba(3,11,22,.12) 48%,#071426 100%)'}}/><Label>AN INCREDIBLE TRUE STORY</Label><Big top={245} size={76}>THE GIRL WHO<br/>FELL FROM THE SKY</Big>
  <div style={{position:'absolute',top:610,left:0,right:0,height:750,background:'linear-gradient(180deg,transparent,#092a3a 60%,#071426)'}}/>
  <Seat y={690+y}/><div style={{position:'absolute',top:1420,left:0,right:0,textAlign:'center',fontSize:26,color:C.yellow,letterSpacing:5,fontWeight:800}}>AND SOMEHOW… SHE LIVED</div>
  </Fade>;
@@ -52,7 +52,7 @@ const Flight:React.FC=()=> <Fade><Label>CHRISTMAS EVE • 1971</Label><Big top={
  <div style={{position:'absolute',bottom:125,left:0,right:0,textAlign:'center',fontSize:14,color:C.muted}}>APPROXIMATE ROUTE • MAP: URUTSEG / NNW • CC BY-SA 3.0</div></Fade>;
 const Storm:React.FC=()=>{
  const f=useCurrentFrame(); const flash=f%75<5;
- return <Fade><Label color={C.yellow}>A VIOLENT STORM</Label><Big top={230}>THE AIRCRAFT<br/>BROKE APART</Big>
+ return <Fade><Img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Amazonian_rainforest.JPG" style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',filter:'brightness(.28) saturate(.55)'}}/><AbsoluteFill style={{background:'linear-gradient(180deg,rgba(3,11,22,.65),rgba(3,11,22,.18),#071426)'}}/><Label color={C.yellow}>A VIOLENT STORM</Label><Big top={230}>THE AIRCRAFT<br/>BROKE APART</Big>
  <svg viewBox="0 0 900 750" style={{position:'absolute',top:600,width:'100%',height:800}}>
  <path d="M90 160 Q110 40 250 90 Q300 -10 440 75 Q560 10 660 110 Q810 100 820 220 Q860 330 720 360 L160 360 Q30 330 90 160Z" fill="#18364b" stroke="#4b8298" strokeWidth="8"/>
  <path d="M490 350 L400 490 L485 475 L420 640 L610 430 L510 450 L590 350Z" fill={C.yellow} stroke="#fff0b0" strokeWidth="8"/>
@@ -62,11 +62,11 @@ const Storm:React.FC=()=>{
 };
 const Fall:React.FC=()=>{
  const f=useCurrentFrame(); const y=interpolate(f,[0,100],[180,1120],clamp); const a=interpolate(f,[0,100],[1,.35],clamp);
- return <Fade><Label>THE FALL</Label><Big top={230} size={82}>NEARLY 3,000<br/>METRES</Big><Seat y={y} /><div style={{position:'absolute',top:1300,left:0,right:0,textAlign:'center',fontSize:24,color:C.cyan,letterSpacing:4,opacity:a}}>STILL STRAPPED TO HER SEAT</div></Fade>;
+ return <Fade><Img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Amazonie_jt01.png" style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',filter:'brightness(.3) saturate(.7)'}}/><AbsoluteFill style={{background:'linear-gradient(180deg,rgba(3,11,22,.72),rgba(3,11,22,.08) 55%,#071426)'}}/><Label>THE FALL</Label><Big top={230} size={82}>NEARLY 3,000<br/>METRES</Big><Seat y={y} /><div style={{position:'absolute',top:1300,left:0,right:0,textAlign:'center',fontSize:24,color:C.cyan,letterSpacing:4,opacity:a}}>STILL STRAPPED TO HER SEAT</div></Fade>;
 };
 const Jungle:React.FC=()=>{
  const f=useCurrentFrame(); const sway=Math.sin(f/16)*14;
- return <Fade><Label>THE AMAZON RAINFOREST</Label><Big top={220} size={76}>SHE WOKE UP<br/>ALONE</Big>
+ return <Fade><Img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Amazonian_rainforest.JPG" style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',filter:'brightness(.32) saturate(.72)'}}/><AbsoluteFill style={{background:'linear-gradient(180deg,rgba(3,11,22,.65),rgba(3,11,22,.05) 48%,#071426)'}}/><Label>THE AMAZON RAINFOREST</Label><Big top={220} size={76}>SHE WOKE UP<br/>ALONE</Big>
  <svg viewBox="0 0 1080 1100" style={{position:'absolute',bottom:0,width:'100%',height:'72%'}}>
  {Array.from({length:13},(_,i)=><g key={i} transform={'translate('+(i*95-40+sway*(i%2?1:-1))+',0)'}>
  <path d={'M40 1100 Q'+(10+i*2)+' 650 25 220'} stroke="#2c7180" strokeWidth="20" fill="none"/>
@@ -79,7 +79,7 @@ const Jungle:React.FC=()=>{
 };
 const Stream:React.FC=()=>{
  const f=useCurrentFrame(); const p=interpolate(f,[0,85],[0,1],clamp);
- return <Fade><Label>HER FATHER'S ADVICE</Label><Big top={230} size={80}>FOLLOW<br/>THE WATER</Big>
+ return <Fade><Img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Tahuayo_river.jpg" style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',filter:'brightness(.34) saturate(.68)'}}/><AbsoluteFill style={{background:'linear-gradient(180deg,rgba(3,11,22,.68),rgba(3,11,22,.08) 50%,#071426)'}}/><Label>HER FATHER'S ADVICE</Label><Big top={230} size={80}>FOLLOW<br/>THE WATER</Big>
  <svg viewBox="0 0 900 900" style={{position:'absolute',top:590,left:'5%',width:'90%',height:900}}>
  <path d="M60 120 Q330 210 260 390 T500 650 Q660 760 820 820" fill="none" stroke="#174a58" strokeWidth="82" strokeLinecap="round"/>
  <path d="M60 120 Q330 210 260 390 T500 650 Q660 760 820 820" fill="none" stroke={C.blue} strokeWidth="8" strokeDasharray="1100" strokeDashoffset={1100*(1-p)} strokeLinecap="round"/>
@@ -90,7 +90,7 @@ const Stream:React.FC=()=>{
 };
 const Days:React.FC=()=>{
  const f=useCurrentFrame(); const day=Math.min(11,Math.floor(f/18)+1);
- return <Fade><Label>ELEVEN DAYS ALONE</Label><Big top={230} size={82}>ONE STEP<br/>AT A TIME</Big>
+ return <Fade><Img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Amazonian_rainforest.JPG" style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',filter:'brightness(.25) saturate(.6)'}}/><AbsoluteFill style={{background:'linear-gradient(180deg,rgba(3,11,22,.7),rgba(3,11,22,.08) 50%,#071426)'}}/><Label>ELEVEN DAYS ALONE</Label><Big top={230} size={82}>ONE STEP<br/>AT A TIME</Big>
  <div style={{position:'absolute',top:780,left:100,right:100,display:'flex',justifyContent:'space-between',alignItems:'center'}}>
  {Array.from({length:11},(_,i)=><div key={i} style={{width:22,height:22,borderRadius:20,background:i<day?C.yellow:'#244357',boxShadow:i<day?'0 0 18px '+C.yellow:'none'}}/>)}
  </div>
@@ -111,9 +111,14 @@ const Shelter:React.FC=()=>{
 const Rescue:React.FC=()=>{
  const f=useCurrentFrame(); const p=interpolate(f,[0,70],[0,1],clamp);
  return <Fade><Label>THE RESCUE</Label><Big top={240} size={82}>FOUND ALIVE</Big>
- <div style={{position:'absolute',top:610,left:80,width:920,height:570,overflow:'hidden',border:'2px solid rgba(123,231,245,.4)'}}>
- <Img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/LANSA-Flight_508-door-1.jpg" style={{width:'100%',height:'100%',objectFit:'cover'}}/>
- <div style={{position:'absolute',bottom:0,left:0,right:0,padding:'12px 16px',background:'rgba(3,11,22,.86)',fontSize:16,color:C.white}}>AFTERMATH DETAIL • DOOR REUSED IN A LOCAL BUILDING • PHOTO: SCHOENITZER / CC BY-SA 3.0</div>
+ <div style={{position:'absolute',top:560,left:55,right:55,transform:'rotate(-1deg)',background:'#e9e4d8',color:'#172334',padding:'34px 38px 40px',boxSizing:'border-box',boxShadow:'0 30px 80px rgba(0,0,0,.55)',borderTop:'12px solid #b89d66'}}>
+ <div style={{display:'flex',justifyContent:'space-between',fontFamily:'Georgia,serif',fontSize:18,letterSpacing:2,borderBottom:'2px solid #172334',paddingBottom:13}}><span>THE TIMES-NEWS</span><span>JANUARY 6, 1972</span></div>
+ <div style={{fontFamily:'Georgia,serif',fontSize:17,marginTop:20,letterSpacing:2}}>PERUVIAN AIRLINER CRASH SURVIVOR</div>
+ <div style={{fontFamily:'Georgia,serif',fontWeight:900,fontSize:48,lineHeight:1.02,marginTop:12}}>SURVIVES KIN HACK<br/>TO PLANE IN JUNGLE</div>
+ <div style={{height:3,background:'#172334',marginTop:18}}/>
+ <div style={{fontFamily:'Georgia,serif',fontSize:22,lineHeight:1.42,marginTop:18}}>The only known survivor of the Christmas Eve LANSA crash was 17-year-old Juliane Koepcke. After days in the Peruvian rainforest, she was found alive and taken for medical care.</div>
+ <div style={{display:'flex',gap:14,marginTop:22,alignItems:'center'}}><div style={{width:105,height:7,background:'#b89d66'}}/><div style={{fontSize:13,fontWeight:900,letterSpacing:2}}>DIGITIZED ARCHIVE REPORT</div></div>
+ <div style={{fontSize:12,marginTop:18,letterSpacing:1.5,color:'#5a6065'}}>TYPESET EDITORIAL RECONSTRUCTION • NOT A PHOTOGRAPH OF THE ORIGINAL PAGE</div>
  </div>
  <div style={{position:'absolute',top:1160,left:0,right:0,textAlign:'center',fontSize:30,color:C.white,letterSpacing:3,opacity:p}}>LOCAL WORKERS BROUGHT HER TO SAFETY</div>
  <div style={{position:'absolute',top:1300,left:0,right:0,textAlign:'center',fontSize:24,color:C.yellow,letterSpacing:5}}>AFTER ELEVEN DAYS</div>
@@ -125,14 +130,17 @@ const Rescue:React.FC=()=>{
   <div style={{fontSize:11,letterSpacing:1.5,marginTop:18,color:'#59616b'}}>VISUAL RECREATION • NOT A SOURCE DOCUMENT</div>
  </div></Fade>;
 };
-const Ending:React.FC=()=> <Fade><Label>JULIANE KOEPCKE</Label><Big top={360} size={88}>SHE SURVIVED<br/>THE FALL.</Big><Rule top={760} width={190}/><div style={{position:'absolute',top:850,left:90,right:90,textAlign:'center',fontSize:42,fontWeight:800,lineHeight:1.25,color:C.cyan}}>HER KNOWLEDGE OF THE JUNGLE<br/>HELPED SAVE HER LIFE.</div><div style={{position:'absolute',bottom:205,left:0,right:0,textAlign:'center',fontSize:22,letterSpacing:5,color:C.muted}}>A TRUE STORY • PERU • 1971</div>
+const Ending:React.FC=()=> <Fade><Img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Ceremonia_de_condecoraci%C3%B3n_a_la_doctora_Juliane_Koepcke_-_46808727544.jpg" style={{position:'absolute',top:160,left:100,width:880,height:570,objectFit:'cover',border:'2px solid rgba(123,231,245,.55)',filter:'saturate(.82)'}}/><div style={{position:'absolute',top:750,left:0,right:0,textAlign:'center',fontSize:18,color:C.cyan,letterSpacing:4}}>JULIANE DILLER • 2019</div><Label>JULIANE KOEPCKE</Label><Big top={900} size={82}>SHE SURVIVED<br/>THE FALL.</Big><Rule top={760} width={190}/><div style={{position:'absolute',top:850,left:90,right:90,textAlign:'center',fontSize:42,fontWeight:800,lineHeight:1.25,color:C.cyan}}>HER KNOWLEDGE OF THE JUNGLE<br/>HELPED SAVE HER LIFE.</div><div style={{position:'absolute',bottom:205,left:0,right:0,textAlign:'center',fontSize:22,letterSpacing:5,color:C.muted}}>A TRUE STORY • PERU • 1971</div>
  <div style={{position:'absolute',bottom:92,left:42,right:42,textAlign:'center',fontSize:12,lineHeight:1.5,color:'#9db3c5'}}>IMAGE CREDITS: SCHOENITZER (AIRCRAFT DOOR), URUTSEG / NNW (ROUTE MAP) • CC BY-SA 3.0 • CHANGES: CROPPED / SCALED</div></Fade>;
 
 const scenes=[{id:'hook',from:0,duration:90,Comp:Hook},{id:'flight',from:90,duration:180,Comp:Flight},{id:'storm',from:270,duration:150,Comp:Storm},{id:'fall',from:420,duration:150,Comp:Fall},{id:'jungle',from:570,duration:210,Comp:Jungle},{id:'stream',from:780,duration:180,Comp:Stream},{id:'days',from:960,duration:210,Comp:Days},{id:'shelter',from:1170,duration:150,Comp:Shelter},{id:'rescue',from:1320,duration:180,Comp:Rescue},{id:'ending',from:1500,duration:210,Comp:Ending}];
 
 export const JulianeKoepcke:React.FC=()=> <AbsoluteFill style={{background:C.navy,fontFamily:'Arial,sans-serif',overflow:'hidden'}}>
  {scenes.map(({id,from,duration,Comp})=><Sequence key={id} from={from} durationInFrames={duration}><Comp/></Sequence>)}
- <Audio src="https://raw.githubusercontent.com/masudkhandoker08-prog/historyforge-hf001/juliane-koepcke-documentary/Generated%20Audio%20December%2013%2C%202026%20-%201_47PM.wav" volume={1} />
+ <Audio src="https://raw.githubusercontent.com/masudkhandoker08-prog/historyforge-hf001/juliane-koepcke-documentary/Generated%20Audio%20December%2013%2C%202026%20-%201_47PM.wav" volume={1.08} />
+ <Audio src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Uniq_-_Art_Of_Silence_V2.ogg" volume={0.14} />
+ <Sequence from={270} durationInFrames={510}><Audio src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Rain_and_thunder.ogg" volume={0.18}/></Sequence>
+ <Sequence from={570} durationInFrames={900}><Audio src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Walk_in_the_rainforest.ogg" volume={0.10}/></Sequence>
  <Grain/>
  <AbsoluteFill style={{pointerEvents:'none',border:'1px solid rgba(255,255,255,.08)'}}/>
  </AbsoluteFill>;
