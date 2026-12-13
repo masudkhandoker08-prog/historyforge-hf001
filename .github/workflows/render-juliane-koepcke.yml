@@ -1,0 +1,38 @@
+name: Render Juliane Koepcke Documentary
+
+on:
+  push:
+    branches:
+      - juliane-koepcke-documentary
+    paths:
+      - 'src/JulianeKoepcke.tsx'
+      - 'src/Root.tsx'
+      - '.github/workflows/render-juliane-koepcke.yml'
+      - 'package.json'
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install dependencies
+        run: npm install
+      - name: Render 57-second documentary
+        run: npx remotion render src/index.ts JulianeKoepcke out/The_Girl_Who_Fell_From_The_Sky.mp4 --codec=h264 --audio-codec=aac
+      - name: Upload final MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: The-Girl-Who-Fell-From-The-Sky-MP4
+          path: out/The_Girl_Who_Fell_From_The_Sky.mp4
+          if-no-files-found: error
+          retention-days: 14
