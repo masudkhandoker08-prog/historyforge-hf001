@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Sequence, useCurrentFrame, interpolate, spring, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Sequence, useCurrentFrame, interpolate, spring, useVideoConfig, Img} from 'remotion';
 
 const C={navy:'#071426',deep:'#030b16',blue:'#24c8ef',cyan:'#7be7f5',paper:'#eee9dc',ink:'#172334',yellow:'#f2c65d',red:'#d95b52',white:'#f5f7f8',muted:'#9db3c5'};
 const clamp={extrapolateLeft:'clamp' as const,extrapolateRight:'clamp' as const};
@@ -44,7 +44,12 @@ const Hook:React.FC=()=>{
  <Seat y={690+y}/><div style={{position:'absolute',top:1420,left:0,right:0,textAlign:'center',fontSize:26,color:C.yellow,letterSpacing:5,fontWeight:800}}>AND SOMEHOW… SHE LIVED</div>
  </Fade>;
 };
-const Flight:React.FC=()=> <Fade><Label>CHRISTMAS EVE • 1971</Label><Big top={220} size={78}>LANSA FLIGHT 508</Big><PeruMap/><div style={{position:'absolute',bottom:200,left:0,right:0,textAlign:'center',fontSize:28,color:C.white,letterSpacing:3}}>LIMA → PUCALLPA</div></Fade>;
+const Flight:React.FC=()=> <Fade><Label>CHRISTMAS EVE • 1971</Label><Big top={220} size={78}>LANSA FLIGHT 508</Big>
+ <div style={{position:'absolute',top:570,left:95,width:890,height:700,overflow:'hidden',border:'2px solid rgba(123,231,245,.35)',background:'#0c2a40'}}>
+  <Img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/LANSA-Flug_508.svg" style={{width:'100%',height:'100%',objectFit:'contain'}}/>
+ </div>
+ <div style={{position:'absolute',bottom:200,left:0,right:0,textAlign:'center',fontSize:28,color:C.white,letterSpacing:3}}>LIMA → PUCALLPA</div>
+ <div style={{position:'absolute',bottom:125,left:0,right:0,textAlign:'center',fontSize:14,color:C.muted}}>APPROXIMATE ROUTE • MAP: URUTSEG / NNW • CC BY-SA 3.0</div></Fade>;
 const Storm:React.FC=()=>{
  const f=useCurrentFrame(); const flash=f%75<5;
  return <Fade><Label color={C.yellow}>A VIOLENT STORM</Label><Big top={230}>THE AIRCRAFT<br/>BROKE APART</Big>
@@ -106,7 +111,10 @@ const Shelter:React.FC=()=>{
 const Rescue:React.FC=()=>{
  const f=useCurrentFrame(); const p=interpolate(f,[0,70],[0,1],clamp);
  return <Fade><Label>THE RESCUE</Label><Big top={240} size={82}>FOUND ALIVE</Big>
- <PeruMap route={false}/>
+ <div style={{position:'absolute',top:610,left:80,width:920,height:570,height:570,overflow:'hidden',border:'2px solid rgba(123,231,245,.4)'}}>
+ <Img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/LANSA-Flight_508-door-1.jpg" style={{width:'100%',height:'100%',objectFit:'cover'}}/>
+ <div style={{position:'absolute',bottom:0,left:0,right:0,padding:'12px 16px',background:'rgba(3,11,22,.86)',fontSize:16,color:C.white}}>AFTERMATH DETAIL • DOOR REUSED IN A LOCAL BUILDING • PHOTO: SCHOENITZER / CC BY-SA 3.0</div>
+ </div>
  <div style={{position:'absolute',top:1160,left:0,right:0,textAlign:'center',fontSize:30,color:C.white,letterSpacing:3,opacity:p}}>LOCAL WORKERS BROUGHT HER TO SAFETY</div>
  <div style={{position:'absolute',top:1300,left:0,right:0,textAlign:'center',fontSize:24,color:C.yellow,letterSpacing:5}}>AFTER ELEVEN DAYS</div>
  <div style={{position:'absolute',top:650,right:46,width:340,minHeight:330,background:C.paper,color:C.ink,padding:'24px 22px',boxSizing:'border-box',transform:'rotate(4deg)',boxShadow:'0 16px 34px rgba(0,0,0,.38)',borderTop:'8px solid '+C.red}}>
@@ -117,7 +125,8 @@ const Rescue:React.FC=()=>{
   <div style={{fontSize:11,letterSpacing:1.5,marginTop:18,color:'#59616b'}}>VISUAL RECREATION • NOT A SOURCE DOCUMENT</div>
  </div></Fade>;
 };
-const Ending:React.FC=()=> <Fade><Label>JULIANE KOEPCKE</Label><Big top={360} size={88}>SHE SURVIVED<br/>THE FALL.</Big><Rule top={760} width={190}/><div style={{position:'absolute',top:850,left:90,right:90,textAlign:'center',fontSize:42,fontWeight:800,lineHeight:1.25,color:C.cyan}}>HER KNOWLEDGE OF THE JUNGLE<br/>HELPED SAVE HER LIFE.</div><div style={{position:'absolute',bottom:190,left:0,right:0,textAlign:'center',fontSize:22,letterSpacing:5,color:C.muted}}>A TRUE STORY • PERU • 1971</div></Fade>;
+const Ending:React.FC=()=> <Fade><Label>JULIANE KOEPCKE</Label><Big top={360} size={88}>SHE SURVIVED<br/>THE FALL.</Big><Rule top={760} width={190}/><div style={{position:'absolute',top:850,left:90,right:90,textAlign:'center',fontSize:42,fontWeight:800,lineHeight:1.25,color:C.cyan}}>HER KNOWLEDGE OF THE JUNGLE<br/>HELPED SAVE HER LIFE.</div><div style={{position:'absolute',bottom:205,left:0,right:0,textAlign:'center',fontSize:22,letterSpacing:5,color:C.muted}}>A TRUE STORY • PERU • 1971</div>
+ <div style={{position:'absolute',bottom:92,left:42,right:42,textAlign:'center',fontSize:12,lineHeight:1.5,color:'#9db3c5'}}>IMAGE CREDITS: SCHOENITZER (AIRCRAFT DOOR), URUTSEG / NNW (ROUTE MAP) • CC BY-SA 3.0 • CHANGES: CROPPED / SCALED</div></Fade>;
 
 const scenes=[{id:'hook',from:0,duration:120,Comp:Hook},{id:'flight',from:120,duration:210,Comp:Flight},{id:'storm',from:330,duration:180,Comp:Storm},{id:'fall',from:510,duration:180,Comp:Fall},{id:'jungle',from:690,duration:240,Comp:Jungle},{id:'stream',from:930,duration:210,Comp:Stream},{id:'days',from:1140,duration:240,Comp:Days},{id:'shelter',from:1380,duration:180,Comp:Shelter},{id:'rescue',from:1560,duration:180,Comp:Rescue},{id:'ending',from:1740,duration:180,Comp:Ending}];
 
