@@ -111,7 +111,7 @@ const Shelter:React.FC=()=>{
 const Rescue:React.FC=()=>{
  const f=useCurrentFrame(); const p=interpolate(f,[0,70],[0,1],clamp);
  return <Fade><Label>THE RESCUE</Label><Big top={240} size={82}>FOUND ALIVE</Big>
- <div style={{position:'absolute',top:610,left:80,width:920,height:570,height:570,overflow:'hidden',border:'2px solid rgba(123,231,245,.4)'}}>
+ <div style={{position:'absolute',top:610,left:80,width:920,height:570,overflow:'hidden',border:'2px solid rgba(123,231,245,.4)'}}>
  <Img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/LANSA-Flight_508-door-1.jpg" style={{width:'100%',height:'100%',objectFit:'cover'}}/>
  <div style={{position:'absolute',bottom:0,left:0,right:0,padding:'12px 16px',background:'rgba(3,11,22,.86)',fontSize:16,color:C.white}}>AFTERMATH DETAIL • DOOR REUSED IN A LOCAL BUILDING • PHOTO: SCHOENITZER / CC BY-SA 3.0</div>
  </div>
