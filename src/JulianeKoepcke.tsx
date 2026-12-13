@@ -44,7 +44,7 @@ const Hook:React.FC=()=>{
  <Seat y={690+y}/><div style={{position:'absolute',top:1420,left:0,right:0,textAlign:'center',fontSize:26,color:C.yellow,letterSpacing:5,fontWeight:800}}>AND SOMEHOW… SHE LIVED</div>
  </Fade>;
 };
-const Flight:React.FC=()=> <Fade><Label>CHRISTMAS EVE • 1971</Label><Big top={220} size={78}>LANSA FLIGHT 508</Big><PeruMap/><div style={{position:'absolute',bottom:200,left:0,right:0,textAlign:'center',fontSize:28,color:C.white,letterSpacing:3}}>LIMA → PUCallPA</div></Fade>;
+const Flight:React.FC=()=> <Fade><Label>CHRISTMAS EVE • 1971</Label><Big top={220} size={78}>LANSA FLIGHT 508</Big><PeruMap/><div style={{position:'absolute',bottom:200,left:0,right:0,textAlign:'center',fontSize:28,color:C.white,letterSpacing:3}}>LIMA → PUCALLPA</div></Fade>;
 const Storm:React.FC=()=>{
  const f=useCurrentFrame(); const flash=f%75<5;
  return <Fade><Label color={C.yellow}>A VIOLENT STORM</Label><Big top={230}>THE AIRCRAFT<br/>BROKE APART</Big>
@@ -108,7 +108,14 @@ const Rescue:React.FC=()=>{
  return <Fade><Label>THE RESCUE</Label><Big top={240} size={82}>FOUND ALIVE</Big>
  <PeruMap route={false}/>
  <div style={{position:'absolute',top:1160,left:0,right:0,textAlign:'center',fontSize:30,color:C.white,letterSpacing:3,opacity:p}}>LOCAL WORKERS BROUGHT HER TO SAFETY</div>
- <div style={{position:'absolute',top:1300,left:0,right:0,textAlign:'center',fontSize:24,color:C.yellow,letterSpacing:5}}>AFTER ELEVEN DAYS</div></Fade>;
+ <div style={{position:'absolute',top:1300,left:0,right:0,textAlign:'center',fontSize:24,color:C.yellow,letterSpacing:5}}>AFTER ELEVEN DAYS</div>
+ <div style={{position:'absolute',top:650,right:46,width:340,minHeight:330,background:C.paper,color:C.ink,padding:'24px 22px',boxSizing:'border-box',transform:'rotate(4deg)',boxShadow:'0 16px 34px rgba(0,0,0,.38)',borderTop:'8px solid '+C.red}}>
+  <div style={{fontSize:15,fontWeight:900,letterSpacing:3,borderBottom:'2px solid '+C.ink,paddingBottom:9}}>THE AMAZON • ARCHIVE FILE</div>
+  <div style={{fontSize:28,fontWeight:900,lineHeight:1.02,marginTop:17}}>GIRL FOUND<br/>ALIVE AFTER<br/>11 DAYS</div>
+  <div style={{height:4,width:80,background:C.red,marginTop:16}}/>
+  <div style={{fontSize:13,lineHeight:1.4,marginTop:13}}>A newspaper-style editorial recreation. Not an original 1971 newspaper clipping.</div>
+  <div style={{fontSize:11,letterSpacing:1.5,marginTop:18,color:'#59616b'}}>VISUAL RECREATION • NOT A SOURCE DOCUMENT</div>
+ </div></Fade>;
 };
 const Ending:React.FC=()=> <Fade><Label>JULIANE KOEPCKE</Label><Big top={360} size={88}>SHE SURVIVED<br/>THE FALL.</Big><Rule top={760} width={190}/><div style={{position:'absolute',top:850,left:90,right:90,textAlign:'center',fontSize:42,fontWeight:800,lineHeight:1.25,color:C.cyan}}>HER KNOWLEDGE OF THE JUNGLE<br/>HELPED SAVE HER LIFE.</div><div style={{position:'absolute',bottom:190,left:0,right:0,textAlign:'center',fontSize:22,letterSpacing:5,color:C.muted}}>A TRUE STORY • PERU • 1971</div></Fade>;
 
