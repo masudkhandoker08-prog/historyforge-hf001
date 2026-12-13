@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Sequence, useCurrentFrame, interpolate, useVideoConfig, Img, Audio} from 'remotion';
+import {AbsoluteFill, Sequence, useCurrentFrame, interpolate, useVideoConfig, Img, Audio, staticFile} from 'remotion';
 
 const C = {
   navy: '#071426',
@@ -224,17 +224,17 @@ const Newspaper: React.FC = () => {
         overflow: 'hidden', background: '#e8e4d9',
         boxShadow: '0 22px 70px rgba(0,0,0,.48)',
       }}>
-        <Img src="https://gateway.okhistory.org/ark:/67531/metadc2369866/m1/5/high_res/" style={{
+        <Img src={staticFile('archive/times-news-1972-01-06.png')} style={{
           position: 'absolute', width: '100%', height: '100%',
           objectFit: 'contain', transform: `scale(${z})`,
-          transformOrigin: '50% 22%',
+          transformOrigin: '50% 32%',
         }}/>
       </div>
       <div style={{
         position: 'absolute', bottom: 185, left: 60, right: 60, textAlign: 'center',
         color: C.white, fontSize: 20, fontWeight: 800, letterSpacing: 2,
-      }}>“GERMAN GIRL TELLS OF PLANE ACCIDENT”</div>
-      <SourceLine>ELK CITY DAILY NEWS • 5 JANUARY 1972 • PAGE 5 • GATEWAY TO OKLAHOMA HISTORY</SourceLine>
+      }}>“SURVIVES KIN HACK TO PLANE IN JUNGLE”</div>
+      <SourceLine>TIMES-NEWS • TWIN FALLS, IDAHO • 6 JANUARY 1972 • PAGE 1</SourceLine>
     </Fade>
   );
 };
