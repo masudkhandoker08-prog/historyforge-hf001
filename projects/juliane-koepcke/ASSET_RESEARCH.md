@@ -46,7 +46,7 @@ Branch: juliane-koepcke-documentary
 
 ## Build status
 
-This file records research leads only. It does not mean image files have been downloaded, cleared for reuse, or added to the render. No final video render is complete at this stage.
+The two Commons assets are now referenced by the Remotion composition; they are not stored as local repository files. No Juliane voiceover, music or SFX has been added, and no final documentary render is complete at this stage.
 
 
 ## Verified reusable Commons assets (checked 13 December 2026)
@@ -69,7 +69,7 @@ This file records research leads only. It does not mean image files have been do
 
 ## Rights decision
 
-- The route SVG and aircraft-door photograph are viable for production subject to visible/end-credit attribution and compliance with CC BY-SA.
+- The route SVG and aircraft-door photograph are integrated into `src/JulianeKoepcke.tsx` via Wikimedia Commons' Special:Redirect file URLs. The on-screen map credit names Urutseg / NNW; the door image credit names Schoenitzer; the ending credit line includes CC BY-SA 3.0 and notes cropping/scaling. Before final export, verify the render host can fetch both remote files; if not, vendor local copies and retain the same attribution. Any adaptation must comply with CC BY-SA 3.0.
 - The post-rescue Life Magazine clipping image is not cleared for reuse. Do not include it in the edit unless permission or a clear licence is obtained.
 - The Juliane Koepcke Commons category currently lists contemporary 2019 award-ceremony photographs, not the key 1971 rescue portrait. Do not misrepresent those contemporary photos as archival crash-era imagery.
 - For the 1971 Juliane portraits and rescue image, use a rights-cleared alternative or a respectful non-photographic graphic treatment until permission is confirmed.
