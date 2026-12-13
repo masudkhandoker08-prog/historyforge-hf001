@@ -157,7 +157,7 @@ const Fall: React.FC = () => (
       position: 'absolute', bottom: 260, left: 90, right: 90, textAlign: 'center',
       color: C.white, fontSize: 25, lineHeight: 1.5,
     }}>Still attached to her seat as the aircraft broke apart.</div>
-    <SourceLine>AMAZON RAINFOREST PHOTOGRAPH • SHA0 • CC BY-SA 3.0</SourceLine>
+    <SourceLine>AMAZON RAINFOREST PHOTOGRAPH • SHAO • CC BY-SA 3.0</SourceLine>
   </Fade>
 );
 
