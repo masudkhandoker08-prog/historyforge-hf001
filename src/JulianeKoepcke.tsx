@@ -1,141 +1,305 @@
 import React from 'react';
-import {AbsoluteFill, Sequence, useCurrentFrame, interpolate, spring, useVideoConfig, Img, Audio} from 'remotion';
+import {AbsoluteFill, Sequence, useCurrentFrame, interpolate, useVideoConfig, Img, Audio} from 'remotion';
 
-const C={navy:'#071426',deep:'#030b16',blue:'#24c8ef',cyan:'#7be7f5',paper:'#eee9dc',ink:'#172334',yellow:'#f2c65d',red:'#d95b52',white:'#f5f7f8',muted:'#9db3c5'};
-const clamp={extrapolateLeft:'clamp' as const,extrapolateRight:'clamp' as const};
+const C = {
+  navy: '#071426',
+  deep: '#030b16',
+  cyan: '#7be7f5',
+  blue: '#24c8ef',
+  yellow: '#f2c65d',
+  white: '#f5f7f8',
+  muted: '#a9bac6',
+};
+const clamp = {extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const};
 
-const Fade:React.FC<{children:React.ReactNode}> = ({children})=>{
- const f=useCurrentFrame(); const {durationInFrames}=useVideoConfig();
- const op=interpolate(f,[0,14,durationInFrames-12,durationInFrames],[0,1,1,0],clamp);
- return <AbsoluteFill style={{opacity:op}}>{children}</AbsoluteFill>;
-};
-const Grain:React.FC=()=> <AbsoluteFill style={{pointerEvents:'none',opacity:.13,backgroundImage:'radial-gradient(rgba(255,255,255,.28) .55px,transparent .7px)',backgroundSize:'5px 5px'}}/>;
-const Label:React.FC<{children:string;top?:number;color?:string}> = ({children,top=130,color=C.cyan})=><div style={{position:'absolute',top,left:70,right:70,textAlign:'center',fontFamily:'Arial,sans-serif',fontSize:23,fontWeight:800,letterSpacing:5,color}}>{children}</div>;
-const Big:React.FC<{children:React.ReactNode;top?:number;size?:number;color?:string}> = ({children,top=250,size=68,color=C.white})=><div style={{position:'absolute',top,left:65,right:65,textAlign:'center',fontFamily:'Arial,sans-serif',fontWeight:900,fontSize:size,lineHeight:1.05,letterSpacing:-1.5,color}}>{children}</div>;
-const Rule:React.FC<{top:number;width?:number}> = ({top,width=150})=><div style={{position:'absolute',top,left:'50%',width,height:4,transform:'translateX(-50%)',background:C.blue,boxShadow:'0 0 18px '+C.blue}}/>;
-const PhotoBackdrop:React.FC<{src:string;dark?:number}> = ({src,dark=.34})=>{
- const f=useCurrentFrame(); const z=interpolate(f,[0,180],[1.035,1.13],clamp);
- return <><Img src={src} style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',filter:'brightness('+dark+') saturate(.72)',transform:'scale('+z+')'}}/><AbsoluteFill style={{background:'linear-gradient(180deg,rgba(3,11,22,.64),rgba(3,11,22,.10) 48%,#071426)'}}/></>;
+const Fade: React.FC<{children: React.ReactNode}> = ({children}) => {
+  const f = useCurrentFrame();
+  const {durationInFrames} = useVideoConfig();
+  const opacity = interpolate(f, [0, 10, durationInFrames - 10, durationInFrames], [0, 1, 1, 0], clamp);
+  return <AbsoluteFill style={{opacity}}>{children}</AbsoluteFill>;
 };
 
-const PeruMap:React.FC<{route?:boolean}> = ({route=true})=>{
- const f=useCurrentFrame(); const p=interpolate(f,[20,100],[0,1],clamp);
- return <svg viewBox="0 0 800 900" style={{position:'absolute',width:'90%',height:'70%',left:'5%',top:'17%'}}>
-  <path d="M185 80 L370 105 450 190 425 290 490 380 420 500 395 620 300 760 235 720 190 590 135 490 160 370 100 260Z" fill="#0c2a40" stroke="#3d7f9b" strokeWidth="5"/>
-  <path d="M205 135 L360 165 410 230 385 310 445 390 375 490 355 610 285 700" fill="none" stroke="#1c526c" strokeWidth="3" strokeDasharray="9 13"/>
-  <text x="275" y="440" fill="#a6d7e5" fontSize="34" letterSpacing="8" transform="rotate(-65 275 440)">PERU</text>
-  <circle cx="300" cy="255" r="9" fill={C.yellow}/><text x="325" y="248" fill={C.white} fontSize="23">LIMA</text>
-  <circle cx="395" cy="390" r="9" fill={C.yellow}/><text x="420" y="397" fill={C.white} fontSize="23">PUCALLPA</text>
-  {route&&<path d="M300 255 Q410 295 395 390" fill="none" stroke={C.yellow} strokeWidth="5" strokeDasharray="420" strokeDashoffset={420*(1-p)}/>}
-  {route&&<circle cx={300+95*p} cy={255+135*p} r="10" fill={C.yellow}/>}
- </svg>;
+const Photo: React.FC<{src: string; dark?: number; position?: string; zoom?: number}> = ({
+  src, dark = 0.34, position = 'center', zoom = 1.075,
+}) => {
+  const f = useCurrentFrame();
+  const {durationInFrames} = useVideoConfig();
+  const z = interpolate(f, [0, durationInFrames], [1.015, zoom], clamp);
+  return (
+    <>
+      <Img
+        src={src}
+        style={{
+          position: 'absolute', inset: 0, width: '100%', height: '100%',
+          objectFit: 'cover', objectPosition: position,
+          filter: `brightness(${dark}) saturate(.78)`,
+          transform: `scale(${z})`,
+        }}
+      />
+      <AbsoluteFill style={{
+        background: 'linear-gradient(180deg, rgba(3,11,22,.60), rgba(3,11,22,.18) 48%, rgba(3,11,22,.86))',
+      }}/>
+    </>
+  );
 };
-const Plane:React.FC<{x?:number;y?:number;scale?:number}> = ({x=0,y=0,scale=1})=><svg viewBox="0 0 300 150" width={300*scale} height={150*scale} style={{position:'absolute',left:'50%',top:'45%',transform:'translate(-50%,-50%) translate('+x+'px,'+y+'px)'}}>
- <path d="M18 78 L125 60 172 12 197 12 180 57 270 68 287 80 180 91 197 135 172 135 125 96 18 88Z" fill="#d9e5e9" stroke="#71d7ec" strokeWidth="4"/>
- <path d="M25 82 L274 80" stroke="#4a7181" strokeWidth="3"/>
- </svg>;
-const Seat:React.FC<{y:number}> = ({y})=><svg viewBox="0 0 240 260" width="240" height="260" style={{position:'absolute',left:'50%',top:y,transform:'translateX(-50%)'}}>
- <path d="M75 30 Q45 30 45 65 L45 130 Q45 150 68 150 L155 150 Q185 150 185 122 L185 65 Q185 30 155 30Z" fill="#d3e0e4" stroke={C.blue} strokeWidth="5"/>
- <path d="M55 150 L48 218 M175 150 L188 218 M48 218 L190 218" stroke="#d3e0e4" strokeWidth="8" strokeLinecap="round"/>
- <path d="M75 88 L155 88 M115 55 L115 145" stroke="#7897a5" strokeWidth="5"/>
- <path d="M82 95 L150 140 M150 95 L82 140" stroke={C.yellow} strokeWidth="5"/>
- </svg>;
 
-const Hook:React.FC=()=>{
- const f=useCurrentFrame(); const y=interpolate(f,[0,80],[0,370],clamp);
- return <Fade><PhotoBackdrop src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Panguana-1971.jpg" dark={.38}/> <Label>AN INCREDIBLE TRUE STORY</Label><Big top={245} size={76}>THE GIRL WHO<br/>FELL FROM THE SKY</Big>
- <div style={{position:'absolute',top:610,left:0,right:0,height:750,background:'linear-gradient(180deg,transparent,#092a3a 60%,#071426)'}}/>
- <Seat y={690+y}/><div style={{position:'absolute',top:1420,left:0,right:0,textAlign:'center',fontSize:26,color:C.yellow,letterSpacing:5,fontWeight:800}}>AND SOMEHOW… SHE LIVED</div>
- </Fade>;
-};
-const Flight:React.FC=()=> <Fade><Label>CHRISTMAS EVE • 1971</Label><Big top={220} size={78}>LANSA FLIGHT 508</Big>
- <div style={{position:'absolute',top:570,left:95,width:890,height:700,overflow:'hidden',border:'2px solid rgba(123,231,245,.35)',background:'#0c2a40'}}>
-  <Img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/LANSA-Flug_508.svg" style={{width:'100%',height:'100%',objectFit:'contain'}}/>
- </div>
- <div style={{position:'absolute',bottom:200,left:0,right:0,textAlign:'center',fontSize:28,color:C.white,letterSpacing:3}}>LIMA → PUCALLPA</div>
- <div style={{position:'absolute',bottom:125,left:0,right:0,textAlign:'center',fontSize:14,color:C.muted}}>APPROXIMATE ROUTE • MAP: URUTSEG / NNW • CC BY-SA 3.0</div></Fade>;
-const Storm:React.FC=()=>{
- const f=useCurrentFrame(); const flash=f%75<5;
- return <Fade><PhotoBackdrop src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Amazonian_rainforest.JPG" dark={.28}/> <Label color={C.yellow}>A VIOLENT STORM</Label><Big top={230}>THE AIRCRAFT<br/>BROKE APART</Big>
- <svg viewBox="0 0 900 750" style={{position:'absolute',top:600,width:'100%',height:800}}>
- <path d="M90 160 Q110 40 250 90 Q300 -10 440 75 Q560 10 660 110 Q810 100 820 220 Q860 330 720 360 L160 360 Q30 330 90 160Z" fill="#18364b" stroke="#4b8298" strokeWidth="8"/>
- <path d="M490 350 L400 490 L485 475 L420 640 L610 430 L510 450 L590 350Z" fill={C.yellow} stroke="#fff0b0" strokeWidth="8"/>
- <path d="M120 500 L300 470 365 440 335 500 170 535Z M560 500 L720 460 760 490 610 540Z" fill="#dbe6e9" stroke={C.blue} strokeWidth="5"/>
- </svg>
- {flash&&<AbsoluteFill style={{background:'#fff',opacity:.3}}/>}</Fade>;
-};
-const Fall:React.FC=()=>{
- const f=useCurrentFrame(); const y=interpolate(f,[0,100],[180,1120],clamp); const a=interpolate(f,[0,100],[1,.35],clamp);
- return <Fade><PhotoBackdrop src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Amazonie_jt01.png" dark={.3}/> <Label>THE FALL</Label><Big top={230} size={82}>NEARLY 3,000<br/>METRES</Big><Seat y={y} /><div style={{position:'absolute',top:1300,left:0,right:0,textAlign:'center',fontSize:24,color:C.cyan,letterSpacing:4,opacity:a}}>STILL STRAPPED TO HER SEAT</div></Fade>;
-};
-const Jungle:React.FC=()=>{
- const f=useCurrentFrame(); const sway=Math.sin(f/16)*14;
- return <Fade><PhotoBackdrop src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Amazonian_rainforest.JPG" dark={.32}/> <Label>THE AMAZON RAINFOREST</Label><Big top={220} size={76}>SHE WOKE UP<br/>ALONE</Big>
- <svg viewBox="0 0 1080 1100" style={{position:'absolute',bottom:0,width:'100%',height:'72%'}}>
- {Array.from({length:13},(_,i)=><g key={i} transform={'translate('+(i*95-40+sway*(i%2?1:-1))+',0)'}>
- <path d={'M40 1100 Q'+(10+i*2)+' 650 25 220'} stroke="#2c7180" strokeWidth="20" fill="none"/>
- <path d="M20 420 Q-90 340 -60 230 Q45 190 80 320 Q130 180 180 250 Q190 390 20 420Z" fill={i%2?'#135443':'#0c493e'} stroke="#2a8b78" strokeWidth="4"/>
- <path d="M20 610 Q-95 540 -65 440 Q35 380 80 500 Q135 390 180 465 Q190 590 20 610Z" fill="#0e604b" stroke="#2a8b78" strokeWidth="4"/>
- </g>)}
- <path d="M0 1040 Q240 900 440 1030 T1080 1010" stroke="#2b91b4" strokeWidth="22" fill="none"/>
- </svg>
- <div style={{position:'absolute',bottom:185,left:0,right:0,textAlign:'center',fontSize:25,color:C.yellow,letterSpacing:4}}>INJURED • WITHOUT HER GLASSES</div></Fade>;
-};
-const Stream:React.FC=()=>{
- const f=useCurrentFrame(); const p=interpolate(f,[0,85],[0,1],clamp);
- return <Fade><PhotoBackdrop src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Tahuayo_river.jpg" dark={.34}/> <Label>HER FATHER'S ADVICE</Label><Big top={230} size={80}>FOLLOW<br/>THE WATER</Big>
- <svg viewBox="0 0 900 900" style={{position:'absolute',top:590,left:'5%',width:'90%',height:900}}>
- <path d="M60 120 Q330 210 260 390 T500 650 Q660 760 820 820" fill="none" stroke="#174a58" strokeWidth="82" strokeLinecap="round"/>
- <path d="M60 120 Q330 210 260 390 T500 650 Q660 760 820 820" fill="none" stroke={C.blue} strokeWidth="8" strokeDasharray="1100" strokeDashoffset={1100*(1-p)} strokeLinecap="round"/>
- <circle cx={60+760*p} cy={120+700*p} r="17" fill={C.yellow}/>
- <text x="75" y="90" fill={C.white} fontSize="28" letterSpacing="3">SMALL STREAM</text>
- <text x="560" y="780" fill={C.white} fontSize="28" letterSpacing="3">RIVER</text>
- </svg></Fade>;
-};
-const Days:React.FC=()=>{
- const f=useCurrentFrame(); const day=Math.min(11,Math.floor(f/18)+1);
- return <Fade><PhotoBackdrop src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Amazonian_rainforest.JPG" dark={.25}/> <Label>ELEVEN DAYS ALONE</Label><Big top={230} size={82}>ONE STEP<br/>AT A TIME</Big>
- <div style={{position:'absolute',top:780,left:100,right:100,display:'flex',justifyContent:'space-between',alignItems:'center'}}>
- {Array.from({length:11},(_,i)=><div key={i} style={{width:22,height:22,borderRadius:20,background:i<day?C.yellow:'#244357',boxShadow:i<day?'0 0 18px '+C.yellow:'none'}}/>)}
- </div>
- <div style={{position:'absolute',top:900,left:0,right:0,textAlign:'center',fontSize:100,fontWeight:900,color:C.yellow}}>{String(day).padStart(2,'0')}<span style={{fontSize:28,color:C.white,letterSpacing:5}}> / 11 DAYS</span></div>
- <div style={{position:'absolute',bottom:300,left:90,right:90,textAlign:'center',fontSize:28,lineHeight:1.5,color:C.muted}}>Through thick forest, exhaustion and uncertainty, she kept moving beside the water.</div></Fade>;
-};
-const Shelter:React.FC=()=>{
- const f=useCurrentFrame(); const scale=interpolate(f,[0,90],[.86,1.06],clamp);
- return <Fade><PhotoBackdrop src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Tahuayo_river.jpg" dark={.27}/><Label>THE TURNING POINT</Label><Big top={225} size={78}>A SHELTER<br/>BY THE RIVER</Big>
- <svg viewBox="0 0 900 650" style={{position:'absolute',top:690,left:'8%',width:'84%',height:700,transform:'scale('+scale+')'}}>
- <path d="M100 500 L440 160 800 500" fill="none" stroke="#b7cbd0" strokeWidth="26" strokeLinejoin="round"/>
- <path d="M180 480 L440 235 720 480" fill="#173e49" stroke={C.blue} strokeWidth="7"/>
- <path d="M220 480 L220 600 M680 480 L680 600 M220 600 L680 600" stroke="#9eb9c1" strokeWidth="16"/>
- <path d="M0 620 Q230 570 440 630 T900 620" stroke="#24a9ca" strokeWidth="22" fill="none"/>
- <circle cx="440" cy="420" r="20" fill={C.yellow}/>
- </svg><div style={{position:'absolute',bottom:200,left:0,right:0,textAlign:'center',fontSize:25,color:C.yellow,letterSpacing:4}}>HELP WAS CLOSE</div></Fade>;
-};
-const Rescue:React.FC=()=> <Fade>
- <Label>THE STORY REACHED THE WORLD</Label><Big top={220} size={76}>A SURVIVOR<br/>WAS FOUND</Big>
- <div style={{position:'absolute',top:560,left:55,right:55,transform:'rotate(-1deg)',background:'#e9e4d8',color:'#172334',padding:'34px 38px 40px',boxSizing:'border-box',boxShadow:'0 30px 80px rgba(0,0,0,.55)',borderTop:'12px solid #b89d66'}}>
-  <div style={{display:'flex',justifyContent:'space-between',fontFamily:'Georgia,serif',fontSize:18,letterSpacing:2,borderBottom:'2px solid #172334',paddingBottom:13}}><span>THE TIMES-NEWS</span><span>JANUARY 6, 1972</span></div>
-  <div style={{fontFamily:'Georgia,serif',fontSize:17,marginTop:20,letterSpacing:2}}>PERUVIAN AIRLINER CRASH SURVIVOR • UPI</div>
-  <div style={{fontFamily:'Georgia,serif',fontWeight:900,fontSize:47,lineHeight:1.02,marginTop:12}}>SURVIVES KIN HACK<br/>TO PLANE IN JUNGLE</div>
-  <div style={{height:3,background:'#172334',marginTop:18}}/>
-  <div style={{fontFamily:'Georgia,serif',fontSize:22,lineHeight:1.42,marginTop:18}}>“Apparently the only survivor of a Christmas Eve airliner crash in the Amazon jungle was 17-year-old Juliane Margaret Koepcke.”</div>
-  <div style={{display:'flex',gap:14,marginTop:22,alignItems:'center'}}><div style={{width:105,height:7,background:'#b89d66'}}/><div style={{fontSize:13,fontWeight:900,letterSpacing:2}}>DIGITIZED NEWSPAPER ARCHIVE</div></div>
-  <div style={{fontSize:12,marginTop:18,letterSpacing:1.5,color:'#5a6065'}}>EDITORIAL TYPESET RECONSTRUCTION FROM THE ORIGINAL REPORT • NOT THE ORIGINAL PAGE SCAN</div>
- </div>
- <div style={{position:'absolute',bottom:150,left:0,right:0,textAlign:'center',fontSize:18,color:C.cyan,letterSpacing:3}}>THE TIMES-NEWS • TWIN FALLS, IDAHO • 06 JAN 1972</div>
- </Fade>;
-const Ending:React.FC=()=> <Fade><Img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Ceremonia_de_condecoraci%C3%B3n_a_la_doctora_Juliane_Koepcke_-_46808727544.jpg" style={{position:'absolute',top:220,left:100,width:880,height:500,objectFit:'cover',border:'2px solid rgba(123,231,245,.55)',filter:'saturate(.82)'}}/><div style={{position:'absolute',top:730,left:0,right:0,textAlign:'center',fontSize:18,color:C.cyan,letterSpacing:4}}>JULIANE DILLER • 2019</div><Label>JULIANE KOEPCKE</Label><Big top={900} size={82}>SHE SURVIVED<br/>THE FALL.</Big><Rule top={760} width={190}/><div style={{position:'absolute',top:1260,left:90,right:90,textAlign:'center',fontSize:42,fontWeight:800,lineHeight:1.25,color:C.cyan}}>HER KNOWLEDGE OF THE JUNGLE<br/>HELPED SAVE HER LIFE.</div><div style={{position:'absolute',bottom:205,left:0,right:0,textAlign:'center',fontSize:22,letterSpacing:5,color:C.muted}}>A TRUE STORY • PERU • 1971</div>
- <div style={{position:'absolute',bottom:92,left:42,right:42,textAlign:'center',fontSize:12,lineHeight:1.5,color:'#9db3c5'}}>IMAGE: PANGUANA-1971 (KOEPCKE ARCHIVE, FREE USE); AMAZONIAN RAINFOREST (SHAO, CC BY-SA 3.0); AMAZONIE JT01 (JOEL TAKV, CC BY-SA 2.5); TAHUAYO RIVER (VRATISLAV S, CC0); JULIANE DILLER 2019 (CANCILLERÍA DEL PERÚ, CC BY-SA 2.0). AUDIO: UNIQ — ART OF SILENCE V2 (CC BY 4.0); CAESAR — RAIN AND THUNDER (PUBLIC DOMAIN); EZWA — WALK IN THE RAINFOREST (PUBLIC DOMAIN).</div></Fade>;
+const Eyebrow: React.FC<{children: string; color?: string}> = ({children, color = C.cyan}) => (
+  <div style={{
+    position: 'absolute', top: 126, left: 64, right: 64, textAlign: 'center',
+    fontFamily: 'Arial,sans-serif', fontSize: 22, fontWeight: 800,
+    letterSpacing: 4, color,
+  }}>{children}</div>
+);
 
-const scenes=[{id:'hook',from:0,duration:90,Comp:Hook},{id:'flight',from:90,duration:180,Comp:Flight},{id:'storm',from:270,duration:150,Comp:Storm},{id:'fall',from:420,duration:150,Comp:Fall},{id:'jungle',from:570,duration:210,Comp:Jungle},{id:'stream',from:780,duration:180,Comp:Stream},{id:'days',from:960,duration:210,Comp:Days},{id:'shelter',from:1170,duration:150,Comp:Shelter},{id:'rescue',from:1320,duration:180,Comp:Rescue},{id:'ending',from:1500,duration:210,Comp:Ending}];
+const Headline: React.FC<{children: React.ReactNode; top?: number; size?: number}> = ({
+  children, top = 260, size = 76,
+}) => (
+  <div style={{
+    position: 'absolute', top, left: 68, right: 68, textAlign: 'center',
+    fontFamily: 'Arial,sans-serif', fontSize: size, lineHeight: 1.06,
+    letterSpacing: -1.6, fontWeight: 900, color: C.white,
+    textShadow: '0 2px 18px rgba(0,0,0,.34)',
+  }}>{children}</div>
+);
 
-export const JulianeKoepcke:React.FC=()=> <AbsoluteFill style={{background:C.navy,fontFamily:'Arial,sans-serif',overflow:'hidden'}}>
- {scenes.map(({id,from,duration,Comp})=><Sequence key={id} from={from} durationInFrames={duration}><Comp/></Sequence>)}
- <Audio src="https://raw.githubusercontent.com/masudkhandoker08-prog/historyforge-hf001/juliane-koepcke-documentary/Generated%20Audio%20December%2013%2C%202026%20-%201_47PM.wav" volume={1.08} />
- <Audio src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Uniq_-_Art_Of_Silence_V2.ogg" volume={0.055} />
- <Sequence from={270} durationInFrames={510}><Audio src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Rain_and_thunder.ogg" volume={0.12}/></Sequence>
- <Sequence from={570} durationInFrames={900}><Audio src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Walk_in_the_rainforest.ogg" volume={0.045}/></Sequence>
- <Grain/>
- <AbsoluteFill style={{pointerEvents:'none',border:'1px solid rgba(255,255,255,.08)'}}/>
- </AbsoluteFill>;
+const SourceLine: React.FC<{children: string}> = ({children}) => (
+  <div style={{
+    position: 'absolute', bottom: 108, left: 54, right: 54, textAlign: 'center',
+    fontFamily: 'Arial,sans-serif', fontSize: 15, lineHeight: 1.35,
+    letterSpacing: 1.1, color: 'rgba(245,247,248,.78)',
+  }}>{children}</div>
+);
+
+const Grain: React.FC = () => (
+  <AbsoluteFill style={{
+    pointerEvents: 'none', opacity: .055,
+    backgroundImage: 'radial-gradient(rgba(255,255,255,.32) .55px,transparent .7px)',
+    backgroundSize: '5px 5px',
+  }}/>
+);
+
+// 00:00–00:04 — Begin with a real 1971 photograph, not an animated scene.
+const Hook: React.FC = () => (
+  <Fade>
+    <Photo src="https://upload.wikimedia.org/wikipedia/commons/1/10/Panguana-1971.jpg" dark={0.43} position="center" zoom={1.045}/>
+    <Eyebrow>PERU • CHRISTMAS EVE • 1971</Eyebrow>
+    <Headline top={280} size={78}>THE GIRL WHO<br/>FELL FROM THE SKY</Headline>
+    <div style={{
+      position: 'absolute', bottom: 255, left: 90, right: 90, textAlign: 'center',
+      color: C.yellow, fontSize: 24, fontWeight: 800, letterSpacing: 4,
+    }}>ONE EXTRAORDINARY SURVIVOR</div>
+    <SourceLine>PANGUANA BIOLOGICAL RESEARCH STATION • 1971 ARCHIVAL PHOTOGRAPH</SourceLine>
+  </Fade>
+);
+
+// 00:04–00:10 — The route is shown as documentary evidence, not a full-screen diagram.
+const Flight: React.FC = () => {
+  const f = useCurrentFrame();
+  const z = interpolate(f, [0, 180], [1.0, 1.09], clamp);
+  return (
+    <Fade>
+      <AbsoluteFill style={{background: C.deep}}/>
+      <Eyebrow>LANSA FLIGHT 508</Eyebrow>
+      <Headline top={215} size={70}>LIMA TO PUCALLPA</Headline>
+      <div style={{
+        position: 'absolute', top: 520, left: 66, right: 66, height: 980,
+        border: '1px solid rgba(123,231,245,.24)', overflow: 'hidden',
+        background: '#0b2032',
+      }}>
+        <Img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/LANSA-Flug_508.svg" style={{
+          width: '100%', height: '100%', objectFit: 'contain',
+          transform: `scale(${z})`,
+        }}/>
+      </div>
+      <div style={{
+        position: 'absolute', bottom: 215, left: 0, right: 0, textAlign: 'center',
+        color: C.white, fontSize: 25, letterSpacing: 3, fontWeight: 700,
+      }}>24 DECEMBER 1971</div>
+      <SourceLine>APPROXIMATE FLIGHT ROUTE • MAP: URUTSEG / NNW • CC BY-SA 3.0</SourceLine>
+    </Fade>
+  );
+};
+
+// 00:10–00:16 — A real photograph of a surviving aircraft part replaces the invented crash graphic.
+const Storm: React.FC = () => {
+  const f = useCurrentFrame();
+  const z = interpolate(f, [0, 180], [1.0, 1.08], clamp);
+  return (
+    <Fade>
+      <AbsoluteFill style={{background: C.deep}}/>
+      <Eyebrow color={C.yellow}>THE STORM</Eyebrow>
+      <Headline top={215} size={76}>THE AIRCRAFT<br/>BROKE APART</Headline>
+      <div style={{
+        position: 'absolute', top: 610, left: 70, right: 70, height: 780,
+        overflow: 'hidden', border: '1px solid rgba(123,231,245,.3)',
+      }}>
+        <Img src="https://upload.wikimedia.org/wikipedia/commons/6/62/LANSA-Flight_508-door-1.jpg" style={{
+          width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center',
+          transform: `scale(${z})`,
+        }}/>
+      </div>
+      <div style={{
+        position: 'absolute', bottom: 210, left: 80, right: 80, textAlign: 'center',
+        fontSize: 18, lineHeight: 1.4, color: C.white,
+      }}>A door from the crashed aircraft, later reused in a building. Photographed in 2004.</div>
+      <SourceLine>PHOTO: SCHOENITZER • CC BY-SA 3.0</SourceLine>
+    </Fade>
+  );
+};
+
+// 00:16–00:22 — The fall is carried by a still image and one factual callout.
+const Fall: React.FC = () => (
+  <Fade>
+    <Photo src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Amazonian_rainforest.JPG" dark={0.37} position="center" zoom={1.12}/>
+    <Eyebrow>THE FALL</Eyebrow>
+    <Headline top={350} size={100}>NEARLY<br/>3,000 METRES</Headline>
+    <div style={{
+      position: 'absolute', bottom: 260, left: 90, right: 90, textAlign: 'center',
+      color: C.white, fontSize: 25, lineHeight: 1.5,
+    }}>Still attached to her seat as the aircraft broke apart.</div>
+    <SourceLine>AMAZON RAINFOREST PHOTOGRAPH • SHA0 • CC BY-SA 3.0</SourceLine>
+  </Fade>
+);
+
+// 00:22–00:29 — Documentary stills remain the main visual; no drawn jungle character or leaf animation.
+const Alone: React.FC = () => (
+  <Fade>
+    <Photo src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Amazonie_jt01.png" dark={0.32} position="center" zoom={1.1}/>
+    <Eyebrow>THE NEXT MORNING</Eyebrow>
+    <Headline top={285} size={88}>SHE WOKE UP<br/>ALONE</Headline>
+    <div style={{
+      position: 'absolute', bottom: 275, left: 78, right: 78,
+      display: 'flex', justifyContent: 'center', gap: 16, flexWrap: 'wrap',
+    }}>
+      {['17 YEARS OLD', 'INJURED', 'WITHOUT HER GLASSES'].map((item) => (
+        <div key={item} style={{
+          border: '1px solid rgba(123,231,245,.65)', padding: '13px 16px',
+          color: C.white, fontSize: 17, fontWeight: 800, letterSpacing: 1.5,
+          background: 'rgba(3,11,22,.48)',
+        }}>{item}</div>
+      ))}
+    </div>
+    <SourceLine>ILLUSTRATIVE AMAZON RAINFOREST STILL • JOEL TAKV • CC BY-SA 2.5</SourceLine>
+  </Fade>
+);
+
+// 00:29–00:36 — Use a real river photograph; the narration explains the advice.
+const Water: React.FC = () => (
+  <Fade>
+    <Photo src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Tahuayo_river.jpg" dark={0.34} position="center" zoom={1.1}/>
+    <Eyebrow>HER FATHER'S ADVICE</Eyebrow>
+    <Headline top={300} size={94}>FOLLOW<br/>THE WATER</Headline>
+    <div style={{
+      position: 'absolute', bottom: 255, left: 92, right: 92, textAlign: 'center',
+      color: C.white, fontSize: 25, lineHeight: 1.45,
+    }}>A small stream could lead to a larger river — and eventually to people.</div>
+    <SourceLine>TAHUAYO RIVER PHOTOGRAPH • VRATISLAV S • CC0</SourceLine>
+  </Fade>
+);
+
+// 00:36–00:43 — One still, a restrained time reference, and room for the voiceover.
+const Days: React.FC = () => (
+  <Fade>
+    <Photo src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Amazonian_rainforest.JPG" dark={0.31} position="center" zoom={1.13}/>
+    <Eyebrow>ALONE IN THE RAINFOREST</Eyebrow>
+    <Headline top={330} size={116}>11 DAYS</Headline>
+    <div style={{
+      position: 'absolute', bottom: 270, left: 100, right: 100, textAlign: 'center',
+      color: C.white, fontSize: 27, lineHeight: 1.5,
+    }}>Injured, exhausted, and still following the water.</div>
+    <SourceLine>RAINFOREST STILL • SHA0 • CC BY-SA 3.0</SourceLine>
+  </Fade>
+);
+
+// 00:43–00:52 — The actual 1972 newspaper page replaces the fabricated clipping.
+const Newspaper: React.FC = () => {
+  const f = useCurrentFrame();
+  const z = interpolate(f, [0, 95, 270], [1.0, 1.12, 1.24], clamp);
+  return (
+    <Fade>
+      <AbsoluteFill style={{background: '#101b27'}}/>
+      <Eyebrow>THE STORY REACHED THE PRESS</Eyebrow>
+      <div style={{
+        position: 'absolute', top: 280, left: 55, right: 55, bottom: 260,
+        overflow: 'hidden', background: '#e8e4d9',
+        boxShadow: '0 22px 70px rgba(0,0,0,.48)',
+      }}>
+        <Img src="https://gateway.okhistory.org/ark:/67531/metadc2369866/m1/5/high_res/" style={{
+          position: 'absolute', width: '100%', height: '100%',
+          objectFit: 'contain', transform: `scale(${z})`,
+          transformOrigin: '50% 22%',
+        }}/>
+      </div>
+      <div style={{
+        position: 'absolute', bottom: 185, left: 60, right: 60, textAlign: 'center',
+        color: C.white, fontSize: 20, fontWeight: 800, letterSpacing: 2,
+      }}>“GERMAN GIRL TELLS OF PLANE ACCIDENT”</div>
+      <SourceLine>ELK CITY DAILY NEWS • 5 JANUARY 1972 • PAGE 5 • GATEWAY TO OKLAHOMA HISTORY</SourceLine>
+    </Fade>
+  );
+};
+
+// 00:52–00:57 — A clearly labelled present-day photograph, not passed off as a 1971 image.
+const Ending: React.FC = () => (
+  <Fade>
+    <AbsoluteFill style={{background: C.deep}}/>
+    <div style={{
+      position: 'absolute', top: 230, left: 70, right: 70, height: 650,
+      overflow: 'hidden', border: '1px solid rgba(123,231,245,.32)',
+    }}>
+      <Img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Ceremonia_de_condecoraci%C3%B3n_a_la_doctora_Juliane_Koepcke_-_46808727544.jpg" style={{
+        width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 35%',
+      }}/>
+    </div>
+    <div style={{
+      position: 'absolute', top: 900, left: 0, right: 0, textAlign: 'center',
+      color: C.cyan, fontSize: 17, letterSpacing: 4, fontWeight: 800,
+    }}>JULIANE KOEPCKE • 2019</div>
+    <Headline top={1020} size={80}>SHE SURVIVED<br/>THE FALL.</Headline>
+    <div style={{
+      position: 'absolute', top: 1280, left: 75, right: 75, textAlign: 'center',
+      color: C.yellow, fontSize: 34, fontWeight: 800, lineHeight: 1.25,
+    }}>THEN SHE FOUGHT<br/>HER WAY OUT.</div>
+    <div style={{
+      position: 'absolute', bottom: 62, left: 34, right: 34, textAlign: 'center',
+      color: 'rgba(245,247,248,.72)', fontSize: 11, lineHeight: 1.45,
+    }}>
+      PANGUANA 1971: MARIA / HANS-WILHELM KOEPCKE, CC BY-SA 3.0 • ROUTE MAP: URUTSEG / NNW, CC BY-SA 3.0 • AIRCRAFT DOOR: SCHOENITZER, CC BY-SA 3.0 • RAINFOREST: SHAO, CC BY-SA 3.0 • RIVER: VRATISLAV S, CC0 • JULIANE 2019: CANCILLERÍA DEL PERÚ, CC BY-SA 2.0 • NEWSPAPER: ELK CITY DAILY NEWS, 5 JAN 1972
+    </div>
+  </Fade>
+};
+
+const scenes = [
+  {id: 'hook', from: 0, duration: 120, Comp: Hook},
+  {id: 'flight', from: 120, duration: 180, Comp: Flight},
+  {id: 'storm', from: 300, duration: 180, Comp: Storm},
+  {id: 'fall', from: 480, duration: 180, Comp: Fall},
+  {id: 'alone', from: 660, duration: 210, Comp: Alone},
+  {id: 'water', from: 870, duration: 210, Comp: Water},
+  {id: 'days', from: 1080, duration: 210, Comp: Days},
+  {id: 'newspaper', from: 1290, duration: 270, Comp: Newspaper},
+  {id: 'ending', from: 1560, duration: 150, Comp: Ending},
+];
+
+export const JulianeKoepcke: React.FC = () => (
+  <AbsoluteFill style={{background: C.navy, fontFamily: 'Arial,sans-serif', overflow: 'hidden'}}>
+    {scenes.map(({id, from, duration, Comp}) => (
+      <Sequence key={id} from={from} durationInFrames={duration}>
+        <Comp/>
+      </Sequence>
+    ))}
+    <Audio
+      src="https://raw.githubusercontent.com/masudkhandoker08-prog/historyforge-hf001/juliane-koepcke-documentary/Generated%20Audio%20December%2013%2C%202026%20-%201_47PM.wav"
+      volume={1.08}
+    />
+    <Audio src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Uniq_-_Art_Of_Silence_V2.ogg" volume={0.055}/>
+    <Sequence from={300} durationInFrames={360}>
+      <Audio src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Rain_and_thunder.ogg" volume={0.12}/>
+    </Sequence>
+    <Sequence from={660} durationInFrames={630}>
+      <Audio src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Walk_in_the_rainforest.ogg" volume={0.045}/>
+    </Sequence>
+    <Grain/>
+    <AbsoluteFill style={{pointerEvents: 'none', border: '1px solid rgba(255,255,255,.08)'}}/>
+  </AbsoluteFill>
+);
