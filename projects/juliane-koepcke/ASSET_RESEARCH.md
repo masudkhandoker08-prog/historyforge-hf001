@@ -1,75 +1,78 @@
 # Juliane Koepcke — Asset Research & Provenance Notes
 
-Research snapshot: 13 December 2026
-Project: THE GIRL WHO FELL FROM THE SKY
+Research snapshot: 13 December 2026  
+Project: THE GIRL WHO FELL FROM THE SKY  
 Branch: juliane-koepcke-documentary
 
-## Priority still-image leads
+## Approved still-image assets in the revised edit
 
-1. **Juliane shortly after rescue / hospital**
-   - ABC News Australia feature includes a black-and-white hospital photograph of Juliane with her father.
-   - Source: https://www.abc.net.au/news/2022-10-02/the-girl-who-fell-3km-into-the-amazon-and-survived/101413154
-   - Caption in the article attributes the image to Juliane Koepcke's Instagram. Do not assume this grants reuse rights; obtain permission or use only under a confirmed applicable licence.
+1. **Panguana biological research station, Peru, 1971**
+   - Direct image: https://upload.wikimedia.org/wikipedia/commons/1/10/Panguana-1971.jpg
+   - File page: https://commons.wikimedia.org/wiki/File:Panguana-1971.jpg
+   - Author: Maria Koepcke or Hans-Wilhelm Koepcke; supplied by Juliane Diller.
+   - Licence: CC BY-SA 3.0, with Wikimedia VRT permission confirmed.
+   - Editorial use: historical setting / opening. It is the research station, not a photograph of Juliane or the crash site.
 
-2. **Archival portraits and rescue photograph**
-   - A 2018 German foundation magazine reproduces childhood, graduation-night and post-rescue photographs, with credits to Hans-Wilhelm Koepcke / archive and a Life Magazine clipping.
-   - Source: https://www.deutsches-stiftungszentrum.de/download/file/fid/2105#page=5
-   - Treat as rights-restricted reference material unless written permission or a reuse licence is confirmed.
+2. **LANSA Flight 508 route map**
+   - File page: https://commons.wikimedia.org/wiki/File:LANSA-Flug_508.svg
+   - Licence: CC BY-SA 3.0.
+   - Credit: Urutseg (underlying Peru map) / NNW (derivative).
+   - Editorial use: explain Lima → Pucallpa. Keep map use brief and subordinate to photographs.
 
-3. **Contemporary first-person interview**
-   - VICE interview contains a pre-crash 1971 photograph credited as courtesy of Juliane Koepcke, and a post-rescue photograph credited to Harold Sells Jr., courtesy of Juliane Koepcke.
-   - Source: https://www.vice.com/en/article/the-woman-who-fell-to-earth-508-v17n9/
-   - Strong provenance lead; obtain permission before reproducing.
+3. **Aircraft door attributed to LANSA Flight 508**
+   - Direct image: https://upload.wikimedia.org/wikipedia/commons/6/62/LANSA-Flight_508-door-1.jpg
+   - File page: https://commons.wikimedia.org/wiki/File:LANSA-Flight_508-door-1.jpg
+   - Photographer: Schoenitzer; photographed 21 September 2004.
+   - Licence: CC BY-SA 3.0 (also offered under other listed licences).
+   - Editorial use: physical artifact. The door was later reused in a building; do not imply this image shows the crash site or the door at its original location.
 
-4. **LANSA aircraft type / period aircraft**
-   - Flickr photograph identified as a LANSA Lockheed L-188 Electra at Lima in November 1971, one month before Flight 508.
-   - Source: https://www.flickr.com/photos/bou46/6446305239/
-   - Photographer/rights terms must be checked. Label as a period LANSA Electra, not conclusively the exact aircraft unless registration is independently verified.
+4. **Amazon rainforest still**
+   - File page: https://commons.wikimedia.org/wiki/File:Amazonian_rainforest.JPG
+   - Credit: Shao; CC BY-SA 3.0.
+   - Editorial use: illustrative rainforest environment only, not the exact crash location.
 
-5. **Flight 508 Wikimedia Commons category**
-   - Source: https://commons.wikimedia.org/wiki/Category:LANSA_Flight_508
-   - Includes a flight-route graphic and two aircraft-door photographs. Open each file page and verify its individual licence and attribution requirements before use.
+5. **Amazon rainforest still**
+   - File page: https://commons.wikimedia.org/wiki/File:Amazonie_jt01.png
+   - Credit: Joel Takv; CC BY-SA 2.5.
+   - Editorial use: illustrative rainforest environment only.
 
-6. **First-person account**
-   - Juliane Koepcke's 1973 Reader's Digest account is archived by Wings of Hope.
-   - Source: https://archive.wingsofhope.ngo/nightmare-in-the-jungle/
-   - Use for narration fact-checking and story detail; do not reproduce page scans without checking rights.
+6. **Tahuayo River still**
+   - File page: https://commons.wikimedia.org/wiki/File:Tahuayo_river.jpg
+   - Credit: Vratislav S; CC0.
+   - Editorial use: illustrative river image, not asserted to be the exact river Juliane followed.
 
-## Editorial and accuracy controls
+7. **Juliane Koepcke, 2019**
+   - File page: https://commons.wikimedia.org/wiki/File:Ceremonia_de_condecoraci%C3%B3n_a_la_doctora_Juliane_Koepcke_-_46808727544.jpg
+   - Credit: Cancillería del Perú; CC BY-SA 2.0.
+   - Editorial use: present-day closing portrait only. Label as 2019.
 
-- Do not use generic rainforest or aircraft imagery in a way that implies it depicts the exact crash site or the actual aircraft.
-- Do not fabricate newspaper clippings, headlines, dates, quotations, social posts or comments. Use a real clipping only after verifying publication/date, or visibly label a designed treatment as a graphic recreation.
-- The 2018 foundation magazine and VICE/ABC features are useful image leads, not blanket reuse permissions.
-- Keep the crash sequence symbolic: route map, aircraft silhouette, storm/lightning graphic and seat icon. Do not present a reconstruction as documentary footage.
-- Keep the rescue chronology consistent: Juliane was found after eleven days in the rainforest; avoid asserting an unsupported exact hour or day-by-day itinerary.
-- The user-provided short script says she had a broken collarbone and deep cuts. Before recording/final edit, verify the precise injury wording against Juliane's first-person account and reputable reporting; the production brief currently also mentions concussion. Do not stack injury claims without source confirmation.
+## Real newspaper scan used in the revised edit
+
+8. **Elk City Daily News, 5 January 1972, page 5**
+   - Archive record: https://gateway.okhistory.org/ark:/67531/metadc2369866/m1/5/
+   - High-resolution page image: https://gateway.okhistory.org/ark:/67531/metadc2369866/m1/5/high_res/
+   - The page contains the contemporary UPI report headed “German Girl Tells of Plane Accident.”
+   - Use the real scanned page and camera zoom; do not recreate its headline or body text.
+   - The archive catalogue identifies the page as 5 January 1972. A printed/OCR date on the scan may be imperfect; use the archive catalogue date in the source caption.
+   - Reuse rights are not explicitly stated in the retrieved page metadata. Keep source attribution visible and verify reuse terms before public release.
+
+## Additional historical reporting / photo leads — reference only unless rights are cleared
+
+- ABC News Australia, 2 Oct 2022: https://www.abc.net.au/news/2022-10-02/the-girl-who-fell-3km-into-the-amazon-and-survived/101413154
+- VICE first-person interview, 2 Sep 2010: https://www.vice.com/en/article/the-woman-who-fell-to-earth-508-v17n9/
+- The Observer archive, 12 Mar 1972 cover story: https://www.theguardian.com/lifeandstyle/2019/apr/07/from-the-archive-1972-observer-the-girl-who-came-back-alive-from-amazon
+- The 1972 Observer / Life Magazine images are not assumed to be free to reuse. Do not insert them without permission or a confirmed legal basis.
+- Flickr period LANSA Electra image: https://www.flickr.com/photos/bou46/6446305239/ — all rights reserved; do not use in the video.
+
+## Editorial controls
+
+- No stock video clips.
+- Still photographs must not be presented as footage of the actual crash or exact crash site unless the source verifies that.
+- Do not fabricate newspaper pages, headlines, quotations, dates, social-media posts or comments.
+- No fake social-media sequence: it is not relevant to this 1971 event.
+- Keep motion restrained: slow push-ins, pans, document reveals and clean cuts only.
+- Avoid graphic-led scenes that replace the documentary photographs and source documents.
 
 ## Build status
 
-The two Commons assets are now referenced by the Remotion composition; they are not stored as local repository files. No Juliane voiceover, music or SFX has been added, and no final documentary render is complete at this stage.
-
-
-## Verified reusable Commons assets (checked 13 December 2026)
-
-7. **Approximate LANSA Flight 508 route map**
-   - File page: https://commons.wikimedia.org/wiki/File:LANSA-Flug_508.svg
-   - Licence: CC BY-SA 3.0.
-   - Author credit: Urutseg (underlying Peru map); derivative work by NNW.
-   - Use: route-map insert; attribute the author(s), link the licence, and note any edits. Share-alike obligations apply to adapted versions.
-
-8. **Aircraft door attributed to the crashed Flight 508 aircraft**
-   - File page: https://commons.wikimedia.org/wiki/File:LANSA-Flight_508-door-1.jpg
-   - Photographer/author: Schoenitzer; own work, dated 21 September 2004.
-   - Licence: CC BY-SA 3.0 (also offered under GFDL and other listed CC BY-SA versions).
-   - Use: documentary aftermath detail, with attribution and licence link. Do not imply the photographed door is still at the crash site; Commons describes it as reused in a building.
-
-9. **Second view of the aircraft door**
-   - File page: https://commons.wikimedia.org/wiki/File:LANSA-Flight_508-door-2.jpg
-   - Same photographer and licence family; verify the file page metadata at download time and credit accordingly.
-
-## Rights decision
-
-- The route SVG and aircraft-door photograph are integrated into `src/JulianeKoepcke.tsx` via Wikimedia Commons' Special:Redirect file URLs. The on-screen map credit names Urutseg / NNW; the door image credit names Schoenitzer; the ending credit line includes CC BY-SA 3.0 and notes cropping/scaling. Before final export, verify the render host can fetch both remote files; if not, vendor local copies and retain the same attribution. Any adaptation must comply with CC BY-SA 3.0.
-- The post-rescue Life Magazine clipping image is not cleared for reuse. Do not include it in the edit unless permission or a clear licence is obtained.
-- The Juliane Koepcke Commons category currently lists contemporary 2019 award-ceremony photographs, not the key 1971 rescue portrait. Do not misrepresent those contemporary photos as archival crash-era imagery.
-- For the 1971 Juliane portraits and rescue image, use a rights-cleared alternative or a respectful non-photographic graphic treatment until permission is confirmed.
+The revised Remotion composition has been committed to the juliane-koepcke-documentary branch. It uses still photographs, a real route-map asset, a real aircraft artifact photograph, and a real 1972 newspaper page scan. The replacement render must still be checked before the MP4 can be called final.
