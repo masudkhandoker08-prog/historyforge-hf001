@@ -108,39 +108,30 @@ const Shelter:React.FC=()=>{
  <circle cx="440" cy="420" r="20" fill={C.yellow}/>
  </svg><div style={{position:'absolute',bottom:200,left:0,right:0,textAlign:'center',fontSize:25,color:C.yellow,letterSpacing:4}}>HELP WAS CLOSE</div></Fade>;
 };
-const Rescue:React.FC=()=>{
- const f=useCurrentFrame(); const p=interpolate(f,[0,70],[0,1],clamp);
- return <Fade><Label>THE RESCUE</Label><Big top={240} size={82}>FOUND ALIVE</Big>
+const Rescue:React.FC=()=> <Fade>
+ <Label>THE STORY REACHED THE WORLD</Label><Big top={220} size={76}>A SURVIVOR<br/>WAS FOUND</Big>
  <div style={{position:'absolute',top:560,left:55,right:55,transform:'rotate(-1deg)',background:'#e9e4d8',color:'#172334',padding:'34px 38px 40px',boxSizing:'border-box',boxShadow:'0 30px 80px rgba(0,0,0,.55)',borderTop:'12px solid #b89d66'}}>
- <div style={{display:'flex',justifyContent:'space-between',fontFamily:'Georgia,serif',fontSize:18,letterSpacing:2,borderBottom:'2px solid #172334',paddingBottom:13}}><span>THE TIMES-NEWS</span><span>JANUARY 6, 1972</span></div>
- <div style={{fontFamily:'Georgia,serif',fontSize:17,marginTop:20,letterSpacing:2}}>PERUVIAN AIRLINER CRASH SURVIVOR</div>
- <div style={{fontFamily:'Georgia,serif',fontWeight:900,fontSize:48,lineHeight:1.02,marginTop:12}}>SURVIVES KIN HACK<br/>TO PLANE IN JUNGLE</div>
- <div style={{height:3,background:'#172334',marginTop:18}}/>
- <div style={{fontFamily:'Georgia,serif',fontSize:22,lineHeight:1.42,marginTop:18}}>The only known survivor of the Christmas Eve LANSA crash was 17-year-old Juliane Koepcke. After days in the Peruvian rainforest, she was found alive and taken for medical care.</div>
- <div style={{display:'flex',gap:14,marginTop:22,alignItems:'center'}}><div style={{width:105,height:7,background:'#b89d66'}}/><div style={{fontSize:13,fontWeight:900,letterSpacing:2}}>DIGITIZED ARCHIVE REPORT</div></div>
- <div style={{fontSize:12,marginTop:18,letterSpacing:1.5,color:'#5a6065'}}>TYPESET EDITORIAL RECONSTRUCTION • NOT A PHOTOGRAPH OF THE ORIGINAL PAGE</div>
+  <div style={{display:'flex',justifyContent:'space-between',fontFamily:'Georgia,serif',fontSize:18,letterSpacing:2,borderBottom:'2px solid #172334',paddingBottom:13}}><span>THE TIMES-NEWS</span><span>JANUARY 6, 1972</span></div>
+  <div style={{fontFamily:'Georgia,serif',fontSize:17,marginTop:20,letterSpacing:2}}>PERUVIAN AIRLINER CRASH SURVIVOR • UPI</div>
+  <div style={{fontFamily:'Georgia,serif',fontWeight:900,fontSize:47,lineHeight:1.02,marginTop:12}}>SURVIVES KIN HACK<br/>TO PLANE IN JUNGLE</div>
+  <div style={{height:3,background:'#172334',marginTop:18}}/>
+  <div style={{fontFamily:'Georgia,serif',fontSize:22,lineHeight:1.42,marginTop:18}}>“Apparently the only survivor of a Christmas Eve airliner crash in the Amazon jungle was 17-year-old Juliane Margaret Koepcke.”</div>
+  <div style={{display:'flex',gap:14,marginTop:22,alignItems:'center'}}><div style={{width:105,height:7,background:'#b89d66'}}/><div style={{fontSize:13,fontWeight:900,letterSpacing:2}}>DIGITIZED NEWSPAPER ARCHIVE</div></div>
+  <div style={{fontSize:12,marginTop:18,letterSpacing:1.5,color:'#5a6065'}}>EDITORIAL TYPESET RECONSTRUCTION FROM THE ORIGINAL REPORT • NOT THE ORIGINAL PAGE SCAN</div>
  </div>
- <div style={{position:'absolute',top:1160,left:0,right:0,textAlign:'center',fontSize:30,color:C.white,letterSpacing:3,opacity:p}}>LOCAL WORKERS BROUGHT HER TO SAFETY</div>
- <div style={{position:'absolute',top:1300,left:0,right:0,textAlign:'center',fontSize:24,color:C.yellow,letterSpacing:5}}>AFTER ELEVEN DAYS</div>
- <div style={{position:'absolute',top:650,right:46,width:340,minHeight:330,background:C.paper,color:C.ink,padding:'24px 22px',boxSizing:'border-box',transform:'rotate(4deg)',boxShadow:'0 16px 34px rgba(0,0,0,.38)',borderTop:'8px solid '+C.red}}>
-  <div style={{fontSize:15,fontWeight:900,letterSpacing:3,borderBottom:'2px solid '+C.ink,paddingBottom:9}}>THE AMAZON • ARCHIVE FILE</div>
-  <div style={{fontSize:28,fontWeight:900,lineHeight:1.02,marginTop:17}}>GIRL FOUND<br/>ALIVE AFTER<br/>11 DAYS</div>
-  <div style={{height:4,width:80,background:C.red,marginTop:16}}/>
-  <div style={{fontSize:13,lineHeight:1.4,marginTop:13}}>A newspaper-style editorial recreation. Not an original 1971 newspaper clipping.</div>
-  <div style={{fontSize:11,letterSpacing:1.5,marginTop:18,color:'#59616b'}}>VISUAL RECREATION • NOT A SOURCE DOCUMENT</div>
- </div></Fade>;
-};
-const Ending:React.FC=()=> <Fade><Img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Ceremonia_de_condecoraci%C3%B3n_a_la_doctora_Juliane_Koepcke_-_46808727544.jpg" style={{position:'absolute',top:160,left:100,width:880,height:570,objectFit:'cover',border:'2px solid rgba(123,231,245,.55)',filter:'saturate(.82)'}}/><div style={{position:'absolute',top:750,left:0,right:0,textAlign:'center',fontSize:18,color:C.cyan,letterSpacing:4}}>JULIANE DILLER • 2019</div><Label>JULIANE KOEPCKE</Label><Big top={900} size={82}>SHE SURVIVED<br/>THE FALL.</Big><Rule top={760} width={190}/><div style={{position:'absolute',top:850,left:90,right:90,textAlign:'center',fontSize:42,fontWeight:800,lineHeight:1.25,color:C.cyan}}>HER KNOWLEDGE OF THE JUNGLE<br/>HELPED SAVE HER LIFE.</div><div style={{position:'absolute',bottom:205,left:0,right:0,textAlign:'center',fontSize:22,letterSpacing:5,color:C.muted}}>A TRUE STORY • PERU • 1971</div>
- <div style={{position:'absolute',bottom:92,left:42,right:42,textAlign:'center',fontSize:12,lineHeight:1.5,color:'#9db3c5'}}>IMAGE CREDITS: SCHOENITZER (AIRCRAFT DOOR), URUTSEG / NNW (ROUTE MAP) • CC BY-SA 3.0 • CHANGES: CROPPED / SCALED</div></Fade>;
+ <div style={{position:'absolute',bottom:150,left:0,right:0,textAlign:'center',fontSize:18,color:C.cyan,letterSpacing:3}}>THE TIMES-NEWS • TWIN FALLS, IDAHO • 06 JAN 1972</div>
+ </Fade>;
+const Ending:React.FC=()=> <Fade><Img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Ceremonia_de_condecoraci%C3%B3n_a_la_doctora_Juliane_Koepcke_-_46808727544.jpg" style={{position:'absolute',top:220,left:100,width:880,height:500,objectFit:'cover',border:'2px solid rgba(123,231,245,.55)',filter:'saturate(.82)'}}/><div style={{position:'absolute',top:750,left:0,right:0,textAlign:'center',fontSize:18,color:C.cyan,letterSpacing:4}}>JULIANE DILLER • 2019</div><Label>JULIANE KOEPCKE</Label><Big top={900} size={82}>SHE SURVIVED<br/>THE FALL.</Big><Rule top={760} width={190}/><div style={{position:'absolute',top:850,left:90,right:90,textAlign:'center',fontSize:42,fontWeight:800,lineHeight:1.25,color:C.cyan}}>HER KNOWLEDGE OF THE JUNGLE<br/>HELPED SAVE HER LIFE.</div><div style={{position:'absolute',bottom:205,left:0,right:0,textAlign:'center',fontSize:22,letterSpacing:5,color:C.muted}}>A TRUE STORY • PERU • 1971</div>
+ <div style={{position:'absolute',bottom:92,left:42,right:42,textAlign:'center',fontSize:12,lineHeight:1.5,color:'#9db3c5'}}>IMAGE CREDITS: PANGUANA-1971 (WIKIMEDIA COMMONS, FREE USE); AMAZONIAN RAINFOREST (SHAO, CC BY-SA 3.0); AMAZONIE JT01 (JOEL TAKV, CC BY-SA 2.5); TAHUAYO RIVER (VRATISLAV S, CC0); JULIANE DILLER 2019 (CANCILLERÍA DEL PERÚ, CC BY-SA 2.0).</div></Fade>;
 
 const scenes=[{id:'hook',from:0,duration:90,Comp:Hook},{id:'flight',from:90,duration:180,Comp:Flight},{id:'storm',from:270,duration:150,Comp:Storm},{id:'fall',from:420,duration:150,Comp:Fall},{id:'jungle',from:570,duration:210,Comp:Jungle},{id:'stream',from:780,duration:180,Comp:Stream},{id:'days',from:960,duration:210,Comp:Days},{id:'shelter',from:1170,duration:150,Comp:Shelter},{id:'rescue',from:1320,duration:180,Comp:Rescue},{id:'ending',from:1500,duration:210,Comp:Ending}];
 
 export const JulianeKoepcke:React.FC=()=> <AbsoluteFill style={{background:C.navy,fontFamily:'Arial,sans-serif',overflow:'hidden'}}>
  {scenes.map(({id,from,duration,Comp})=><Sequence key={id} from={from} durationInFrames={duration}><Comp/></Sequence>)}
  <Audio src="https://raw.githubusercontent.com/masudkhandoker08-prog/historyforge-hf001/juliane-koepcke-documentary/Generated%20Audio%20December%2013%2C%202026%20-%201_47PM.wav" volume={1.08} />
- <Audio src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Uniq_-_Art_Of_Silence_V2.ogg" volume={0.14} />
- <Sequence from={270} durationInFrames={510}><Audio src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Rain_and_thunder.ogg" volume={0.18}/></Sequence>
- <Sequence from={570} durationInFrames={900}><Audio src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Walk_in_the_rainforest.ogg" volume={0.10}/></Sequence>
+ <Audio src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Uniq_-_Art_Of_Silence_V2.ogg" volume={0.055} />
+ <Sequence from={270} durationInFrames={510}><Audio src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Rain_and_thunder.ogg" volume={0.12}/></Sequence>
+ <Sequence from={570} durationInFrames={900}><Audio src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Walk_in_the_rainforest.ogg" volume={0.045}/></Sequence>
  <Grain/>
  <AbsoluteFill style={{pointerEvents:'none',border:'1px solid rgba(255,255,255,.08)'}}/>
  </AbsoluteFill>;
