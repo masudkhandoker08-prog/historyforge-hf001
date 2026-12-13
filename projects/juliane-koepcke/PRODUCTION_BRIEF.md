@@ -30,7 +30,7 @@ The documentary must feel like a researched documentary assembled from visual ev
 | 22–29s | Waking injured and alone | Rainforest still, restrained factual labels; no illustrated jungle animation |
 | 29–36s | Her father's advice | Real river photograph; slow pan and a short “Follow the water” title |
 | 36–43s | Eleven days | Rainforest / river stills, with one simple “11 days” emphasis; no animated countdown |
-| 43–52s | Rescue reaches the press | Actual 5 January 1972 newspaper page scan from the Elk City Daily News archive; camera moves from full page to the real headline/article |
+| 43–52s | Rescue reaches the press | Actual 6 January 1972 Times-News front-page scan; camera moves from full page to the real headline/article |
 | 52–57s | Payoff | Clearly labelled 2019 photograph of Juliane Koepcke; concise closing line and image/source credits |
 
 ## Asset and rights notes
