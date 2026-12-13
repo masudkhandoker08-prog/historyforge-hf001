@@ -1,6 +1,7 @@
 name: Render Juliane Koepcke Documentary
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - juliane-koepcke-documentary
