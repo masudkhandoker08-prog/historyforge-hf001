@@ -20,7 +20,7 @@ const Fade: React.FC<{children: React.ReactNode}> = ({children}) => {
 };
 
 const Photo: React.FC<{src: string; dark?: number; position?: string; zoom?: number}> = ({
-  src, dark = 0.34, position = 'center', zoom = 1.075,
+  src, dark = 0.46, position = 'center', zoom = 1.075,
 }) => {
   const f = useCurrentFrame();
   const {durationInFrames} = useVideoConfig();
@@ -37,7 +37,7 @@ const Photo: React.FC<{src: string; dark?: number; position?: string; zoom?: num
         }}
       />
       <AbsoluteFill style={{
-        background: 'linear-gradient(180deg, rgba(3,11,22,.60), rgba(3,11,22,.18) 48%, rgba(3,11,22,.86))',
+        background: 'linear-gradient(180deg, rgba(3,11,22,.38), rgba(3,11,22,.06) 48%, rgba(3,11,22,.72))',
       }}/>
     </>
   );
@@ -81,7 +81,7 @@ const Grain: React.FC = () => (
 // 00:00–00:04 — Begin with a real 1971 photograph, not an animated scene.
 const Hook: React.FC = () => (
   <Fade>
-    <Photo src="https://upload.wikimedia.org/wikipedia/commons/1/10/Panguana-1971.jpg" dark={0.43} position="center" zoom={1.045}/>
+    <Photo src="https://upload.wikimedia.org/wikipedia/commons/1/10/Panguana-1971.jpg" dark={0.54} position="center" zoom={1.045}/>
     <Eyebrow>PERU • CHRISTMAS EVE • 1971</Eyebrow>
     <Headline top={280} size={78}>THE GIRL WHO<br/>FELL FROM THE SKY</Headline>
     <div style={{
@@ -150,7 +150,7 @@ const Storm: React.FC = () => {
 // 00:16–00:22 — The fall is carried by a still image and one factual callout.
 const Fall: React.FC = () => (
   <Fade>
-    <Photo src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Amazonian_rainforest.JPG" dark={0.37} position="center" zoom={1.12}/>
+    <Photo src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Amazonian_rainforest.JPG" dark={0.50} position="center" zoom={1.12}/>
     <Eyebrow>THE FALL</Eyebrow>
     <Headline top={350} size={100}>NEARLY<br/>3,000 METRES</Headline>
     <div style={{
@@ -164,7 +164,7 @@ const Fall: React.FC = () => (
 // 00:22–00:29 — Documentary stills remain the main visual; no drawn jungle character or leaf animation.
 const Alone: React.FC = () => (
   <Fade>
-    <Photo src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Amazonie_jt01.png" dark={0.32} position="center" zoom={1.1}/>
+    <Photo src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Amazonie_jt01.png" dark={0.48} position="center" zoom={1.1}/>
     <Eyebrow>THE NEXT MORNING</Eyebrow>
     <Headline top={285} size={88}>SHE WOKE UP<br/>ALONE</Headline>
     <div style={{
@@ -186,7 +186,7 @@ const Alone: React.FC = () => (
 // 00:29–00:36 — Use a real river photograph; the narration explains the advice.
 const Water: React.FC = () => (
   <Fade>
-    <Photo src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Tahuayo_river.jpg" dark={0.34} position="center" zoom={1.1}/>
+    <Photo src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Tahuayo_river.jpg" dark={0.47} position="center" zoom={1.1}/>
     <Eyebrow>HER FATHER'S ADVICE</Eyebrow>
     <Headline top={300} size={94}>FOLLOW<br/>THE WATER</Headline>
     <div style={{
@@ -200,7 +200,7 @@ const Water: React.FC = () => (
 // 00:36–00:43 — One still, a restrained time reference, and room for the voiceover.
 const Days: React.FC = () => (
   <Fade>
-    <Photo src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Amazonian_rainforest.JPG" dark={0.31} position="center" zoom={1.13}/>
+    <Photo src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Amazonian_rainforest.JPG" dark={0.44} position="center" zoom={1.13}/>
     <Eyebrow>ALONE IN THE RAINFOREST</Eyebrow>
     <Headline top={330} size={116}>11 DAYS</Headline>
     <div style={{
@@ -214,7 +214,7 @@ const Days: React.FC = () => (
 // 00:43–00:52 — The actual 1972 newspaper page replaces the fabricated clipping.
 const Newspaper: React.FC = () => {
   const f = useCurrentFrame();
-  const z = interpolate(f, [0, 95, 270], [1.0, 1.12, 1.24], clamp);
+  const z = interpolate(f, [0, 80, 270], [1.0, 1.28, 1.6], clamp);
   return (
     <Fade>
       <AbsoluteFill style={{background: '#101b27'}}/>
@@ -271,14 +271,14 @@ const Ending: React.FC = () => (
 
 const scenes = [
   {id: 'hook', from: 0, duration: 120, Comp: Hook},
-  {id: 'flight', from: 120, duration: 180, Comp: Flight},
-  {id: 'storm', from: 300, duration: 180, Comp: Storm},
-  {id: 'fall', from: 480, duration: 180, Comp: Fall},
-  {id: 'alone', from: 660, duration: 210, Comp: Alone},
-  {id: 'water', from: 870, duration: 210, Comp: Water},
-  {id: 'days', from: 1080, duration: 210, Comp: Days},
-  {id: 'newspaper', from: 1290, duration: 270, Comp: Newspaper},
-  {id: 'ending', from: 1560, duration: 150, Comp: Ending},
+  {id: 'flight', from: 110, duration: 190, Comp: Flight},
+  {id: 'storm', from: 290, duration: 190, Comp: Storm},
+  {id: 'fall', from: 470, duration: 190, Comp: Fall},
+  {id: 'alone', from: 650, duration: 220, Comp: Alone},
+  {id: 'water', from: 860, duration: 220, Comp: Water},
+  {id: 'days', from: 1070, duration: 220, Comp: Days},
+  {id: 'newspaper', from: 1280, duration: 280, Comp: Newspaper},
+  {id: 'ending', from: 1550, duration: 160, Comp: Ending},
 ];
 
 export const JulianeKoepcke: React.FC = () => (
