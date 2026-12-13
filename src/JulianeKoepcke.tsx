@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Sequence, useCurrentFrame, interpolate, spring, useVideoConfig, Img} from 'remotion';
+import {AbsoluteFill, Sequence, useCurrentFrame, interpolate, spring, useVideoConfig, Img, Audio} from 'remotion';
 
 const C={navy:'#071426',deep:'#030b16',blue:'#24c8ef',cyan:'#7be7f5',paper:'#eee9dc',ink:'#172334',yellow:'#f2c65d',red:'#d95b52',white:'#f5f7f8',muted:'#9db3c5'};
 const clamp={extrapolateLeft:'clamp' as const,extrapolateRight:'clamp' as const};
@@ -128,10 +128,11 @@ const Rescue:React.FC=()=>{
 const Ending:React.FC=()=> <Fade><Label>JULIANE KOEPCKE</Label><Big top={360} size={88}>SHE SURVIVED<br/>THE FALL.</Big><Rule top={760} width={190}/><div style={{position:'absolute',top:850,left:90,right:90,textAlign:'center',fontSize:42,fontWeight:800,lineHeight:1.25,color:C.cyan}}>HER KNOWLEDGE OF THE JUNGLE<br/>HELPED SAVE HER LIFE.</div><div style={{position:'absolute',bottom:205,left:0,right:0,textAlign:'center',fontSize:22,letterSpacing:5,color:C.muted}}>A TRUE STORY • PERU • 1971</div>
  <div style={{position:'absolute',bottom:92,left:42,right:42,textAlign:'center',fontSize:12,lineHeight:1.5,color:'#9db3c5'}}>IMAGE CREDITS: SCHOENITZER (AIRCRAFT DOOR), URUTSEG / NNW (ROUTE MAP) • CC BY-SA 3.0 • CHANGES: CROPPED / SCALED</div></Fade>;
 
-const scenes=[{id:'hook',from:0,duration:120,Comp:Hook},{id:'flight',from:120,duration:210,Comp:Flight},{id:'storm',from:330,duration:180,Comp:Storm},{id:'fall',from:510,duration:180,Comp:Fall},{id:'jungle',from:690,duration:240,Comp:Jungle},{id:'stream',from:930,duration:210,Comp:Stream},{id:'days',from:1140,duration:240,Comp:Days},{id:'shelter',from:1380,duration:180,Comp:Shelter},{id:'rescue',from:1560,duration:180,Comp:Rescue},{id:'ending',from:1740,duration:180,Comp:Ending}];
+const scenes=[{id:'hook',from:0,duration:90,Comp:Hook},{id:'flight',from:90,duration:180,Comp:Flight},{id:'storm',from:270,duration:150,Comp:Storm},{id:'fall',from:420,duration:150,Comp:Fall},{id:'jungle',from:570,duration:210,Comp:Jungle},{id:'stream',from:780,duration:180,Comp:Stream},{id:'days',from:960,duration:210,Comp:Days},{id:'shelter',from:1170,duration:150,Comp:Shelter},{id:'rescue',from:1320,duration:180,Comp:Rescue},{id:'ending',from:1500,duration:210,Comp:Ending}];
 
 export const JulianeKoepcke:React.FC=()=> <AbsoluteFill style={{background:C.navy,fontFamily:'Arial,sans-serif',overflow:'hidden'}}>
  {scenes.map(({id,from,duration,Comp})=><Sequence key={id} from={from} durationInFrames={duration}><Comp/></Sequence>)}
+ <Audio src="https://raw.githubusercontent.com/masudkhandoker08-prog/historyforge-hf001/juliane-koepcke-documentary/Generated%20Audio%20December%2013%2C%202026%20-%201_47PM.wav" volume={1} />
  <Grain/>
  <AbsoluteFill style={{pointerEvents:'none',border:'1px solid rgba(255,255,255,.08)'}}/>
  </AbsoluteFill>;
