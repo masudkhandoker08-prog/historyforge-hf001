@@ -13,6 +13,10 @@ const Grain:React.FC=()=> <AbsoluteFill style={{pointerEvents:'none',opacity:.13
 const Label:React.FC<{children:string;top?:number;color?:string}> = ({children,top=130,color=C.cyan})=><div style={{position:'absolute',top,left:70,right:70,textAlign:'center',fontFamily:'Arial,sans-serif',fontSize:23,fontWeight:800,letterSpacing:5,color}}>{children}</div>;
 const Big:React.FC<{children:React.ReactNode;top?:number;size?:number;color?:string}> = ({children,top=250,size=68,color=C.white})=><div style={{position:'absolute',top,left:65,right:65,textAlign:'center',fontFamily:'Arial,sans-serif',fontWeight:900,fontSize:size,lineHeight:1.05,letterSpacing:-1.5,color}}>{children}</div>;
 const Rule:React.FC<{top:number;width?:number}> = ({top,width=150})=><div style={{position:'absolute',top,left:'50%',width,height:4,transform:'translateX(-50%)',background:C.blue,boxShadow:'0 0 18px '+C.blue}}/>;
+const PhotoBackdrop:React.FC<{src:string;dark?:number}> = ({src,dark=.34})=>{
+ const f=useCurrentFrame(); const z=interpolate(f,[0,180],[1.035,1.13],clamp);
+ return <><Img src={src} style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',filter:'brightness('+dark+') saturate(.72)',transform:'scale('+z+')'}}/><AbsoluteFill style={{background:'linear-gradient(180deg,rgba(3,11,22,.64),rgba(3,11,22,.10) 48%,#071426)'}}/></>;
+};
 
 const PeruMap:React.FC<{route?:boolean}> = ({route=true})=>{
  const f=useCurrentFrame(); const p=interpolate(f,[20,100],[0,1],clamp);
@@ -39,7 +43,7 @@ const Seat:React.FC<{y:number}> = ({y})=><svg viewBox="0 0 240 260" width="240" 
 
 const Hook:React.FC=()=>{
  const f=useCurrentFrame(); const y=interpolate(f,[0,80],[0,370],clamp);
- return <Fade><Img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Panguana-1971.jpg" style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',filter:'brightness(.38) saturate(.65)'}}/><AbsoluteFill style={{background:'linear-gradient(180deg,rgba(3,11,22,.7),rgba(3,11,22,.12) 48%,#071426 100%)'}}/><Label>AN INCREDIBLE TRUE STORY</Label><Big top={245} size={76}>THE GIRL WHO<br/>FELL FROM THE SKY</Big>
+ return <Fade><PhotoBackdrop src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Panguana-1971.jpg" dark={.38}/> <Label>AN INCREDIBLE TRUE STORY</Label><Big top={245} size={76}>THE GIRL WHO<br/>FELL FROM THE SKY</Big>
  <div style={{position:'absolute',top:610,left:0,right:0,height:750,background:'linear-gradient(180deg,transparent,#092a3a 60%,#071426)'}}/>
  <Seat y={690+y}/><div style={{position:'absolute',top:1420,left:0,right:0,textAlign:'center',fontSize:26,color:C.yellow,letterSpacing:5,fontWeight:800}}>AND SOMEHOW… SHE LIVED</div>
  </Fade>;
@@ -52,7 +56,7 @@ const Flight:React.FC=()=> <Fade><Label>CHRISTMAS EVE • 1971</Label><Big top={
  <div style={{position:'absolute',bottom:125,left:0,right:0,textAlign:'center',fontSize:14,color:C.muted}}>APPROXIMATE ROUTE • MAP: URUTSEG / NNW • CC BY-SA 3.0</div></Fade>;
 const Storm:React.FC=()=>{
  const f=useCurrentFrame(); const flash=f%75<5;
- return <Fade><Img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Amazonian_rainforest.JPG" style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',filter:'brightness(.28) saturate(.55)'}}/><AbsoluteFill style={{background:'linear-gradient(180deg,rgba(3,11,22,.65),rgba(3,11,22,.18),#071426)'}}/><Label color={C.yellow}>A VIOLENT STORM</Label><Big top={230}>THE AIRCRAFT<br/>BROKE APART</Big>
+ return <Fade><PhotoBackdrop src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Amazonian_rainforest.JPG" dark={.28}/> <Label color={C.yellow}>A VIOLENT STORM</Label><Big top={230}>THE AIRCRAFT<br/>BROKE APART</Big>
  <svg viewBox="0 0 900 750" style={{position:'absolute',top:600,width:'100%',height:800}}>
  <path d="M90 160 Q110 40 250 90 Q300 -10 440 75 Q560 10 660 110 Q810 100 820 220 Q860 330 720 360 L160 360 Q30 330 90 160Z" fill="#18364b" stroke="#4b8298" strokeWidth="8"/>
  <path d="M490 350 L400 490 L485 475 L420 640 L610 430 L510 450 L590 350Z" fill={C.yellow} stroke="#fff0b0" strokeWidth="8"/>
@@ -62,11 +66,11 @@ const Storm:React.FC=()=>{
 };
 const Fall:React.FC=()=>{
  const f=useCurrentFrame(); const y=interpolate(f,[0,100],[180,1120],clamp); const a=interpolate(f,[0,100],[1,.35],clamp);
- return <Fade><Img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Amazonie_jt01.png" style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',filter:'brightness(.3) saturate(.7)'}}/><AbsoluteFill style={{background:'linear-gradient(180deg,rgba(3,11,22,.72),rgba(3,11,22,.08) 55%,#071426)'}}/><Label>THE FALL</Label><Big top={230} size={82}>NEARLY 3,000<br/>METRES</Big><Seat y={y} /><div style={{position:'absolute',top:1300,left:0,right:0,textAlign:'center',fontSize:24,color:C.cyan,letterSpacing:4,opacity:a}}>STILL STRAPPED TO HER SEAT</div></Fade>;
+ return <Fade><PhotoBackdrop src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Amazonie_jt01.png" dark={.3}/> <Label>THE FALL</Label><Big top={230} size={82}>NEARLY 3,000<br/>METRES</Big><Seat y={y} /><div style={{position:'absolute',top:1300,left:0,right:0,textAlign:'center',fontSize:24,color:C.cyan,letterSpacing:4,opacity:a}}>STILL STRAPPED TO HER SEAT</div></Fade>;
 };
 const Jungle:React.FC=()=>{
  const f=useCurrentFrame(); const sway=Math.sin(f/16)*14;
- return <Fade><Img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Amazonian_rainforest.JPG" style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',filter:'brightness(.32) saturate(.72)'}}/><AbsoluteFill style={{background:'linear-gradient(180deg,rgba(3,11,22,.65),rgba(3,11,22,.05) 48%,#071426)'}}/><Label>THE AMAZON RAINFOREST</Label><Big top={220} size={76}>SHE WOKE UP<br/>ALONE</Big>
+ return <Fade><PhotoBackdrop src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Amazonian_rainforest.JPG" dark={.32}/> <Label>THE AMAZON RAINFOREST</Label><Big top={220} size={76}>SHE WOKE UP<br/>ALONE</Big>
  <svg viewBox="0 0 1080 1100" style={{position:'absolute',bottom:0,width:'100%',height:'72%'}}>
  {Array.from({length:13},(_,i)=><g key={i} transform={'translate('+(i*95-40+sway*(i%2?1:-1))+',0)'}>
  <path d={'M40 1100 Q'+(10+i*2)+' 650 25 220'} stroke="#2c7180" strokeWidth="20" fill="none"/>
@@ -79,7 +83,7 @@ const Jungle:React.FC=()=>{
 };
 const Stream:React.FC=()=>{
  const f=useCurrentFrame(); const p=interpolate(f,[0,85],[0,1],clamp);
- return <Fade><Img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Tahuayo_river.jpg" style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',filter:'brightness(.34) saturate(.68)'}}/><AbsoluteFill style={{background:'linear-gradient(180deg,rgba(3,11,22,.68),rgba(3,11,22,.08) 50%,#071426)'}}/><Label>HER FATHER'S ADVICE</Label><Big top={230} size={80}>FOLLOW<br/>THE WATER</Big>
+ return <Fade><PhotoBackdrop src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Tahuayo_river.jpg" dark={.34}/> <Label>HER FATHER'S ADVICE</Label><Big top={230} size={80}>FOLLOW<br/>THE WATER</Big>
  <svg viewBox="0 0 900 900" style={{position:'absolute',top:590,left:'5%',width:'90%',height:900}}>
  <path d="M60 120 Q330 210 260 390 T500 650 Q660 760 820 820" fill="none" stroke="#174a58" strokeWidth="82" strokeLinecap="round"/>
  <path d="M60 120 Q330 210 260 390 T500 650 Q660 760 820 820" fill="none" stroke={C.blue} strokeWidth="8" strokeDasharray="1100" strokeDashoffset={1100*(1-p)} strokeLinecap="round"/>
@@ -90,7 +94,7 @@ const Stream:React.FC=()=>{
 };
 const Days:React.FC=()=>{
  const f=useCurrentFrame(); const day=Math.min(11,Math.floor(f/18)+1);
- return <Fade><Img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Amazonian_rainforest.JPG" style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',filter:'brightness(.25) saturate(.6)'}}/><AbsoluteFill style={{background:'linear-gradient(180deg,rgba(3,11,22,.7),rgba(3,11,22,.08) 50%,#071426)'}}/><Label>ELEVEN DAYS ALONE</Label><Big top={230} size={82}>ONE STEP<br/>AT A TIME</Big>
+ return <Fade><PhotoBackdrop src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Amazonian_rainforest.JPG" dark={.25}/> <Label>ELEVEN DAYS ALONE</Label><Big top={230} size={82}>ONE STEP<br/>AT A TIME</Big>
  <div style={{position:'absolute',top:780,left:100,right:100,display:'flex',justifyContent:'space-between',alignItems:'center'}}>
  {Array.from({length:11},(_,i)=><div key={i} style={{width:22,height:22,borderRadius:20,background:i<day?C.yellow:'#244357',boxShadow:i<day?'0 0 18px '+C.yellow:'none'}}/>)}
  </div>
@@ -99,7 +103,7 @@ const Days:React.FC=()=>{
 };
 const Shelter:React.FC=()=>{
  const f=useCurrentFrame(); const scale=interpolate(f,[0,90],[.86,1.06],clamp);
- return <Fade><Label>THE TURNING POINT</Label><Big top={225} size={78}>A SHELTER<br/>BY THE RIVER</Big>
+ return <Fade><PhotoBackdrop src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Tahuayo_river.jpg" dark={.27}/><Label>THE TURNING POINT</Label><Big top={225} size={78}>A SHELTER<br/>BY THE RIVER</Big>
  <svg viewBox="0 0 900 650" style={{position:'absolute',top:690,left:'8%',width:'84%',height:700,transform:'scale('+scale+')'}}>
  <path d="M100 500 L440 160 800 500" fill="none" stroke="#b7cbd0" strokeWidth="26" strokeLinejoin="round"/>
  <path d="M180 480 L440 235 720 480" fill="#173e49" stroke={C.blue} strokeWidth="7"/>
