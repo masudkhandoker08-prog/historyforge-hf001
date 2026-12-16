@@ -14,30 +14,30 @@ jobs:
   package-final-video:
     runs-on: ubuntu-latest
     steps:
-      - name: Download final MP4 from shared Google Drive
+      - name: Download revised final MP4
         run: |
           mkdir -p delivery
           curl -fL --retry 3 --retry-delay 2 \
-            "https://drive.google.com/uc?export=download&id=1UAtZckAWU3NgX6xHNEvpuQ5myb7EuiUc" \
-            -o "delivery/HistoryForge_13_Days_Cuban_Missile_Crisis_Final.mp4"
+            "https://d2ol7oe51mr4n9.cloudfront.net/user_3Lji9r2kvVVcX7dSTqJLFBknEyS/a41da449-8fee-4627-9df0-06c3878e2109.mp4" \
+            -o "delivery/HistoryForge_Cuban_Missile_Crisis_REVISED.mp4"
       - name: Download original narration WAV
         run: |
           curl -fL --retry 3 --retry-delay 2 \
             "https://drive.google.com/uc?export=download&id=11Q1QJFW0bX47weP6vNU_NJrzCOmW7vw_" \
             -o "delivery/Original_Narration.wav"
-      - name: Verify video properties
+      - name: Verify final video and audio
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
-          ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 "delivery/HistoryForge_13_Days_Cuban_Missile_Crisis_Final.mp4"
+          ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 "delivery/HistoryForge_Cuban_Missile_Crisis_REVISED.mp4"
       - name: Create ZIP package
         run: |
           cd delivery
-          zip -9 HistoryForge_Cuban_Missile_Crisis_Delivery.zip HistoryForge_13_Days_Cuban_Missile_Crisis_Final.mp4 Original_Narration.wav
+          zip -9 HistoryForge_Cuban_Missile_Crisis_REVISED_Delivery.zip HistoryForge_Cuban_Missile_Crisis_REVISED.mp4 Original_Narration.wav
       - name: Publish downloadable artifact
         uses: actions/upload-artifact@v4
         with:
-          name: HistoryForge-Cuban-Missile-Crisis-Final
-          path: delivery/HistoryForge_Cuban_Missile_Crisis_Delivery.zip
+          name: HistoryForge-Cuban-Missile-Crisis-REVISED-Final
+          path: delivery/HistoryForge_Cuban_Missile_Crisis_REVISED_Delivery.zip
           if-no-files-found: error
           retention-days: 7
