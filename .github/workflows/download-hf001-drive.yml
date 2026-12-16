@@ -1,0 +1,31 @@
+name: Download HF001 Media from Google Drive
+
+on:
+  push:
+    paths:
+      - ".github/workflows/download-hf001-drive.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install Google Drive downloader
+        run: python -m pip install --upgrade gdown
+      - name: Download shared HF001_MEDIA folder
+        run: |
+          gdown --folder "https://drive.google.com/drive/folders/1hZrj3JiAQygZwwJyTXCck5i9wQ5EDOUV" -O hf001_media
+          echo "Downloaded files:"
+          find hf001_media -type f -printf '%p %s bytes\n'
+          count=$(find hf001_media -type f | wc -l)
+          echo "Total files: $count"
+          test "$count" -ge 2
+      - name: Upload downloaded media as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hf001-media-source
+          path: hf001_media/
+          retention-days: 3
