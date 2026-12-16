@@ -1,0 +1,43 @@
+name: Package Cuban Missile Crisis Final Video
+
+on:
+  push:
+    paths:
+      - ".github/workflows/package-cuban-missile-crisis.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  package-final-video:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download final MP4 from shared Google Drive
+        run: |
+          mkdir -p delivery
+          curl -fL --retry 3 --retry-delay 2 \
+            "https://drive.google.com/uc?export=download&id=1UAtZckAWU3NgX6xHNEvpuQ5myb7EuiUc" \
+            -o "delivery/HistoryForge_13_Days_Cuban_Missile_Crisis_Final.mp4"
+      - name: Download original narration WAV
+        run: |
+          curl -fL --retry 3 --retry-delay 2 \
+            "https://drive.google.com/uc?export=download&id=11Q1QJFW0bX47weP6vNU_NJrzCOmW7vw_" \
+            -o "delivery/Original_Narration.wav"
+      - name: Verify video properties
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 "delivery/HistoryForge_13_Days_Cuban_Missile_Crisis_Final.mp4"
+      - name: Create ZIP package
+        run: |
+          cd delivery
+          zip -9 HistoryForge_Cuban_Missile_Crisis_Delivery.zip HistoryForge_13_Days_Cuban_Missile_Crisis_Final.mp4 Original_Narration.wav
+      - name: Publish downloadable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: HistoryForge-Cuban-Missile-Crisis-Final
+          path: delivery/HistoryForge_Cuban_Missile_Crisis_Delivery.zip
+          if-no-files-found: error
+          retention-days: 7
