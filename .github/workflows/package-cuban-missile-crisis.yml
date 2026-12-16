@@ -18,7 +18,7 @@ jobs:
         run: |
           mkdir -p delivery
           curl -fL --retry 3 --retry-delay 2 \
-            "https://d2ol7oe51mr4n9.cloudfront.net/user_3Lji9r2kvVVcX7dSTqJLFBknEyS/a41da449-8fee-4627-9df0-06c3878e2109.mp4" \
+            "https://d2ol7oe51mr4n9.cloudfront.net/user_3Lji9r2kvVVcX7dSTqJLFBknEyS/7c88918e-0419-44af-b578-15d6ef8839aa.mp4" \
             -o "delivery/HistoryForge_Cuban_Missile_Crisis_REVISED.mp4"
       - name: Download original narration WAV
         run: |
