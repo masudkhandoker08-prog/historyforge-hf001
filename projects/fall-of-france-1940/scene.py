@@ -117,8 +117,33 @@ class MovingUnit(Item):
         x=self.a[0]+(self.b[0]-self.a[0])*u; y=self.a[1]+(self.b[1]-self.a[1])*u; s=self.scale
         c.save(); c.translate(x,y)
         if self.kind=='ship':
-            p=skia.Path(); p.moveTo(-180*s,-25*s); p.lineTo(155*s,-25*s); p.lineTo(105*s,65*s); p.lineTo(-125*s,65*s); p.close()
-            c.drawPath(p,paint(self.rgb,a)); c.drawRect(skia.Rect.MakeXYWH(-55*s,-100*s,105*s,75*s),paint((235,225,202),a))
+            # Rotate the vessel to follow its actual route across the Channel.
+            heading=math.degrees(math.atan2(self.b[1]-self.a[1],self.b[0]-self.a[0]))
+            c.rotate(heading)
+            ivory=(232,224,204); hull=(38,55,68); deck=(174,166,145)
+            # Layered hull with a pointed bow, stern and a fine waterline.
+            p=skia.Path(); p.moveTo(-245*s,-36*s); p.lineTo(205*s,-36*s)
+            p.lineTo(165*s,42*s); p.lineTo(112*s,76*s); p.lineTo(-188*s,76*s); p.lineTo(-232*s,28*s); p.close()
+            c.drawPath(p,paint(hull,a))
+            c.drawLine(-220*s,48*s,170*s,48*s,paint((210,207,190),a,stroke=5*s))
+            # Main deck, fore/aft structures and bridge.
+            c.drawRect(skia.Rect.MakeXYWH(-155*s,-48*s,285*s,25*s),paint(deck,a))
+            c.drawRect(skia.Rect.MakeXYWH(-92*s,-94*s,125*s,47*s),paint(ivory,a))
+            c.drawRect(skia.Rect.MakeXYWH(-40*s,-139*s,78*s,45*s),paint((205,198,179),a))
+            c.drawRect(skia.Rect.MakeXYWH(92*s,-76*s,52*s,28*s),paint(ivory,a))
+            # Windows, portholes and deck rail details.
+            for wx in [-27,-8,11,30]:
+                c.drawCircle(wx*s,-119*s,5*s,paint((43,65,76),a))
+            for wx in [-170,-125,-80,70,115]:
+                c.drawCircle(wx*s,15*s,5*s,paint((224,216,194),a))
+            # Two funnels and thin masts give the silhouette a period vessel profile.
+            c.drawRect(skia.Rect.MakeXYWH(-8*s,-176*s,24*s,38*s),paint((116,68,48),a))
+            c.drawRect(skia.Rect.MakeXYWH(2*s,-185*s,7*s,10*s),paint((50,48,43),a))
+            c.drawLine(102*s,-76*s,102*s,-176*s,paint(ivory,a,stroke=5*s))
+            c.drawLine(102*s,-166*s,140*s,-142*s,paint(ivory,a,stroke=3*s))
+            # White wake trails behind the stern.
+            for off in [-34,0,34]:
+                c.drawLine(-250*s,off*s,-330*s,(off*1.45)*s,paint((225,235,231),a*0.72,stroke=5*s))
         else:
             p=skia.Path(); pts=[(180,0),(-60,-25),(-20,-8),(-120,-85),(-155,-78),(-90,0),(-155,78),(-120,85),(-20,8),(-60,25)]
             p.moveTo(pts[0][0]*s,pts[0][1]*s)
@@ -260,8 +285,12 @@ def build_film(doc):
     # 5 — Operation Dynamo: ships carry Allied troops across the Channel to Britain.
     add_title('DUNKIRK EVACUATION',39.0,49.8,52)
     for dest,st in [('Dover',39.3),('Ramsgate',40.0),('Folkestone',40.7)]:
-        film.add(ArrowRoute(dunkirk,P(dest),st,dur=3.3,bend=0.12,width=25,rgb=ALLY,t_out=49.6))
-        film.add(MovingUnit(dunkirk,P(dest),st+0.08,3.3,'ship',ALLY,0.82))
+        end=P(dest)
+        film.add(ArrowRoute(dunkirk,end,st,dur=3.3,bend=0.12,width=25,rgb=ALLY,t_out=49.6))
+        # A staggered flotilla: several detailed vessels on each evacuation lane.
+        for vessel in range(4):
+            delay=vessel*0.38
+            film.add(MovingUnit(dunkirk,end,st+0.08+delay,3.3,'ship',ALLY,0.82 if vessel==0 else 0.66))
     flag('Dunkirk','britain',39.25,0.60,49.6)
     film.add(Counter(0,3150,390,338000,43.0,dur=1.25,prefix='',suffix='+',caption='ALLIED TROOPS EVACUATED',rgb=INK,t_out=49.6))
     film.cam(39.0,*P('Dunkirk'),0.65)
