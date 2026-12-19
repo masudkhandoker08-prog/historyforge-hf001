@@ -116,7 +116,7 @@ class FlagFormation(Item):
         self.path.quadTo((x0+x1)/2+nx*d*bend,(y0+y1)/2+ny*d*bend,x1,y1)
         self.measure=skia.PathMeasure(self.path,False)
         self.length=self.measure.getLength()
-        self.front_width=min(5200.0,max(3000.0,self.length*0.58))
+        self.front_width=min(4000.0,max(2400.0,self.length*0.48))
         self.box=self.path.getBounds().makeOutset(self.front_width*0.7+900,self.front_width*0.7+900)
     def bounds(self,res): return self.box
     def draw(self,c,res,t):
@@ -133,7 +133,7 @@ class FlagFormation(Item):
             offset=((i/(self.count-1))-0.5)*self.front_width
             x=center.x()+nx*offset
             y=center.y()+ny*offset
-            size=self.scale*1.48
+            size=self.scale*1.12
             draw_flag(c,x,y,self.nation,size,alpha)
 
 class MovingUnit(Item):
@@ -331,7 +331,7 @@ def build_film(doc):
         title_items.append((item,t,size_px,anchor))
     def label(name,text,t,side='right',size=145):
         # Increase typed map labels for vertical-phone readability.
-        film.add(XMarker(*P(name),text,t_in=t,side=side,label_size=int(size*1.75),label_rgb=INK,shadow=False))
+        film.add(XMarker(*P(name),text,t_in=t,side=side,label_size=int(size*1.35),label_rgb=INK,shadow=False))
     def flag(name,nation,t,scale=0.72,t_out=None):
         q=P(name); film.add(MovingFlag(q,q,t,0.28,nation,scale,t_out))
     def move(a,b,nation,t,d,scale=0.72,color=RED,width=34,bend=0.04):
@@ -339,7 +339,7 @@ def build_film(doc):
         # Every flag moves with the narration; the spacing forms a visible front.
         start,end=P(a),P(b)
         film.add(ArrowRoute(start,end,t,dur=d,bend=bend,width=width,rgb=color,t_out=t+d+1.5))
-        film.add(FlagFormation(start,end,t+0.08,d,nation,scale,count=19,
+        film.add(FlagFormation(start,end,t+0.08,d,nation,scale,count=13,
                                t_out=t+d+2.4,bend=bend))
 
     # 1 — Wide, clean atlas opening: the whole western theatre is legible before the first push-in.
@@ -449,9 +449,9 @@ def build_film(doc):
     film.add(MovingFlag(ventimiglia,menton,64.65,0.9,'italy',1.22,t_out=67.0))
     flag('Annecy','france',64.0,0.95,67.9); flag('Chambery','france',64.0,0.95,67.9)
     flag('Briancon','france',64.0,0.95,67.9); flag('Nice','france',64.0,0.95,67.9)
-    label('Turin','ITALY',64.35,'right',115); label('Chambery','FRANCE',64.35,'left',115)
-    label('Bourg-Saint-Maurice','TARENTAISE',65.0,'left',100); label('Modane','MAURIENNE',65.15,'right',100)
-    label('Briancon','BRIANÇON',65.25,'left',100); label('Menton','MENTON',65.5,'right',125)
+    label('Turin','ITALY',64.35,'right',115); 
+    
+    label('Menton','MENTON',65.5,'right',125)
     add_title('MENTON CAPTURED · JUNE 23',65.5,66.3,42)
     add_title('FRANCE SIGNS ARMISTICE · JUNE 22',66.2,68.0,42)
     film.cam(60.0,*P('Turin'),0.48); film.cam(61.6,*P('Paris'),0.55)
