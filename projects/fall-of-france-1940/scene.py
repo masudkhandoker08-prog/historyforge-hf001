@@ -151,10 +151,11 @@ class MovingUnit(Item):
         if a<=0:return
         x=self.a[0]+(self.b[0]-self.a[0])*u; y=self.a[1]+(self.b[1]-self.a[1])*u; s=self.scale
         c.save(); c.translate(x,y)
-        if self.kind=='ship':
-            # Rotate the vessel to follow its actual route across the Channel.
+        if self.kind in ('ship','warship','plane'):
+            # Rotate aircraft and vessels to follow their actual route.
             heading=math.degrees(math.atan2(self.b[1]-self.a[1],self.b[0]-self.a[0]))
             c.rotate(heading)
+        if self.kind=='ship':
             ivory=(232,224,204); hull=(38,55,68); deck=(174,166,145)
             # Layered hull with a pointed bow, stern and a fine waterline.
             p=skia.Path(); p.moveTo(-245*s,-36*s); p.lineTo(205*s,-36*s)
