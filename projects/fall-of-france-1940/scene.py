@@ -1,254 +1,315 @@
-"""Fall of France (1940): original map-only documentary scene for Cinematic Film Skill."""
+"""Fall of France (1940): flag-led historical atlas film built with Cinematic Film Skill."""
 import math
 import skia
 from engine import (
-    Film, GeoMap, RegionFill, Route, XMarker, BigText, Counter, Item,
-    RUST, MUSTARD, HILITE, WHITE, paint, ramp, ease_in_out
+    Film, GeoMap, RegionFill, Route, XMarker, BigText, Counter, Item, PenMark,
+    WHITE, paint, ramp, ease_in_out, draw_text
 )
 
 K = 65000
-LON0, LAT0 = 4.0, 49.5
-RED = (164, 34, 28)
-GOLD = (204, 164, 76)
-ALLY = (78, 119, 139)
+LON0, LAT0 = 5.0, 49.5
+RED = (164, 34, 28)          # German / Axis advance
+GOLD = (222, 194, 145)       # France / Vichy free zone
+ALLY = (63, 111, 139)        # Allied routes
+ITALY = (35, 112, 73)        # Italian forces
+INK = (53, 43, 32)
 CREAM = (239, 226, 198)
 MAP_STYLE = dict(
-    sheet=(220, 208, 181), water=(13, 31, 49), land=(210, 192, 153),
-    border=(111, 82, 54), relief=0.13,
-    neighbor=(186, 170, 140), neighbor_line=(125, 102, 74),
-    dark=(79, 70, 58), dark_line=(54, 49, 42), frame=(89, 69, 47)
+    sheet=(231, 221, 198), water=(164, 190, 190), land=(226, 209, 174),
+    border=(105, 82, 57), relief=0.055,
+    neighbor=(211, 198, 170), neighbor_line=(133, 108, 78),
+    dark=(103, 88, 65), dark_line=(65, 54, 41), frame=(104, 80, 54)
 )
 
 
 def project(lon, lat):
-    return (
-        math.radians(lon - LON0) * math.cos(math.radians(LAT0)) * K,
-        -math.radians(lat - LAT0) * K
-    )
+    return (math.radians(lon-LON0)*math.cos(math.radians(LAT0))*K,
+            -math.radians(lat-LAT0)*K)
+
+
+def _swastika(c, alpha):
+    # Period-correct black hooked cross, kept small inside the white disc.
+    p=skia.Path()
+    pts=[(-16,-48),(16,-48),(16,-16),(48,-16),(48,16),(16,16),
+         (16,48),(-16,48),(-16,16),(-48,16),(-48,-16),(-16,-16)]
+    p.moveTo(*pts[0])
+    for q in pts[1:]: p.lineTo(*q)
+    p.close()
+    c.save(); c.rotate(45); c.drawPath(p,paint((18,18,18),alpha)); c.restore()
+
+
+def draw_flag(c, x, y, nation, scale, alpha):
+    """Original vector flag-on-pole marker, readable at phone size."""
+    w,h=250*scale,148*scale
+    c.save(); c.translate(x,y)
+    c.drawCircle(0,0,34*scale,paint((40,34,26),0.22*alpha))
+    c.drawLine(0,-190*scale,0,72*scale,paint((75,61,43),alpha,stroke=11*scale))
+    left,top=0,-190*scale
+    def rect(rx,ry,rw,rh,col):
+        c.drawRect(skia.Rect.MakeXYWH(left+rx,top+ry,rw,rh),paint(col,alpha))
+    # Fine outline makes the flag stand out on both sea and land.
+    c.drawRect(skia.Rect.MakeXYWH(left,top,w,h),paint((249,240,218),alpha,stroke=7*scale))
+    n=nation.lower()
+    if n=='germany':
+        rect(0,0,w,h,(190,22,26)); c.drawCircle(w*.5,top+h*.5,48*scale,paint((250,245,230),alpha))
+        c.save(); c.translate(w*.5,top+h*.5); _swastika(c,alpha); c.restore()
+    elif n=='italy':
+        rect(0,0,w/3,h,(0,104,65)); rect(w/3,0,w/3,h,(247,244,229)); rect(2*w/3,0,w/3,h,(206,42,48))
+    elif n=='france':
+        rect(0,0,w/3,h,(35,73,142)); rect(w/3,0,w/3,h,(247,244,229)); rect(2*w/3,0,w/3,h,(202,48,48))
+    elif n=='britain':
+        rect(0,0,w,h,(22,48,104))
+        c.drawLine(left,top,left+w,top+h,paint((245,245,237),alpha,stroke=38*scale))
+        c.drawLine(left+w,top,left,top+h,paint((245,245,237),alpha,stroke=38*scale))
+        c.drawLine(left,top,left+w,top+h,paint((190,35,43),alpha,stroke=15*scale))
+        c.drawLine(left+w,top,left,top+h,paint((190,35,43),alpha,stroke=15*scale))
+        c.drawRect(skia.Rect.MakeXYWH(left,top+h*.36,w,h*.28),paint((245,245,237),alpha))
+        c.drawRect(skia.Rect.MakeXYWH(left+w*.40,top,w*.20,h),paint((245,245,237),alpha))
+        c.drawRect(skia.Rect.MakeXYWH(left,top+h*.42,w,h*.16),paint((190,35,43),alpha))
+        c.drawRect(skia.Rect.MakeXYWH(left+w*.45,top,w*.10,h),paint((190,35,43),alpha))
+    elif n=='belgium':
+        rect(0,0,w/3,h,(24,24,22)); rect(w/3,0,w/3,h,(247,205,35)); rect(2*w/3,0,w/3,h,(205,40,43))
+    elif n=='netherlands':
+        rect(0,0,w,h/3,(190,35,43)); rect(0,h/3,w,h/3,(247,244,229)); rect(0,2*h/3,w,h/3,(35,70,132))
+    elif n=='luxembourg':
+        rect(0,0,w,h/3,(205,48,54)); rect(0,h/3,w,h/3,(247,244,229)); rect(0,2*h/3,w,h/3,(112,177,207))
+    c.restore()
+
+
+class MovingFlag(Item):
+    """A national/army flag travels between real map coordinates and then holds position."""
+    z=39
+    def __init__(self,a,b,t_in,dur,nation,scale=0.78,t_out=None,bend=0.0):
+        super().__init__(t_in,t_out,None,False)
+        self.a,self.b,self.dur,self.nation,self.scale=a,b,dur,nation,scale
+        (x0,y0),(x1,y1)=a,b; d=math.hypot(x1-x0,y1-y0)
+        nx,ny=-(y1-y0)/max(d,1),(x1-x0)/max(d,1)
+        self.path=skia.Path(); self.path.moveTo(x0,y0)
+        self.path.quadTo((x0+x1)/2+nx*d*bend,(y0+y1)/2+ny*d*bend,x1,y1)
+        self.box=self.path.getBounds().makeOutset(550*scale,550*scale)
+    def bounds(self,res): return self.box
+    def draw(self,c,res,t):
+        alpha=ramp(t,self.t_in,0.22)*self.fade(t)
+        if alpha<=0:return
+        u=ease_in_out(ramp(t,self.t_in,self.dur))
+        if math.hypot(self.b[0]-self.a[0],self.b[1]-self.a[1])<1:
+            x,y=self.a
+        else:
+            pm=skia.PathMeasure(self.path,False); pos=pm.getPosTan(pm.getLength()*u)
+            if not pos:return
+            x,y=pos[0].x(),pos[0].y()
+        draw_flag(c,x,y,self.nation,self.scale,alpha)
 
 
 class MovingUnit(Item):
-    """Small original vector military symbol travelling between two map coordinates."""
-    z = 34
-
-    def __init__(self, a, b, t_in, dur, kind="tank", rgb=RED, scale=1.0):
-        super().__init__(t_in, t_in + dur + 0.9, None, False)
-        self.a, self.b, self.dur, self.kind, self.rgb, self.scale = a, b, dur, kind, rgb, scale
-        pad = 500 * scale
-        self.box = skia.Rect.MakeLTRB(min(a[0], b[0])-pad, min(a[1], b[1])-pad,
-                                      max(a[0], b[0])+pad, max(a[1], b[1])+pad)
-
-    def bounds(self, res):
-        return self.box
-
-    def draw(self, c, res, t):
-        u = ease_in_out(ramp(t, self.t_in, self.dur))
-        a = self.fade(t)
-        if a <= 0:
-            return
-        x = self.a[0] + (self.b[0] - self.a[0]) * u
-        y = self.a[1] + (self.b[1] - self.a[1]) * u
-        angle = math.degrees(math.atan2(self.b[1] - self.a[1], self.b[0] - self.a[0]))
-        s = self.scale
-        c.save()
-        c.translate(x, y)
-        c.rotate(angle)
-        if self.kind == "tank":
-            c.drawRoundRect(skia.Rect.MakeXYWH(-185*s, -62*s, 370*s, 124*s), 24*s, 24*s,
-                            paint((26, 30, 28), 0.95*a))
-            c.drawRoundRect(skia.Rect.MakeXYWH(-75*s, -48*s, 155*s, 96*s), 22*s, 22*s,
-                            paint(self.rgb, a))
-            c.drawLine(30*s, 0, 205*s, 0, paint(self.rgb, a, stroke=24*s))
-            c.drawRoundRect(skia.Rect.MakeXYWH(-205*s, -76*s, 410*s, 22*s), 9*s, 9*s,
-                            paint((214, 199, 165), 0.9*a))
-            c.drawRoundRect(skia.Rect.MakeXYWH(-205*s, 54*s, 410*s, 22*s), 9*s, 9*s,
-                            paint((214, 199, 165), 0.9*a))
-        elif self.kind == "plane":
-            p = skia.Path()
-            pts = [(220,0),(-70,-34),(-25,-10),(-145,-105),(-188,-98),(-105,0),(-188,98),(-145,105),(-25,10),(-70,34)]
-            p.moveTo(pts[0][0]*s, pts[0][1]*s)
-            for px,py in pts[1:]:
-                p.lineTo(px*s,py*s)
-            p.close()
-            c.drawPath(p, paint(self.rgb, a))
-            c.drawCircle(0,0,22*s,paint((245,232,204),a))
-        elif self.kind == "ship":
-            p = skia.Path()
-            p.moveTo(-180*s, -25*s); p.lineTo(155*s,-25*s); p.lineTo(105*s,65*s)
-            p.lineTo(-125*s,65*s); p.close()
-            c.drawPath(p, paint(self.rgb,a))
-            c.drawRect(skia.Rect.MakeXYWH(-55*s,-100*s,105*s,75*s),paint((226,214,185),a))
-            c.drawLine(0,-100*s,0,-145*s,paint((226,214,185),a,stroke=10*s))
+    """Small secondary ship/aircraft vector; flags remain the primary unit markers."""
+    z=34
+    def __init__(self,a,b,t_in,dur,kind='ship',rgb=ALLY,scale=0.75):
+        super().__init__(t_in,t_in+dur+1.0,None,False)
+        self.a,self.b,self.dur,self.kind,self.rgb,self.scale=a,b,dur,kind,rgb,scale
+        pad=350*scale
+        self.box=skia.Rect.MakeLTRB(min(a[0],b[0])-pad,min(a[1],b[1])-pad,
+                                    max(a[0],b[0])+pad,max(a[1],b[1])+pad)
+    def bounds(self,res):return self.box
+    def draw(self,c,res,t):
+        u=ease_in_out(ramp(t,self.t_in,self.dur)); a=self.fade(t)
+        if a<=0:return
+        x=self.a[0]+(self.b[0]-self.a[0])*u; y=self.a[1]+(self.b[1]-self.a[1])*u; s=self.scale
+        c.save(); c.translate(x,y)
+        if self.kind=='ship':
+            p=skia.Path(); p.moveTo(-180*s,-25*s); p.lineTo(155*s,-25*s); p.lineTo(105*s,65*s); p.lineTo(-125*s,65*s); p.close()
+            c.drawPath(p,paint(self.rgb,a)); c.drawRect(skia.Rect.MakeXYWH(-55*s,-100*s,105*s,75*s),paint((235,225,202),a))
         else:
-            for dx in (-80,0,80):
-                c.drawCircle(dx*s,-35*s,23*s,paint(self.rgb,a))
-                c.drawLine(dx*s,-10*s,dx*s,75*s,paint(self.rgb,a,stroke=18*s))
-                c.drawLine(dx*s,20*s,(dx+35)*s,55*s,paint(self.rgb,a,stroke=13*s))
+            p=skia.Path(); pts=[(180,0),(-60,-25),(-20,-8),(-120,-85),(-155,-78),(-90,0),(-155,78),(-120,85),(-20,8),(-60,25)]
+            p.moveTo(pts[0][0]*s,pts[0][1]*s)
+            for px,py in pts[1:]:p.lineTo(px*s,py*s)
+            p.close(); c.drawPath(p,paint(self.rgb,a))
         c.restore()
 
 
-class VichyZone(Item):
-    """Schematic southern-zone overlay, clipped strictly to the France polygon."""
-    z = 3
+class ArrowRoute(Route):
+    """Route with a clear arrowhead at the moving end."""
+    def draw(self,c,res,t):
+        super().draw(c,res,t)
+        u=ease_in_out(ramp(t,self.t_in,self.dur)); a=self.fade(t)
+        if u<=0.03 or a<=0:return
+        pm=skia.PathMeasure(self.p,False); pos=pm.getPosTan(pm.getLength()*u)
+        if not pos:return
+        pt,tan=pos; angle=math.degrees(math.atan2(tan.y(),tan.x()))
+        c.save(); c.translate(pt.x(),pt.y()); c.rotate(angle)
+        p=skia.Path(); p.moveTo(0,0); p.lineTo(-self.wd*3,-self.wd*1.7); p.lineTo(-self.wd*3,self.wd*1.7); p.close()
+        c.drawPath(p,paint(self.rgb,a)); c.restore()
 
-    def __init__(self, geomap, t_in):
-        super().__init__(t_in, None, None, False)
-        self.geomap = geomap
-        pts = [(-5.0,43.0),(8.2,43.0),(7.1,44.6),(6.2,45.4),(5.2,46.0),
-               (3.8,46.25),(2.1,46.1),(0.4,45.8),(-1.3,45.45),(-5.0,45.45)]
-        self.path = skia.Path()
-        for i,(lon,lat) in enumerate(pts):
-            x,y = project(lon,lat)
-            (self.path.moveTo if i == 0 else self.path.lineTo)(x,y)
-        self.path.close()
-        self.box = self.path.getBounds().makeOutset(400,400)
 
-    def bounds(self, res):
-        return self.box
-
-    def draw(self, c, res, t):
-        alpha = ease_in_out(ramp(t,self.t_in,0.8))*self.fade(t)
-        if alpha <= 0:
-            return
-        france = self.geomap.region_paths.get("France")
-        if france is None:
-            return
-        c.save()
-        c.clipPath(france, skia.ClipOp.kIntersect, True)
-        c.drawPath(self.path, paint(GOLD,0.96*alpha))
-        c.drawPath(self.path, paint((245,225,185),0.9*alpha,stroke=12))
+class PolygonZone(Item):
+    """A restrained, explicitly schematic occupation overlay clipped to mainland France."""
+    z=4
+    def __init__(self,geomap,points,rgb,t_in,alpha=0.96):
+        super().__init__(t_in,None,None,False); self.geomap=geomap; self.rgb=rgb; self.alpha=alpha
+        self.path=skia.Path()
+        for i,(lon,lat) in enumerate(points):
+            x,y=project(lon,lat); (self.path.moveTo if i==0 else self.path.lineTo)(x,y)
+        self.path.close(); self.box=self.path.getBounds().makeOutset(400,400)
+    def bounds(self,res):return self.box
+    def draw(self,c,res,t):
+        a=ease_in_out(ramp(t,self.t_in,0.8))*self.fade(t)
+        if a<=0:return
+        france=self.geomap.region_paths.get('France')
+        if france is None:return
+        c.save(); c.clipPath(france,skia.ClipOp.kIntersect,True)
+        c.drawPath(self.path,paint(self.rgb,self.alpha*a))
+        c.drawPath(self.path,paint((250,244,226),0.75*a,stroke=10))
         c.restore()
 
 
 def build_film(doc):
-    L, E = doc.L, doc.E
-    film = Film(doc.duration, fps=30, look="wall")
-    film.fade_in, film.fade_out = 0.25, 1.25
-    europe = film.add(GeoMap(doc.map("europe"), K, look=MAP_STYLE))
+    film=Film(doc.duration,fps=30,look='paper')
+    film.fade_in,film.fade_out=0.12,0.7
+    film.auto_whoosh=True
+    film.look['vignette']=0.10; film.look['grain']=0.012; film.look['glow']=0.055; film.look['curve']=0.10
+    europe=film.add(GeoMap(doc.map('europe'),K,look=MAP_STYLE))
+    def P(n):return europe.place(n)
+    london,dover,dunkirk=P('London'),P('Dover'),P('Dunkirk')
+    ramsgate,folkestone=P('Ramsgate'),P('Folkestone')
+    abbeville,sedan,ardennes=P('Abbeville'),P('Sedan'),P('Ardennes')
+    lux,brussels,rotterdam=P('Luxembourg City'),P('Brussels'),P('Rotterdam')
+    amsterdam,aachen,cologne=P('Amsterdam'),P('Aachen'),P('Cologne')
+    paris,reims,orleans=P('Paris'),P('Reims'),P('Orleans')
+    vichy,lille,antwerp,arras=P('Vichy'),P('Lille'),P('Antwerp'),P('Arras')
+    turin,aosta,susa,cuneo=P('Turin'),P('Aosta'),P('Susa'),P('Cuneo')
+    ventimiglia,menton=P('Ventimiglia'),P('Menton')
+    briancon,gap,chambery,annecy=P('Briancon'),P('Gap'),P('Chambery'),P('Annecy')
+    bourg,modane=P('Bourg-Saint-Maurice'),P('Modane')
 
-    london = europe.place("London")
-    dover = europe.place("Dover")
-    ramsgate = europe.place("Ramsgate")
-    folkestone = europe.place("Folkestone")
-    dunkirk = europe.place("Dunkirk")
-    abbeville = europe.place("Abbeville")
-    sedan = europe.place("Sedan")
-    ardennes = europe.place("Ardennes")
-    lux = europe.place("Luxembourg City")
-    brussels = europe.place("Brussels")
-    rotterdam = europe.place("Rotterdam")
-    amsterdam = europe.place("Amsterdam")
-    aachen = europe.place("Aachen")
-    cologne = europe.place("Cologne")
-    paris = europe.place("Paris")
-    reims = europe.place("Reims")
-    orleans = europe.place("Orleans")
-    vichy = europe.place("Vichy")
+    def label(name,text,t,side='right',size=145):
+        film.add(XMarker(*P(name),text,t_in=t,side=side,label_size=size,label_rgb=INK,shadow=False))
+    def flag(name,nation,t,scale=0.72,t_out=None):
+        q=P(name); film.add(MovingFlag(q,q,t,0.28,nation,scale,t_out))
+    def move(a,b,nation,t,d,scale=0.72,color=RED,width=34,bend=0.04):
+        film.add(ArrowRoute(P(a),P(b),t,dur=d,bend=bend,width=width,rgb=color,t_out=t+d+1.5))
+        film.add(MovingFlag(P(a),P(b),t+0.10,d,nation,scale,t_out=t+d+2.4,bend=bend))
 
-    # -------------------------------------------------- 1. The impossible defeat
-    film.add(RegionFill(europe, ["Germany"], RED, 0.15, alpha=0.96))
-    film.add(RegionFill(europe, ["France"], GOLD, 0.15, alpha=0.78))
-    film.add(RegionFill(europe, ["United Kingdom"], ALLY, 0.15, alpha=0.9))
-    film.add(BigText("SIX WEEKS", 0, -5900, 700, 0.15, rgb=CREAM, shadow=False, grunge=False, type_on=0.55))
-    film.add(BigText("ONE COLLAPSE", 0, -5000, 340, 0.85, rgb=HILITE, shadow=False, grunge=False, type_on=0.45))
-    film.add(XMarker(*paris, "FRANCE", t_in=1.1, side="left", label_size=105, shadow=False))
-    film.add(XMarker(*aachen, "GERMANY", t_in=1.3, side="right", label_size=100, shadow=False))
-    film.add(XMarker(*london, "BRITAIN", t_in=1.5, side="left", label_size=95, shadow=False))
-    film.shot(0.0, 0, 0, 0.08, radius=19000, strength=0.14)
-    film.shot(4.7, 0, 0, 0.095, radius=17000, strength=0.18)
-    film.cue("boom", 0.12, 0.7)
+    # 1 — Wide, clean atlas opening: the whole western theatre is legible before the first push-in.
+    film.add(RegionFill(europe,['Germany'],RED,0.0,alpha=0.94))
+    film.add(RegionFill(europe,['France'],GOLD,0.0,alpha=0.78))
+    film.add(RegionFill(europe,['United Kingdom'],ALLY,0.0,alpha=0.92))
+    film.add(RegionFill(europe,['Italy'],(207,194,161),0.0,alpha=0.88))
+    film.add(BigText('FRANCE · 1940',0,-4800,310,0.05,t_out=4.6,rgb=INK,shadow=False,grunge=False,track=0.03))
+    for name,txt,side in [('Paris','FRANCE','left'),('Aachen','GERMANY','right'),('London','BRITAIN','left'),('Brussels','BELGIUM','right'),('Amsterdam','NETHERLANDS','right'),('Turin','ITALY','left')]:
+        label(name,txt,0.45,side,115)
+    flag('Paris','france',0.5,0.62,4.7); flag('Aachen','germany',0.5,0.62,4.7)
+    flag('London','britain',0.5,0.62,4.7); flag('Brussels','belgium',0.5,0.58,4.7)
+    flag('Amsterdam','netherlands',0.5,0.58,4.7); flag('Turin','italy',0.5,0.58,4.7)
+    film.cam(0.0,0,0,0.30); film.cam(4.7,0,0,0.30)
+    film.cue('boom',0.15,0.55)
 
-    # -------------------------------------------------- 2. May 10: the invasion and Allied move north
-    film.add(RegionFill(europe, ["Netherlands","Belgium","Luxembourg"], RED, 5.05, alpha=0.96))
-    film.add(BigText("MAY 10, 1940", 0, -4800, 420, 5.15, rgb=HILITE, shadow=False, grunge=False))
-    for a,b,t,d in [(aachen,rotterdam,5.55,3.5),(aachen,brussels,6.0,3.0),(cologne,lux,7.0,3.0)]:
-        film.add(Route(a,b,t,dur=d,bend=0.08,width=30,rgb=RED))
-        film.add(MovingUnit(a,b,t+0.25,d,kind="tank",rgb=RED,scale=0.8))
-    film.add(Route(paris,brussels,8.2,dur=2.5,bend=-0.12,width=22,rgb=ALLY))
-    film.add(MovingUnit(paris,brussels,8.35,2.5,kind="infantry",rgb=ALLY,scale=0.8))
-    film.add(XMarker(*brussels,"BELGIUM",t_in=8.5,side="left",label_size=92,shadow=False))
-    film.add(XMarker(*rotterdam,"NETHERLANDS",t_in=9.1,side="right",label_size=82,shadow=False))
-    film.shot(5.0, *brussels, 0.22, radius=6200, strength=0.3)
-    film.shot(10.0, *rotterdam, 0.28, radius=5200, strength=0.34)
-    film.shot(13.7, *lux, 0.32, radius=4200, strength=0.38)
-    film.cue("riser", 12.6, 0.45, dur=1.0)
+    # 2 — 10 May: German flags cross into the Low Countries; BEF is already in France and moves north.
+    film.add(BigText('MAY 10 · GERMAN INVASION',0,-4200,270,4.85,t_out=13.8,rgb=INK,shadow=False,grunge=False,track=0.015))
+    film.add(RegionFill(europe,['Netherlands','Belgium','Luxembourg'],RED,5.0,alpha=0.96))
+    move('Aachen','Rotterdam','germany',5.2,2.2,0.72,RED,40,0.06)
+    move('Aachen','Brussels','germany',5.6,2.1,0.72,RED,40,-0.04)
+    move('Cologne','Luxembourg City','germany',6.1,2.0,0.68,RED,38,0.02)
+    move('Arras','Brussels','britain',7.1,2.0,0.68,ALLY,28,0.06)
+    move('Lille','Brussels','france',7.5,1.8,0.65,ALLY,28,-0.04)
+    label('Brussels','BRUSSELS',8.4,'left',150); label('Rotterdam','ROTTERDAM',9.0,'right',140)
+    film.cam(5.0,*P('Brussels'),0.34); film.cam(9.2,*P('Rotterdam'),0.38); film.cam(13.8,*P('Luxembourg City'),0.34)
+    film.cue('riser',12.4,0.42,dur=0.9)
 
-    # -------------------------------------------------- 3. Ardennes and Sedan
-    film.add(BigText("THE ARDENNES", 0, -2700, 430, 14.15, rgb=HILITE, shadow=False, grunge=False))
-    film.add(XMarker(*ardennes,"ARDENNES",t_in=14.25,side="left",label_size=105,shadow=False))
-    film.add(XMarker(*sedan,"SEDAN",t_in=15.0,side="right",label_size=110,shadow=False))
-    film.add(Route(aachen,ardennes,14.4,dur=2.3,bend=0.05,width=34,rgb=RED))
-    film.add(Route(ardennes,sedan,16.3,dur=2.0,bend=-0.04,width=36,rgb=RED))
-    film.add(MovingUnit(aachen,ardennes,14.55,2.3,"tank",RED,0.95))
-    film.add(MovingUnit(ardennes,sedan,16.5,2.0,"tank",RED,0.95))
-    film.add(MovingUnit(cologne,sedan,18.0,2.8,"plane",RED,0.72))
-    film.add(MovingUnit(lux,sedan,18.5,2.1,"infantry",RED,0.8))
-    film.add(BigText("MEUSE CROSSING", 0, 3000, 330, 21.0, rgb=CREAM, shadow=False, grunge=False))
-    film.add(XMarker(*sedan,"MEUSE · MAY 13",t_in=20.7,side="right",label_size=88,shadow=False))
-    film.shot(14.0, *ardennes, 0.42, radius=3900, strength=0.38)
-    film.shot(18.5, *sedan, 0.58, radius=2600, strength=0.48)
-    film.shot(26.7, *sedan, 0.46, radius=3400, strength=0.4)
-    film.cue("impact", 20.8, 0.65)
+    # 3 — Ardennes / Sedan: the flags lead the advance; a few tank and air symbols are secondary.
+    film.add(BigText('THE ARDENNES BREAKTHROUGH',0,-2600,240,14.0,t_out=26.8,rgb=INK,shadow=False,grunge=False,track=0.01))
+    label('Ardennes','ARDENNES',14.2,'left',155); label('Sedan','SEDAN · MAY 13',17.0,'right',150)
+    move('Aachen','Ardennes','germany',14.25,1.65,0.76,RED,44,0.04)
+    move('Ardennes','Sedan','germany',16.0,1.55,0.78,RED,48,-0.04)
+    film.add(MovingUnit(P('Cologne'),P('Sedan'),17.0,2.0,'plane',RED,0.68))
+    film.add(MovingUnit(P('Luxembourg City'),P('Sedan'),18.0,1.6,'ship',RED,0.01)) if False else None
+    film.cam(14.0,*P('Ardennes'),0.58); film.cam(18.4,*P('Sedan'),0.70); film.cam(26.8,*P('Sedan'),0.46)
+    film.cue('impact',19.8,0.55)
 
-    # -------------------------------------------------- 4. Armoured race to the Channel
-    film.add(BigText("TO THE CHANNEL", 0, -3200, 430, 27.15, rgb=HILITE, shadow=False, grunge=False))
-    film.add(Route(sedan,abbeville,27.35,dur=3.8,bend=-0.1,width=40,rgb=RED))
-    film.add(MovingUnit(sedan,abbeville,27.5,3.8,"tank",RED,1.0))
-    film.add(Route(abbeville,dunkirk,31.2,dur=2.8,bend=0.07,width=36,rgb=RED))
-    film.add(MovingUnit(abbeville,dunkirk,31.35,2.8,"tank",RED,0.9))
-    ring_x=(dunkirk[0]+brussels[0]+abbeville[0])/3
-    ring_y=(dunkirk[1]+brussels[1]+abbeville[1])/3
-    from engine import PenMark
-    film.add(PenMark("ellipse",ring_x,ring_y,4400,2900,t_in=34.0,dur=0.8,width=28,rgb=HILITE,rot=-7))
-    film.add(XMarker(*dunkirk,"DUNKIRK",t_in=34.2,side="right",label_size=105,shadow=False))
-    film.shot(27.0, *abbeville, 0.36, radius=4200, strength=0.34)
-    film.shot(33.0, *dunkirk, 0.48, radius=3000, strength=0.42)
-    film.shot(38.7, *dunkirk, 0.42, radius=3500, strength=0.42)
-    film.cue("riser", 37.6, 0.55, dur=1.2)
+    # 4 — Race to the Channel and the Allied pocket around Dunkirk.
+    film.add(BigText('THE RACE TO THE CHANNEL',0,-2500,245,26.95,t_out=38.8,rgb=INK,shadow=False,grunge=False,track=0.012))
+    move('Sedan','Abbeville','germany',27.1,2.7,0.80,RED,48,-0.08)
+    move('Abbeville','Dunkirk','germany',30.0,2.3,0.80,RED,48,0.05)
+    move('Antwerp','Lille','germany',31.0,2.0,0.72,RED,42,-0.05)
+    move('Brussels','Lille','france',28.4,1.8,0.66,ALLY,28,0.04)
+    move('Brussels','Dunkirk','britain',30.0,2.7,0.68,ALLY,28,-0.06)
+    move('Lille','Dunkirk','belgium',32.0,1.5,0.62,ALLY,26,-0.03)
+    # Encirclement ring is centred on the real Dunkirk–Lille–Abbeville pocket.
+    cx=(P('Dunkirk')[0]+P('Lille')[0]+P('Abbeville')[0])/3
+    cy=(P('Dunkirk')[1]+P('Lille')[1]+P('Abbeville')[1])/3
+    film.add(PenMark('ellipse',cx,cy,4100,2600,t_in=34.0,dur=0.8,width=30,rgb=RED,rot=-6))
+    label('Dunkirk','DUNKIRK',34.0,'right',160)
+    film.cam(27.0,*P('Abbeville'),0.52); film.cam(32.8,*P('Dunkirk'),0.62); film.cam(38.8,*P('Dunkirk'),0.48)
+    film.cue('riser',37.5,0.48,dur=1.0)
 
-    # -------------------------------------------------- 5. Dunkirk evacuation
-    film.add(BigText("DUNKIRK", 0, -3100, 500, 39.1, rgb=HILITE, shadow=False, grunge=False))
-    for dest,stagger in [(dover,39.5),(ramsgate,40.3),(folkestone,41.1)]:
-        film.add(Route(dunkirk,dest,stagger,dur=4.2,bend=0.13,width=26,rgb=ALLY))
-        film.add(MovingUnit(dunkirk,dest,stagger+0.12,4.2,"ship",ALLY,0.78))
-    film.add(Counter(0,3500,500,338000,43.0,dur=1.3,prefix="",suffix="+",caption="ALLIED TROOPS EVACUATED",rgb=CREAM))
-    film.shot(39.0, *dunkirk, 0.52, radius=3000, strength=0.44)
-    film.shot(44.2, ((dunkirk[0]+dover[0])/2), ((dunkirk[1]+dover[1])/2), 0.42, radius=3800, strength=0.32)
-    film.shot(49.7, *dunkirk, 0.36, radius=4700, strength=0.28)
-    film.cue("boom", 43.0, 0.6)
+    # 5 — Operation Dynamo: ships carry Allied troops across the Channel to Britain.
+    film.add(BigText('DUNKIRK EVACUATION',0,-2500,270,39.0,t_out=49.8,rgb=INK,shadow=False,grunge=False,track=0.02))
+    for dest,st in [('Dover',39.3),('Ramsgate',40.0),('Folkestone',40.7)]:
+        film.add(ArrowRoute(dunkirk,P(dest),st,dur=3.3,bend=0.12,width=25,rgb=ALLY,t_out=49.6))
+        film.add(MovingUnit(dunkirk,P(dest),st+0.08,3.3,'ship',ALLY,0.82))
+    flag('Dunkirk','britain',39.25,0.60,49.6)
+    film.add(Counter(0,3150,390,338000,43.0,dur=1.25,prefix='',suffix='+',caption='ALLIED TROOPS EVACUATED',rgb=INK,t_out=49.6))
+    film.cam(39.0,*P('Dunkirk'),0.65)
+    mid=((dunkirk[0]+dover[0])/2,(dunkirk[1]+dover[1])/2)
+    film.cam(44.0,*mid,0.43); film.cam(49.8,*P('Dunkirk'),0.40)
+    film.cue('boom',43.0,0.48)
 
-    # -------------------------------------------------- 6. June 5: the renewed offensive
-    film.add(BigText("JUNE 5, 1940",0,-3300,420,50.1,rgb=HILITE,shadow=False,grunge=False))
-    film.add(Route(abbeville,paris,50.4,dur=3.0,bend=-0.08,width=34,rgb=RED))
-    film.add(MovingUnit(abbeville,paris,50.55,3.0,"tank",RED,0.9))
-    film.add(Route(reims,orleans,53.2,dur=3.0,bend=0.08,width=30,rgb=RED))
-    film.add(MovingUnit(reims,orleans,53.35,3.0,"infantry",RED,0.85))
-    film.add(XMarker(*paris,"PARIS",t_in=55.4,side="right",label_size=100,shadow=False))
-    film.shot(50.0, *paris, 0.33, radius=4700, strength=0.32)
-    film.shot(55.5, *orleans, 0.38, radius=4100, strength=0.34)
-    film.shot(59.7, *paris, 0.48, radius=3300, strength=0.4)
+    # 6 — 5 June: second German offensive pushes south; French flags fall back.
+    film.add(BigText('JUNE 5 · SECOND OFFENSIVE',0,-2400,250,49.95,t_out=59.8,rgb=INK,shadow=False,grunge=False,track=0.012))
+    move('Abbeville','Paris','germany',50.1,2.2,0.76,RED,42,-0.06)
+    move('Reims','Orleans','germany',52.1,2.2,0.72,RED,40,0.05)
+    move('Paris','Vichy','france',54.4,2.6,0.64,ALLY,28,0.03)
+    label('Paris','PARIS',55.5,'right',150)
+    film.cam(50.0,*P('Paris'),0.43); film.cam(54.4,*P('Orleans'),0.43); film.cam(59.8,*P('Paris'),0.42)
 
-    # -------------------------------------------------- 7. Paris falls; armistice is separate
-    film.add(BigText("PARIS FALLS",0,-2700,560,60.1,rgb=HILITE,shadow=False,grunge=False,type_on=0.45))
-    film.add(BigText("JUNE 14, 1940",0,-1900,290,61.1,rgb=CREAM,shadow=False,grunge=False))
-    film.add(XMarker(*paris,"PARIS · JUNE 14",t_in=60.2,side="right",label_size=95,shadow=False))
-    film.add(BigText("ARMISTICE",0,2500,470,64.0,rgb=HILITE,shadow=False,grunge=False,type_on=0.55))
-    film.add(BigText("JUNE 22, 1940",0,3200,270,65.0,rgb=CREAM,shadow=False,grunge=False))
-    film.shot(60.0, *paris, 0.62, radius=2500, strength=0.5)
-    film.shot(64.2, *paris, 0.5, radius=3200, strength=0.42)
-    film.shot(67.7, *paris, 0.35, radius=4600, strength=0.28)
-    film.cue("stamp", 64.0, 0.7)
+    # 7 — Italy enters the war; Paris falls; the Alpine offensive is shown as limited and resisted.
+    film.add(BigText('ITALY ENTERS THE WAR · JUNE 10',turin[0],turin[1]-1900,205,60.0,t_out=61.65,rgb=INK,shadow=False,grunge=False,track=0.006))
+    flag('Turin','italy',60.05,0.82,67.9)
+    film.add(ArrowRoute(turin,P('Susa'),60.3,dur=1.0,bend=0.04,width=28,rgb=ITALY,t_out=62.0))
+    film.add(MovingFlag(turin,P('Susa'),60.38,1.0,'italy',0.72,t_out=62.2))
+    film.add(BigText('PARIS FALLS · JUNE 14',paris[0],paris[1]-1900,235,61.65,t_out=63.4,rgb=INK,shadow=False,grunge=False,track=0.012))
+    label('Paris','PARIS · JUNE 14',61.8,'right',150)
+    alpine_mid=((turin[0]+menton[0])/2+1100,(turin[1]+menton[1])/2)
+    film.add(BigText('ITALIAN ALPINE OFFENSIVE · JUNE 21',alpine_mid[0],alpine_mid[1]-2200,220,63.45,t_out=66.2,rgb=INK,shadow=False,grunge=False,track=0.004))
+    # Three mountain corridors are attempted; the Italian flags are checked by French positions.
+    film.add(ArrowRoute(aosta,P('Col Petit Saint Bernard'),63.6,dur=1.35,bend=0.02,width=42,rgb=ITALY,t_out=66.5))
+    film.add(MovingFlag(aosta,P('Col Petit Saint Bernard'),63.7,1.35,'italy',1.18,t_out=67.0))
+    film.add(ArrowRoute(susa,modane,63.9,dur=1.2,bend=-0.02,width=42,rgb=ITALY,t_out=66.5))
+    film.add(MovingFlag(susa,modane,64.0,1.2,'italy',1.18,t_out=67.0))
+    film.add(ArrowRoute(cuneo,briancon,64.2,dur=1.2,bend=0.04,width=42,rgb=ITALY,t_out=66.5))
+    film.add(MovingFlag(cuneo,briancon,64.3,1.2,'italy',1.18,t_out=67.0))
+    # Coastal advance: Menton was the notable town captured; show only this limited penetration.
+    film.add(ArrowRoute(ventimiglia,menton,64.55,dur=0.9,bend=0.02,width=44,rgb=ITALY,t_out=66.5))
+    film.add(MovingFlag(ventimiglia,menton,64.65,0.9,'italy',1.22,t_out=67.0))
+    flag('Annecy','france',64.0,0.95,67.9); flag('Chambery','france',64.0,0.95,67.9)
+    flag('Briancon','france',64.0,0.95,67.9); flag('Nice','france',64.0,0.95,67.9)
+    label('Turin','ITALY',64.35,'right',115); label('Chambery','FRANCE',64.35,'left',115)
+    label('Bourg-Saint-Maurice','TARENTAISE',65.0,'left',100); label('Modane','MAURIENNE',65.15,'right',100)
+    label('Briancon','BRIANÇON',65.25,'left',100); label('Menton','MENTON',65.5,'right',125)
+    film.add(BigText('MENTON CAPTURED · JUNE 23',menton[0],menton[1]-1600,165,65.5,t_out=66.3,rgb=INK,shadow=False,grunge=False,track=0.004))
+    film.add(BigText('GERMAN ARMISTICE · JUNE 22',menton[0],menton[1]-1800,210,66.2,t_out=68.0,rgb=INK,shadow=False,grunge=False,track=0.006))
+    film.cam(60.0,*P('Turin'),0.48); film.cam(61.6,*P('Paris'),0.55)
+    alpine_mid=((P('Chambery')[0]+P('Menton')[0])/2,(P('Chambery')[1]+P('Menton')[1])/2)
+    film.cam(63.5,*alpine_mid,0.34); film.cam(66.1,*P('Menton'),0.42); film.cam(68.0,*P('Paris'),0.36)
+    film.cue('stamp',66.2,0.5)
 
-    # -------------------------------------------------- 8. Final territorial picture
-    film.add(RegionFill(europe,["France"],RED,68.05,alpha=0.92))
-    film.add(VichyZone(europe,68.7))
-    film.add(BigText("FRANCE DIVIDED",0,-5200,490,68.1,rgb=HILITE,shadow=False,grunge=False))
-    film.add(XMarker(*paris,"OCCUPIED ZONE",t_in=69.1,side="right",label_size=82,shadow=False))
-    film.add(XMarker(*vichy,"VICHY ZONE",t_in=69.8,side="left",label_size=92,shadow=False))
-    film.add(XMarker(*london,"BRITAIN STILL FIGHTING",t_in=71.0,side="left",label_size=78,shadow=False))
-    film.add(BigText("BRITAIN STILL FIGHTING",0,5300,290,72.0,rgb=CREAM,shadow=False,grunge=False))
-    film.shot(68.0, *paris, 0.30, radius=5600, strength=0.28)
-    film.shot(72.0, 0, 0, 0.085, radius=19000, strength=0.12)
-    film.shot(76.54, 0, 0, 0.08, radius=20000, strength=0.1)
-    film.cue("boom", 68.0, 0.5)
+    # 8 — Final territorial map after both armistices: German occupied, Vichy administered,
+    # and a narrow Italian occupation strip. These overlays are labelled schematic.
+    film.add(RegionFill(europe,['France'],RED,68.05,alpha=0.94))
+    vichy_pts=[(6.25,46.20),(5.1,46.05),(3.8,45.9),(2.5,45.45),(1.1,44.95),
+               (0.0,44.45),(-0.9,43.75),(-1.8,43.0),(8.0,43.0),(8.0,46.2)]
+    film.add(PolygonZone(europe,vichy_pts,GOLD,68.45,0.98))
+    italy_pts=[(6.72,46.05),(7.12,45.72),(7.38,45.35),(7.50,44.95),(7.62,44.55),
+               (7.78,44.10),(7.92,43.72),(7.58,43.58),(7.30,43.86),(7.02,44.22),
+               (6.82,44.68),(6.66,45.15),(6.58,45.62)]
+    film.add(PolygonZone(europe,italy_pts,ITALY,69.0,0.95))
+    film.add(BigText('FRANCE DIVIDED · JUNE 25, 1940',0,-4700,235,68.1,t_out=76.54,rgb=INK,shadow=False,grunge=False,track=0.006))
+    label('Paris','GERMAN-OCCUPIED ZONE',69.0,'right',112)
+    label('Vichy','VICHY-ADMINISTERED ZONE',69.8,'left',105)
+    label('Menton','ITALIAN OCCUPATION',70.5,'right',100)
+    flag('Paris','germany',69.2,0.72,76.2); flag('Vichy','france',69.8,0.68,76.2)
+    flag('Menton','italy',70.6,0.70,76.2); flag('London','britain',71.0,0.70,76.2)
+    film.add(BigText('ITALIAN ARMISTICE · JUNE 24',0,3300,170,72.0,t_out=75.8,rgb=INK,shadow=False,grunge=False,track=0.004))
+    film.add(BigText('BRITAIN STILL FIGHTING',0,4300,210,74.5,t_out=76.54,rgb=INK,shadow=False,grunge=False,track=0.008))
+    film.cam(68.0,0,0,0.30); film.cam(72.0,0,0,0.30); film.cam(76.54,0,0,0.30)
+    film.cue('boom',68.1,0.42)
     return film
