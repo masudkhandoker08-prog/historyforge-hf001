@@ -50,7 +50,7 @@ jobs:
           set -euo pipefail
           PROJECT="$GITHUB_WORKSPACE/projects/fall-of-france-1940"
           mkdir -p "$PROJECT/audio" "$PROJECT/assets/photos" "$PROJECT/assets/prep"
-          gdown --fuzzy "https://drive.google.com/file/d/$DRIVE_FILE_ID/view?usp=drivesdk" -O "$PROJECT/audio/original.wav"
+          gdown "$DRIVE_FILE_ID" -O "$PROJECT/audio/original.wav"
           test -s "$PROJECT/audio/original.wav"
           ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 "$PROJECT/audio/original.wav"
           cp "$PROJECT/timing.json" "$PROJECT/audio/timing.json"
