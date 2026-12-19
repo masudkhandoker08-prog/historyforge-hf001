@@ -215,36 +215,60 @@ class MovingUnit(Item):
 
 
 class BattleBurst(Item):
-    """Brief, non-graphic tracer and impact effects to clarify air/ground combat."""
+    """Stylised, non-graphic gunfire, impact flashes, flame and rising smoke."""
     z=42
-    def __init__(self,origin,target,t_in,dur=1.25,rgb=(220,174,92),count=5):
-        super().__init__(t_in,t_in+dur+0.45,None,False)
+    def __init__(self,origin,target,t_in,dur=1.25,rgb=(220,174,92),count=6):
+        super().__init__(t_in,t_in+dur+1.15,None,False)
         self.origin,self.target,self.dur=origin,target,dur
         self.rgb,self.count=rgb,count
         x0,y0=origin; x1,y1=target
-        self.box=skia.Rect.MakeLTRB(min(x0,x1)-700,min(y0,y1)-700,
-                                    max(x0,x1)+700,max(y0,y1)+700)
+        self.box=skia.Rect.MakeLTRB(min(x0,x1)-1900,min(y0,y1)-1900,
+                                    max(x0,x1)+1900,max(y0,y1)+1900)
     def bounds(self,res):return self.box
     def draw(self,c,res,t):
         u=ramp(t,self.t_in,self.dur); fade=self.fade(t)
         if u<=0 or fade<=0:return
         x0,y0=self.origin; x1,y1=self.target
-        # Several short tracer streaks travel toward the impact point.
+        # Multiple short, bright tracer streaks move toward the impact point.
         for i in range(self.count):
-            start=max(0.0,u-(i*0.105))
-            end=min(1.0,start+0.16)
+            start=max(0.0,u-(i*0.105)); end=min(1.0,start+0.20)
             if end<=0:continue
             ax=x0+(x1-x0)*start; ay=y0+(y1-y0)*start
             bx=x0+(x1-x0)*end; by=y0+(y1-y0)*end
-            c.drawLine(ax,ay,bx,by,paint(self.rgb,fade*(1.0-i*0.10),stroke=20))
-        # Concentric flash rings and a fading smoke puff at the target.
-        if u>0.72:
-            q=min(1.0,(u-0.72)/0.28)
-            radius=100+q*470
-            c.drawCircle(x1,y1,radius,paint((246,207,125),fade*(1-q)*0.9,stroke=24))
-            c.drawCircle(x1,y1,75*(1-q),paint((255,239,190),fade*(1-q)))
-            c.drawCircle(x1+90,y1-110,150+q*180,paint((92,86,75),fade*0.22*(1-q)))
-
+            c.drawLine(ax,ay,bx,by,paint((255,205,112),fade*(1.0-i*0.075),stroke=24))
+            c.drawLine(ax,ay,bx,by,paint((255,244,207),fade*(1.0-i*0.10),stroke=8))
+        # A short impact flash blossoms into a warm flame, then fades.
+        if u>0.58:
+            q=min(1.0,(u-0.58)/0.42)
+            pulse=0.78+0.22*math.sin(q*math.pi*5)
+            c.drawCircle(x1,y1,180+q*500,paint((255,160,54),fade*(1-q)*0.30,stroke=36))
+            c.drawCircle(x1,y1,115*(1-q)*pulse,paint((255,238,176),fade*(1-q)*0.95))
+            # Layered orange and yellow flame tongues; no people or graphic injury.
+            for j in range(5):
+                dx=(j-2)*92
+                height=(240+((j*73)%150))*pulse*(0.45+q*0.55)
+                flame=skia.Path(); flame.moveTo(x1+dx-58,y1+65)
+                flame.quadTo(x1+dx-100,y1-height*0.25,x1+dx,y1-height)
+                flame.quadTo(x1+dx+95,y1-height*0.35,x1+dx+58,y1+65)
+                flame.close()
+                c.drawPath(flame,paint((220,75,28),fade*(1-q)*0.82))
+                inner=skia.Path(); inner.moveTo(x1+dx-28,y1+45)
+                inner.quadTo(x1+dx-48,y1-height*0.22,x1+dx,y1-height*0.70)
+                inner.quadTo(x1+dx+45,y1-height*0.25,x1+dx+28,y1+45)
+                inner.close(); c.drawPath(inner,paint((255,190,67),fade*(1-q)*0.90))
+            # Smoke rises above the impact in several soft, expanding puffs.
+            smoke_alpha=fade*min(0.34,0.34*q)*(1-0.35*q)
+            for j in range(4):
+                drift=(j-1.5)*105+q*95
+                rise=220+q*(420+j*85)
+                radius=125+q*(95+j*22)
+                c.drawCircle(x1+drift,y1-rise,radius,paint((75,72,66),smoke_alpha*(1-j*0.10)))
+            # A few embers arc away from the blast and disappear quickly.
+            for j in range(7):
+                ang=(j/7)*math.tau+0.35
+                dist=180+q*420
+                ex=x1+math.cos(ang)*dist; ey=y1+math.sin(ang)*dist*0.72
+                c.drawCircle(ex,ey,13*(1-q)+3,paint((255,177,67),fade*(1-q)*0.9))
 
 class ArrowRoute(Route):
     """Route with a clear arrowhead at the moving end."""
