@@ -181,8 +181,14 @@ def build_film(doc):
     briancon,gap,chambery,annecy=P('Briancon'),P('Gap'),P('Chambery'),P('Annecy')
     bourg,modane=P('Bourg-Saint-Maurice'),P('Modane')
 
+    title_items=[]
+    def add_title(text,t,t_out,size_px=48,anchor='top'):
+        item=BigText(text,0,0,100,t,t_out=t_out,rgb=INK,shadow=False,grunge=False,track=0.012)
+        film.add(item)
+        title_items.append((item,t,size_px,anchor))
     def label(name,text,t,side='right',size=145):
-        film.add(XMarker(*P(name),text,t_in=t,side=side,label_size=size,label_rgb=INK,shadow=False))
+        # Increase typed map labels for vertical-phone readability.
+        film.add(XMarker(*P(name),text,t_in=t,side=side,label_size=int(size*1.75),label_rgb=INK,shadow=False))
     def flag(name,nation,t,scale=0.72,t_out=None):
         q=P(name); film.add(MovingFlag(q,q,t,0.28,nation,scale,t_out))
     def move(a,b,nation,t,d,scale=0.72,color=RED,width=34,bend=0.04):
@@ -194,7 +200,7 @@ def build_film(doc):
     film.add(RegionFill(europe,['France'],GOLD,0.0,alpha=0.78))
     film.add(RegionFill(europe,['United Kingdom'],ALLY,0.0,alpha=0.92))
     film.add(RegionFill(europe,['Italy'],(207,194,161),0.0,alpha=0.88))
-    film.add(BigText('FRANCE · 1940',0,-4800,310,0.05,t_out=4.6,rgb=INK,shadow=False,grunge=False,track=0.03))
+    add_title('FRANCE · 1940',0.05,4.6,62)
     for name,txt,side in [('Paris','FRANCE','left'),('Aachen','GERMANY','right'),('London','BRITAIN','left'),('Brussels','BELGIUM','right'),('Amsterdam','NETHERLANDS','right'),('Turin','ITALY','left')]:
         label(name,txt,0.45,side,115)
     flag('Paris','france',0.5,0.62,4.7); flag('Aachen','germany',0.5,0.62,4.7)
@@ -204,7 +210,7 @@ def build_film(doc):
     film.cue('boom',0.15,0.55)
 
     # 2 — 10 May: German flags cross into the Low Countries; BEF is already in France and moves north.
-    film.add(BigText('MAY 10 · GERMAN INVASION',0,-4200,270,4.85,t_out=13.8,rgb=INK,shadow=False,grunge=False,track=0.015))
+    add_title('MAY 10 · GERMAN INVASION',4.85,13.8,44)
     film.add(RegionFill(europe,['Netherlands','Belgium','Luxembourg'],RED,5.0,alpha=0.96))
     move('Aachen','Rotterdam','germany',5.2,2.2,0.72,RED,40,0.06)
     move('Aachen','Brussels','germany',5.6,2.1,0.72,RED,40,-0.04)
@@ -216,7 +222,7 @@ def build_film(doc):
     film.cue('riser',12.4,0.42,dur=0.9)
 
     # 3 — Ardennes / Sedan: the flags lead the advance; a few tank and air symbols are secondary.
-    film.add(BigText('THE ARDENNES BREAKTHROUGH',0,-2600,240,14.0,t_out=26.8,rgb=INK,shadow=False,grunge=False,track=0.01))
+    add_title('ARDENNES BREAKTHROUGH',14.0,26.8,48)
     label('Ardennes','ARDENNES',14.2,'left',155); label('Sedan','SEDAN · MAY 13',17.0,'right',150)
     move('Aachen','Ardennes','germany',14.25,1.65,0.76,RED,44,0.04)
     move('Ardennes','Sedan','germany',16.0,1.55,0.78,RED,48,-0.04)
@@ -226,7 +232,7 @@ def build_film(doc):
     film.cue('impact',19.8,0.55)
 
     # 4 — Race to the Channel and the Allied pocket around Dunkirk.
-    film.add(BigText('THE RACE TO THE CHANNEL',0,-2500,245,26.95,t_out=38.8,rgb=INK,shadow=False,grunge=False,track=0.012))
+    add_title('RACE TO THE CHANNEL',26.95,38.8,50)
     move('Sedan','Abbeville','germany',27.1,2.7,0.80,RED,48,-0.08)
     move('Abbeville','Dunkirk','germany',30.0,2.3,0.80,RED,48,0.05)
     move('Antwerp','Lille','germany',31.0,2.0,0.72,RED,42,-0.05)
@@ -242,7 +248,7 @@ def build_film(doc):
     film.cue('riser',37.5,0.48,dur=1.0)
 
     # 5 — Operation Dynamo: ships carry Allied troops across the Channel to Britain.
-    film.add(BigText('DUNKIRK EVACUATION',0,-2500,270,39.0,t_out=49.8,rgb=INK,shadow=False,grunge=False,track=0.02))
+    add_title('DUNKIRK EVACUATION',39.0,49.8,52)
     for dest,st in [('Dover',39.3),('Ramsgate',40.0),('Folkestone',40.7)]:
         film.add(ArrowRoute(dunkirk,P(dest),st,dur=3.3,bend=0.12,width=25,rgb=ALLY,t_out=49.6))
         film.add(MovingUnit(dunkirk,P(dest),st+0.08,3.3,'ship',ALLY,0.82))
@@ -254,7 +260,7 @@ def build_film(doc):
     film.cue('boom',43.0,0.48)
 
     # 6 — 5 June: second German offensive pushes south; French flags fall back.
-    film.add(BigText('JUNE 5 · SECOND OFFENSIVE',0,-2400,250,49.95,t_out=59.8,rgb=INK,shadow=False,grunge=False,track=0.012))
+    add_title('JUNE 5 · SECOND OFFENSIVE',49.95,59.8,46)
     move('Abbeville','Paris','germany',50.1,2.2,0.76,RED,42,-0.06)
     move('Reims','Orleans','germany',52.1,2.2,0.72,RED,40,0.05)
     move('Paris','Vichy','france',54.4,2.6,0.64,ALLY,28,0.03)
@@ -262,14 +268,14 @@ def build_film(doc):
     film.cam(50.0,*P('Paris'),0.43); film.cam(54.4,*P('Orleans'),0.43); film.cam(59.8,*P('Paris'),0.42)
 
     # 7 — Italy enters the war; Paris falls; the Alpine offensive is shown as limited and resisted.
-    film.add(BigText('ITALY ENTERS THE WAR · JUNE 10',turin[0],turin[1]-1900,205,60.0,t_out=61.65,rgb=INK,shadow=False,grunge=False,track=0.006))
+    add_title('ITALY ENTERS THE WAR · JUNE 10',60.0,61.65,42)
     flag('Turin','italy',60.05,0.82,67.9)
     film.add(ArrowRoute(turin,P('Susa'),60.3,dur=1.0,bend=0.04,width=28,rgb=ITALY,t_out=62.0))
     film.add(MovingFlag(turin,P('Susa'),60.38,1.0,'italy',0.72,t_out=62.2))
-    film.add(BigText('PARIS FALLS · JUNE 14',paris[0],paris[1]-1900,235,61.65,t_out=63.4,rgb=INK,shadow=False,grunge=False,track=0.012))
+    add_title('PARIS FALLS · JUNE 14',61.65,63.4,50)
     label('Paris','PARIS · JUNE 14',61.8,'right',150)
     alpine_mid=((turin[0]+menton[0])/2+1100,(turin[1]+menton[1])/2)
-    film.add(BigText('ITALIAN ALPINE OFFENSIVE · JUNE 21',alpine_mid[0],alpine_mid[1]-2200,220,63.45,t_out=66.2,rgb=INK,shadow=False,grunge=False,track=0.004))
+    add_title('ITALY ATTACKS THE ALPS · JUNE 21',63.45,65.4,42)
     # Three mountain corridors are attempted; the Italian flags are checked by French positions.
     film.add(ArrowRoute(aosta,P('Col Petit Saint Bernard'),63.6,dur=1.35,bend=0.02,width=42,rgb=ITALY,t_out=66.5))
     film.add(MovingFlag(aosta,P('Col Petit Saint Bernard'),63.7,1.35,'italy',1.18,t_out=67.0))
@@ -285,8 +291,8 @@ def build_film(doc):
     label('Turin','ITALY',64.35,'right',115); label('Chambery','FRANCE',64.35,'left',115)
     label('Bourg-Saint-Maurice','TARENTAISE',65.0,'left',100); label('Modane','MAURIENNE',65.15,'right',100)
     label('Briancon','BRIANÇON',65.25,'left',100); label('Menton','MENTON',65.5,'right',125)
-    film.add(BigText('MENTON CAPTURED · JUNE 23',menton[0],menton[1]-1600,165,65.5,t_out=66.3,rgb=INK,shadow=False,grunge=False,track=0.004))
-    film.add(BigText('GERMAN ARMISTICE · JUNE 22',menton[0],menton[1]-1800,210,66.2,t_out=68.0,rgb=INK,shadow=False,grunge=False,track=0.006))
+    add_title('MENTON CAPTURED · JUNE 23',65.5,66.3,42)
+    add_title('FRANCE SIGNS ARMISTICE · JUNE 22',66.2,68.0,42)
     film.cam(60.0,*P('Turin'),0.48); film.cam(61.6,*P('Paris'),0.55)
     alpine_mid=((P('Chambery')[0]+P('Menton')[0])/2,(P('Chambery')[1]+P('Menton')[1])/2)
     film.cam(63.5,*alpine_mid,0.34); film.cam(66.1,*P('Menton'),0.42); film.cam(68.0,*P('Paris'),0.36)
@@ -302,14 +308,24 @@ def build_film(doc):
                (7.78,44.10),(7.92,43.72),(7.58,43.58),(7.30,43.86),(7.02,44.22),
                (6.82,44.68),(6.66,45.15),(6.58,45.62)]
     film.add(PolygonZone(europe,italy_pts,ITALY,69.0,0.95))
-    film.add(BigText('FRANCE DIVIDED · JUNE 25, 1940',0,-4700,235,68.1,t_out=76.54,rgb=INK,shadow=False,grunge=False,track=0.006))
+    add_title('FRANCE DIVIDED · JUNE 25, 1940',68.1,76.54,44)
     label('Paris','GERMAN-OCCUPIED ZONE',69.0,'right',112)
     label('Vichy','VICHY-ADMINISTERED ZONE',69.8,'left',105)
     label('Menton','ITALIAN OCCUPATION',70.5,'right',100)
     flag('Paris','germany',69.2,0.72,76.2); flag('Vichy','france',69.8,0.68,76.2)
     flag('Menton','italy',70.6,0.70,76.2); flag('London','britain',71.0,0.70,76.2)
-    film.add(BigText('ITALIAN ARMISTICE · JUNE 24',0,3300,170,72.0,t_out=75.8,rgb=INK,shadow=False,grunge=False,track=0.004))
-    film.add(BigText('BRITAIN STILL FIGHTING',0,4300,210,74.5,t_out=76.54,rgb=INK,shadow=False,grunge=False,track=0.008))
+    add_title('ITALIAN ARMISTICE · JUNE 24',72.0,74.25,42,'bottom')
+    add_title('BRITAIN STILL FIGHTING',74.5,76.54,44,'bottom')
     film.cam(68.0,0,0,0.30); film.cam(72.0,0,0,0.30); film.cam(76.54,0,0,0.30)
     film.cue('boom',68.1,0.42)
+
+    # Re-anchor every headline to the live camera, not fixed map coordinates.
+    # This keeps typography inside the vertical safe area through every pan/zoom.
+    film._build()
+    for item,t,size_px,anchor in title_items:
+        cx,cy,zoom,_=film.camera(t)
+        frame_h=3840.0*(1920.0/1080.0)/zoom
+        item.x=cx
+        item.y=cy + (-0.335 if anchor=='top' else 0.335)*frame_h
+        item.size=size_px*3840.0/(1080.0*zoom)
     return film
