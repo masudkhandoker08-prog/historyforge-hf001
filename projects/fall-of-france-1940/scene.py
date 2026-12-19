@@ -192,8 +192,18 @@ def build_film(doc):
     def flag(name,nation,t,scale=0.72,t_out=None):
         q=P(name); film.add(MovingFlag(q,q,t,0.28,nation,scale,t_out))
     def move(a,b,nation,t,d,scale=0.72,color=RED,width=34,bend=0.04):
-        film.add(ArrowRoute(P(a),P(b),t,dur=d,bend=bend,width=width,rgb=color,t_out=t+d+1.5))
-        film.add(MovingFlag(P(a),P(b),t+0.10,d,nation,scale,t_out=t+d+2.4,bend=bend))
+        # A visible formation of many small national flags follows the same
+        # advance/frontline, rather than relying on one isolated oversized flag.
+        start,end=P(a),P(b)
+        film.add(ArrowRoute(start,end,t,dur=d,bend=bend,width=width,rgb=color,t_out=t+d+1.5))
+        # Main lead flag travels with the advancing formation.
+        film.add(MovingFlag(start,end,t+0.10,d,nation,scale*0.78,t_out=t+d+2.4,bend=bend))
+        # Smaller flags are distributed along the route like a moving front.
+        # They appear in sequence and remain readable without covering the map.
+        for i in range(1,8):
+            f=i/8.0
+            q=(start[0]+(end[0]-start[0])*f, start[1]+(end[1]-start[1])*f)
+            film.add(MovingFlag(q,q,t+0.18+i*0.075,0.20,nation,scale*0.36,t_out=t+d+2.4))
 
     # 1 — Wide, clean atlas opening: the whole western theatre is legible before the first push-in.
     film.add(RegionFill(europe,['Germany'],RED,0.0,alpha=0.94))
