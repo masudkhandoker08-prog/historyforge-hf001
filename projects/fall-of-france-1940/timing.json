@@ -1,0 +1,72 @@
+{
+  "total_duration": 76.54,
+  "lead_in": 0,
+  "tail_out": 0,
+  "tempo": 1,
+  "segments": [
+    {
+      "id": 1,
+      "scene": "T01_open",
+      "caption": "THE IMPOSSIBLE DEFEAT",
+      "start": 0,
+      "end": 5,
+      "duration": 5
+    },
+    {
+      "id": 2,
+      "scene": "T02_invasion",
+      "caption": "MAY 10, 1940",
+      "start": 5,
+      "end": 14,
+      "duration": 9
+    },
+    {
+      "id": 3,
+      "scene": "T03_ardennes",
+      "caption": "THE ARDENNES BREAKTHROUGH",
+      "start": 14,
+      "end": 27,
+      "duration": 13
+    },
+    {
+      "id": 4,
+      "scene": "T04_channel",
+      "caption": "THE RACE TO THE CHANNEL",
+      "start": 27,
+      "end": 39,
+      "duration": 12
+    },
+    {
+      "id": 5,
+      "scene": "T05_dunkirk",
+      "caption": "DUNKIRK EVACUATION",
+      "start": 39,
+      "end": 50,
+      "duration": 11
+    },
+    {
+      "id": 6,
+      "scene": "T06_offensive",
+      "caption": "THE FINAL OFFENSIVE",
+      "start": 50,
+      "end": 60,
+      "duration": 10
+    },
+    {
+      "id": 7,
+      "scene": "T07_paris",
+      "caption": "PARIS FALLS · JUNE 14",
+      "start": 60,
+      "end": 68,
+      "duration": 8
+    },
+    {
+      "id": 8,
+      "scene": "T08_close",
+      "caption": "FRANCE DIVIDED · JUNE 22",
+      "start": 68,
+      "end": 76.54,
+      "duration": 8.54
+    }
+  ]
+}
