@@ -101,6 +101,41 @@ class MovingFlag(Item):
         draw_flag(c,x,y,self.nation,self.scale,alpha)
 
 
+class FlagFormation(Item):
+    """A moving column of many small national flags that travels as one formation."""
+    z=40
+    def __init__(self,a,b,t_in,dur,nation,scale=0.72,count=15,t_out=None,bend=0.0):
+        super().__init__(t_in,t_out,None,False)
+        self.a,self.b,self.dur,self.nation=a,b,dur,nation
+        self.scale,self.count=scale,count
+        (x0,y0),(x1,y1)=a,b
+        d=math.hypot(x1-x0,y1-y0)
+        nx,ny=-(y1-y0)/max(d,1),(x1-x0)/max(d,1)
+        self.path=skia.Path()
+        self.path.moveTo(x0,y0)
+        self.path.quadTo((x0+x1)/2+nx*d*bend,(y0+y1)/2+ny*d*bend,
+                         x1,y1)
+        self.measure=skia.PathMeasure(self.path,False)
+        self.length=self.measure.getLength()
+        self.box=self.path.getBounds().makeOutset(620*scale,620*scale)
+    def bounds(self,res): return self.box
+    def draw(self,c,res,t):
+        alpha=ramp(t,self.t_in,0.18)*self.fade(t)
+        if alpha<=0 or self.length<=0:return
+        # The whole column advances together; spacing stays constant as it moves.
+        progress=ease_in_out(ramp(t,self.t_in,self.dur))
+        spacing=0.043
+        for i in range(self.count):
+            offset=(i-(self.count-1)/2)*spacing
+            u=max(0.0,min(1.0,progress+offset))
+            pos=self.measure.getPosTan(self.length*u)
+            if not pos:continue
+            p=pos[0]
+            # Slight size hierarchy makes the leading edge easy to identify.
+            size=self.scale*(0.43 if i not in (self.count//2,) else 0.58)
+            draw_flag(c,p.x(),p.y(),self.nation,size,alpha)
+
+
 class MovingUnit(Item):
     """Small secondary ship/aircraft vector; flags remain the primary unit markers."""
     z=34
@@ -217,18 +252,12 @@ def build_film(doc):
     def flag(name,nation,t,scale=0.72,t_out=None):
         q=P(name); film.add(MovingFlag(q,q,t,0.28,nation,scale,t_out))
     def move(a,b,nation,t,d,scale=0.72,color=RED,width=34,bend=0.04):
-        # A visible formation of many small national flags follows the same
-        # advance/frontline, rather than relying on one isolated oversized flag.
+        # A complete column of flags advances as one readable formation.
+        # Every flag moves with the narration; the spacing forms a visible front.
         start,end=P(a),P(b)
         film.add(ArrowRoute(start,end,t,dur=d,bend=bend,width=width,rgb=color,t_out=t+d+1.5))
-        # Main lead flag travels with the advancing formation.
-        film.add(MovingFlag(start,end,t+0.10,d,nation,scale*0.78,t_out=t+d+2.4,bend=bend))
-        # Smaller flags are distributed along the route like a moving front.
-        # They appear in sequence and remain readable without covering the map.
-        for i in range(1,8):
-            f=i/8.0
-            q=(start[0]+(end[0]-start[0])*f, start[1]+(end[1]-start[1])*f)
-            film.add(MovingFlag(q,q,t+0.18+i*0.075,0.20,nation,scale*0.36,t_out=t+d+2.4))
+        film.add(FlagFormation(start,end,t+0.08,d,nation,scale,count=15,
+                               t_out=t+d+2.4,bend=bend))
 
     # 1 — Wide, clean atlas opening: the whole western theatre is legible before the first push-in.
     film.add(RegionFill(europe,['Germany'],RED,0.0,alpha=0.94))
