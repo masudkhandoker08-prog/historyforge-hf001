@@ -211,8 +211,7 @@ def build_film(doc):
     for dest,stagger in [(dover,39.5),(ramsgate,40.3),(folkestone,41.1)]:
         film.add(Route(dunkirk,dest,stagger,dur=4.2,bend=0.13,width=26,rgb=ALLY))
         film.add(MovingUnit(dunkirk,dest,stagger+0.12,4.2,"ship",ALLY,0.78))
-    film.add(Counter(0,3500,500,338000,43.0,dur=1.3,prefix="",caption="ALLIED TROOPS EVACUATED",rgb=CREAM))
-    film.add(BigText("338,000+",0,4650,250,44.2,rgb=HILITE,shadow=False,grunge=False))
+    film.add(Counter(0,3500,500,338000,43.0,dur=1.3,prefix="",suffix="+",caption="ALLIED TROOPS EVACUATED",rgb=CREAM))
     film.shot(39.0, *dunkirk, 0.52, radius=3000, strength=0.44)
     film.shot(44.2, ((dunkirk[0]+dover[0])/2), ((dunkirk[1]+dover[1])/2), 0.42, radius=3800, strength=0.32)
     film.shot(49.7, *dunkirk, 0.36, radius=4700, strength=0.28)
