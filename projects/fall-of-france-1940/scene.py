@@ -102,9 +102,9 @@ class MovingFlag(Item):
 
 
 class FlagFormation(Item):
-    """A moving column of many small national flags that travels as one formation."""
+    """A broad, moving wall of national flags spanning the advancing front line."""
     z=40
-    def __init__(self,a,b,t_in,dur,nation,scale=0.72,count=15,t_out=None,bend=0.0):
+    def __init__(self,a,b,t_in,dur,nation,scale=0.82,count=19,t_out=None,bend=0.0):
         super().__init__(t_in,t_out,None,False)
         self.a,self.b,self.dur,self.nation=a,b,dur,nation
         self.scale,self.count=scale,count
@@ -113,28 +113,28 @@ class FlagFormation(Item):
         nx,ny=-(y1-y0)/max(d,1),(x1-x0)/max(d,1)
         self.path=skia.Path()
         self.path.moveTo(x0,y0)
-        self.path.quadTo((x0+x1)/2+nx*d*bend,(y0+y1)/2+ny*d*bend,
-                         x1,y1)
+        self.path.quadTo((x0+x1)/2+nx*d*bend,(y0+y1)/2+ny*d*bend,x1,y1)
         self.measure=skia.PathMeasure(self.path,False)
         self.length=self.measure.getLength()
-        self.box=self.path.getBounds().makeOutset(620*scale,620*scale)
+        self.front_width=min(5200.0,max(3000.0,self.length*0.58))
+        self.box=self.path.getBounds().makeOutset(self.front_width*0.7+900,self.front_width*0.7+900)
     def bounds(self,res): return self.box
     def draw(self,c,res,t):
         alpha=ramp(t,self.t_in,0.18)*self.fade(t)
         if alpha<=0 or self.length<=0:return
-        # The whole column advances together; spacing stays constant as it moves.
         progress=ease_in_out(ramp(t,self.t_in,self.dur))
-        spacing=0.043
+        pos=self.measure.getPosTan(self.length*progress)
+        if not pos:return
+        center,tangent=pos
+        tx,ty=tangent.x(),tangent.y()
+        mag=max(1.0,math.hypot(tx,ty))
+        nx,ny=-ty/mag,tx/mag
         for i in range(self.count):
-            offset=(i-(self.count-1)/2)*spacing
-            u=max(0.0,min(1.0,progress+offset))
-            pos=self.measure.getPosTan(self.length*u)
-            if not pos:continue
-            p=pos[0]
-            # Slight size hierarchy makes the leading edge easy to identify.
-            size=self.scale*(0.43 if i not in (self.count//2,) else 0.58)
-            draw_flag(c,p.x(),p.y(),self.nation,size,alpha)
-
+            offset=((i/(self.count-1))-0.5)*self.front_width
+            x=center.x()+nx*offset
+            y=center.y()+ny*offset
+            size=self.scale*1.48
+            draw_flag(c,x,y,self.nation,size,alpha)
 
 class MovingUnit(Item):
     """Small secondary ship/aircraft vector; flags remain the primary unit markers."""
@@ -315,7 +315,7 @@ def build_film(doc):
         # Every flag moves with the narration; the spacing forms a visible front.
         start,end=P(a),P(b)
         film.add(ArrowRoute(start,end,t,dur=d,bend=bend,width=width,rgb=color,t_out=t+d+1.5))
-        film.add(FlagFormation(start,end,t+0.08,d,nation,scale,count=15,
+        film.add(FlagFormation(start,end,t+0.08,d,nation,scale,count=19,
                                t_out=t+d+2.4,bend=bend))
 
     # 1 — Wide, clean atlas opening: the whole western theatre is legible before the first push-in.
