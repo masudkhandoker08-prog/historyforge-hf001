@@ -179,12 +179,70 @@ class MovingUnit(Item):
             # White wake trails behind the stern.
             for off in [-34,0,34]:
                 c.drawLine(-250*s,off*s,-330*s,(off*1.45)*s,paint((225,235,231),a*0.72,stroke=5*s))
+        elif self.kind=='warship':
+            # Escort destroyer silhouette: long hull, raised bridge, mast and gun turrets.
+            hull=skia.Path(); hull.moveTo(-300*s,-30*s); hull.lineTo(270*s,-30*s)
+            hull.lineTo(220*s,55*s); hull.lineTo(150*s,82*s); hull.lineTo(-245*s,65*s); hull.close()
+            c.drawPath(hull,paint((34,51,62),a))
+            c.drawRect(skia.Rect.MakeXYWH(-115*s,-88*s,190*s,58*s),paint((207,202,185),a))
+            c.drawRect(skia.Rect.MakeXYWH(-28*s,-132*s,78*s,44*s),paint((225,218,198),a))
+            c.drawLine(12*s,-132*s,12*s,-245*s,paint((228,220,201),a,stroke=7*s))
+            c.drawLine(-85*s,-80*s,-85*s,-145*s,paint((226,219,201),a,stroke=8*s))
+            c.drawLine(-85*s,-145*s,-145*s,-145*s,paint((226,219,201),a,stroke=7*s))
+            for gx in [-210,-145,170]:
+                c.drawRect(skia.Rect.MakeXYWH(gx*s,-62*s,45*s,25*s),paint((215,208,190),a))
+                c.drawLine((gx+22)*s,-62*s,(gx+55)*s,-92*s,paint((215,208,190),a,stroke=7*s))
+            for fx in [-65,70]:
+                c.drawRect(skia.Rect.MakeXYWH(fx*s,-180*s,32*s,48*s),paint((116,72,48),a))
+            for off in [-38,0,38]:
+                c.drawLine(-305*s,off*s,-390*s,(off*1.35)*s,paint((225,235,231),a*0.78,stroke=6*s))
         else:
-            p=skia.Path(); pts=[(180,0),(-60,-25),(-20,-8),(-120,-85),(-155,-78),(-90,0),(-155,78),(-120,85),(-20,8),(-60,25)]
+            # WWII-era aircraft silhouette with fuselage, swept wings, tailplanes and spinning prop.
+            p=skia.Path()
+            pts=[(230,0),(72,-16),(22,-28),(-35,-142),(-75,-150),(-58,-24),
+                 (-180,-48),(-215,-32),(-105,0),(-215,32),(-180,48),
+                 (-58,24),(-75,150),(-35,142),(22,28),(72,16)]
             p.moveTo(pts[0][0]*s,pts[0][1]*s)
             for px,py in pts[1:]:p.lineTo(px*s,py*s)
             p.close(); c.drawPath(p,paint(self.rgb,a))
+            c.drawLine(235*s,-48*s,235*s,48*s,paint((238,228,205),a,stroke=8*s))
+            c.drawCircle(235*s,0,34*s,paint((238,228,205),a*0.85,stroke=6*s))
+            # Small roundel makes the aircraft's side identifiable at phone size.
+            c.drawCircle(-10*s,0,23*s,paint((245,240,222),a))
+            c.drawCircle(-10*s,0,12*s,paint(self.rgb,a))
         c.restore()
+
+
+class BattleBurst(Item):
+    """Brief, non-graphic tracer and impact effects to clarify air/ground combat."""
+    z=42
+    def __init__(self,origin,target,t_in,dur=1.25,rgb=(220,174,92),count=5):
+        super().__init__(t_in,t_in+dur+0.45,None,False)
+        self.origin,self.target,self.dur=origin,target,dur
+        self.rgb,self.count=rgb,count
+        x0,y0=origin; x1,y1=target
+        self.box=skia.Rect.MakeLTRB(min(x0,x1)-700,min(y0,y1)-700,
+                                    max(x0,x1)+700,max(y0,y1)+700)
+    def bounds(self,res):return self.box
+    def draw(self,c,res,t):
+        u=ramp(t,self.t_in,self.dur); fade=self.fade(t)
+        if u<=0 or fade<=0:return
+        x0,y0=self.origin; x1,y1=self.target
+        # Several short tracer streaks travel toward the impact point.
+        for i in range(self.count):
+            start=max(0.0,u-(i*0.105))
+            end=min(1.0,start+0.16)
+            if end<=0:continue
+            ax=x0+(x1-x0)*start; ay=y0+(y1-y0)*start
+            bx=x0+(x1-x0)*end; by=y0+(y1-y0)*end
+            c.drawLine(ax,ay,bx,by,paint(self.rgb,fade*(1.0-i*0.10),stroke=20))
+        # Concentric flash rings and a fading smoke puff at the target.
+        if u>0.72:
+            q=min(1.0,(u-0.72)/0.28)
+            radius=100+q*470
+            c.drawCircle(x1,y1,radius,paint((246,207,125),fade*(1-q)*0.9,stroke=24))
+            c.drawCircle(x1,y1,75*(1-q),paint((255,239,190),fade*(1-q)))
+            c.drawCircle(x1+90,y1-110,150+q*180,paint((92,86,75),fade*0.22*(1-q)))
 
 
 class ArrowRoute(Route):
@@ -290,8 +348,11 @@ def build_film(doc):
     label('Ardennes','ARDENNES',14.2,'left',155); label('Sedan','SEDAN · MAY 13',17.0,'right',150)
     move('Aachen','Ardennes','germany',14.25,1.65,0.76,RED,44,0.04)
     move('Ardennes','Sedan','germany',16.0,1.55,0.78,RED,48,-0.04)
-    film.add(MovingUnit(P('Cologne'),P('Sedan'),17.0,2.0,'plane',RED,0.68))
-    film.add(MovingUnit(P('Luxembourg City'),P('Sedan'),18.0,1.6,'ship',RED,0.01)) if False else None
+    # Luftwaffe aircraft sweep toward Sedan as the crossing is contested.
+    film.add(MovingUnit(P('Cologne'),P('Sedan'),16.6,2.1,'plane',RED,0.74))
+    film.add(MovingUnit(P('Aachen'),P('Reims'),18.0,2.2,'plane',RED,0.62))
+    film.add(BattleBurst(P('Ardennes'),P('Sedan'),18.2,1.35,(238,174,83),6))
+    film.add(BattleBurst(P('Cologne'),P('Sedan'),19.0,1.15,(224,190,120),4))
     film.cam(14.0,*P('Ardennes'),0.58); film.cam(18.4,*P('Sedan'),0.70); film.cam(26.8,*P('Sedan'),0.46)
     film.cue('impact',19.8,0.55)
 
@@ -320,6 +381,13 @@ def build_film(doc):
         for vessel in range(4):
             delay=vessel*0.38
             film.add(MovingUnit(dunkirk,end,st+0.08+delay,3.3,'ship',ALLY,0.82 if vessel==0 else 0.66))
+    # RAF/Luftwaffe air action over the Channel; brief tracers stay map-readable.
+    film.add(MovingUnit(P('Calais'),P('Dunkirk'),39.7,1.5,'plane',RED,0.70))
+    film.add(MovingUnit(P('Dover'),P('Dunkirk'),40.1,1.6,'plane',ALLY,0.66))
+    film.add(BattleBurst(P('Calais'),P('Dunkirk'),41.0,1.2,(238,180,98),5))
+    # A destroyer escort joins the small-ship evacuation lanes.
+    film.add(MovingUnit(dunkirk,P('Dover'),41.2,3.1,'warship',ALLY,0.54))
+    film.add(BattleBurst(P('Dover'),P('Dunkirk'),44.1,1.0,(230,194,126),3))
     flag('Dunkirk','britain',39.25,0.60,49.6)
     film.add(Counter(0,3150,390,338000,43.0,dur=1.25,prefix='',suffix='+',caption='ALLIED TROOPS EVACUATED',rgb=INK,t_out=49.6))
     film.cam(39.0,*P('Dunkirk'),0.65)
