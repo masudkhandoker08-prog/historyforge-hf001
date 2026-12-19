@@ -1,0 +1,93 @@
+name: Cinematic Film — Fall of France Look Test
+
+on:
+  push:
+    branches:
+      - cinematic-film-fall-of-france
+    paths:
+      - 'projects/fall-of-france-1940/**'
+      - '.github/workflows/render-fall-of-france.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  look-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout HistoryForge project
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Fetch Cinematic Film Skill source
+        run: |
+          git clone --depth 1 https://github.com/Moh4696/cinematic-skill.git "$RUNNER_TEMP/cinematic-skill"
+          echo "SKILL_DIR=$RUNNER_TEMP/cinematic-skill/skills/cinematic-film" >> "$GITHUB_ENV"
+
+      - name: Install Cinematic Film engine dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy pillow scipy skia-python gdown
+
+      - name: Prepare project and retrieve the approved voiceover
+        env:
+          DRIVE_FILE_ID: '1kk5nThlWCWZ9JiNIGXo4h7enIYmy7D3d'
+        run: |
+          PROJECT="$GITHUB_WORKSPACE/projects/fall-of-france-1940"
+          mkdir -p "$PROJECT/audio" "$PROJECT/assets/photos" "$PROJECT/assets/prep"
+          gdown --fuzzy "https://drive.google.com/file/d/$DRIVE_FILE_ID/view?usp=drivesdk" -O "$PROJECT/audio/original.wav"
+          test -s "$PROJECT/audio/original.wav"
+          ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 "$PROJECT/audio/original.wav"
+          cp "$PROJECT/audio/original.wav" "$PROJECT/audio/voiceover-source.wav"
+
+      - name: Build original historical map data and textures
+        run: |
+          python "$SKILL_DIR/scripts/make_map.py" --project "$GITHUB_WORKSPACE/projects/fall-of-france-1940"
+          python "$SKILL_DIR/scripts/prep_assets.py" --project "$GITHUB_WORKSPACE/projects/fall-of-france-1940"
+
+      - name: Run cinematic look-test stills
+        run: |
+          PROJECT="$GITHUB_WORKSPACE/projects/fall-of-france-1940"
+          python "$SKILL_DIR/scripts/render.py" --project "$PROJECT" --size 1080x1920 --probe 2,8,20,33,45,56,64,73
+          python "$SKILL_DIR/scripts/render.py" --project "$PROJECT" --size 1080x1920 --strip 0:5:8
+          python "$SKILL_DIR/scripts/render.py" --project "$PROJECT" --size 1080x1920 --strip 14:27:10
+          python "$SKILL_DIR/scripts/render.py" --project "$PROJECT" --size 1080x1920 --strip 39:50:10
+          python - <<'PY'
+          from PIL import Image, ImageOps, ImageDraw
+          from pathlib import Path
+          p=Path("projects/fall-of-france-1940/out/probe")
+          files=sorted(p.glob("t*.png"))
+          thumbs=[]
+          for f in files:
+              im=Image.open(f).convert("RGB")
+              im.thumbnail((270,480))
+              canvas=Image.new("RGB",(290,520),(20,20,20))
+              canvas.paste(im,((290-im.width)//2,10))
+              ImageDraw.Draw(canvas).text((12,495),f.stem,fill=(240,230,210))
+              thumbs.append(canvas)
+          sheet=Image.new("RGB",(290*4,520*((len(thumbs)+3)//4)),(16,18,22))
+          for i,im in enumerate(thumbs): sheet.paste(im,((i%4)*290,(i//4)*520))
+          sheet.save(p/"contact-sheet.jpg",quality=92)
+          PY
+
+      - name: Upload look-test stills for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: fall-of-france-cinematic-look-test
+          path: |
+            projects/fall-of-france-1940/out/probe/
+            projects/fall-of-france-1940/assets/prep/map_europe.json
+          if-no-files-found: error
+          retention-days: 7
