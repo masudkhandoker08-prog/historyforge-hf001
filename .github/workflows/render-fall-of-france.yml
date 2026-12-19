@@ -1,0 +1,105 @@
+name: Cinematic Film — Fall of France Full Render
+
+on:
+  push:
+    branches:
+      - main
+      - cinematic-film-fall-of-france
+    paths:
+      - 'projects/fall-of-france-1940/**'
+      - '.github/workflows/render-fall-of-france.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render-film:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout the approved Fall of France project branch
+        uses: actions/checkout@v4
+        with:
+          ref: cinematic-film-fall-of-france
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Fetch Cinematic Film Skill source
+        run: |
+          git clone --depth 1 https://github.com/Moh4696/cinematic-skill.git "$RUNNER_TEMP/cinematic-skill"
+          echo "SKILL_DIR=$RUNNER_TEMP/cinematic-skill/skills/cinematic-film" >> "$GITHUB_ENV"
+
+      - name: Install Cinematic Film engine dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy pillow scipy skia-python gdown
+
+      - name: Prepare project and retrieve the approved voiceover
+        env:
+          DRIVE_FILE_ID: '1kk5nThlWCWZ9JiNIGXo4h7enIYmy7D3d'
+        run: |
+          set -euo pipefail
+          PROJECT="$GITHUB_WORKSPACE/projects/fall-of-france-1940"
+          mkdir -p "$PROJECT/audio" "$PROJECT/assets/photos" "$PROJECT/assets/prep"
+          gdown --fuzzy "https://drive.google.com/file/d/$DRIVE_FILE_ID/view?usp=drivesdk" -O "$PROJECT/audio/original.wav"
+          test -s "$PROJECT/audio/original.wav"
+          ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 "$PROJECT/audio/original.wav"
+          cp "$PROJECT/timing.json" "$PROJECT/audio/timing.json"
+          ffmpeg -v error -y -i "$PROJECT/audio/original.wav" -ar 48000 -ac 2 -c:a aac -b:a 256k "$PROJECT/audio/narration.m4a"
+          test -s "$PROJECT/audio/narration.m4a"
+
+      - name: Build original map data and paper textures
+        run: |
+          set -euo pipefail
+          PROJECT="$GITHUB_WORKSPACE/projects/fall-of-france-1940"
+          python "$SKILL_DIR/scripts/make_map.py" --project "$PROJECT"
+          python "$SKILL_DIR/scripts/prep_assets.py" --project "$PROJECT"
+          test -s "$PROJECT/assets/prep/map_europe.json"
+          test -s "$PROJECT/assets/prep/paper.png"
+
+      - name: Render vertical look-test frames
+        run: |
+          set -euo pipefail
+          PROJECT="$GITHUB_WORKSPACE/projects/fall-of-france-1940"
+          python "$SKILL_DIR/scripts/render.py" --project "$PROJECT" --size 1080x1920 --probe 1,6,10,16,20,28,33,36,40,44,51,56,61,64,66,70,75
+          python "$SKILL_DIR/scripts/render.py" --project "$PROJECT" --size 1080x1920 --strip 27:39:12
+          python "$SKILL_DIR/scripts/render.py" --project "$PROJECT" --size 1080x1920 --strip 39:50:12
+          python "$SKILL_DIR/scripts/render.py" --project "$PROJECT" --size 1080x1920 --strip 60:68:10
+
+      - name: Build designed sound effects and mix narration
+        run: |
+          set -euo pipefail
+          PROJECT="$GITHUB_WORKSPACE/projects/fall-of-france-1940"
+          python "$SKILL_DIR/scripts/render.py" --project "$PROJECT" --cues
+          python "$SKILL_DIR/scripts/build_sfx.py" --project "$PROJECT"
+          python "$SKILL_DIR/scripts/mix_soundtrack.py" --project "$PROJECT" --voice audio/narration.m4a --sfx audio/sfx.wav --out audio/mix.m4a --sfx-db -8 --lufs -15
+          test -s "$PROJECT/audio/mix.m4a"
+
+      - name: Render final 9:16 MP4
+        run: |
+          set -euo pipefail
+          PROJECT="$GITHUB_WORKSPACE/projects/fall-of-france-1940"
+          python "$SKILL_DIR/scripts/render.py" --project "$PROJECT" --size 1080x1920 --out out/fall-of-france-1940-final.mp4 --audio audio/mix.m4a --workers 2 --crf 17
+          test -s "$PROJECT/out/fall-of-france-1940-final.mp4"
+          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate -show_entries format=duration -of json "$PROJECT/out/fall-of-france-1940-final.mp4"
+
+      - name: Upload final MP4 and visual QC frames
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fall-of-france-1940-final-and-qc
+          path: |
+            projects/fall-of-france-1940/out/fall-of-france-1940-final.mp4
+            projects/fall-of-france-1940/out/probe/
+            projects/fall-of-france-1940/audio/mix.m4a
+          if-no-files-found: warn
+          retention-days: 14
